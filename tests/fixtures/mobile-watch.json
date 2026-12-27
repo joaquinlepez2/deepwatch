@@ -1,0 +1,6427 @@
+{
+ "contents": {
+  "singleColumnWatchNextResults": {
+   "results": {
+    "results": {
+     "contents": [
+      {
+       "companionSlotRenderer": {
+        "hack": true
+       }
+      },
+      {
+       "slimVideoMetadataSectionRenderer": {
+        "contents": [
+         {
+          "videoMetadataViewModel": {
+           "title": {
+            "content": "text"
+           },
+           "onTap": {
+            "innertubeCommand": {
+             "showEngagementPanelEndpoint": {
+              "panelIdentifier": "text",
+              "forcePortrait": false,
+              "engagementPanelPresentationConfigs": {
+               "engagementPanelPopupPresentationConfig": {
+                "popupType": "PANEL_POPUP_TYPE_DIALOG"
+               }
+              }
+             }
+            }
+           },
+           "expandButtonData": {},
+           "videoSubtitle": {
+            "videoSubtitleViewModel": {
+             "subtitle": {
+              "content": "text",
+              "styleRuns": [
+               {
+                "startIndex": 0,
+                "length": 16,
+                "fontName": "",
+                "fontSize": 0,
+                "fontColor": 0
+               }
+              ]
+             },
+             "viewCountEntity": {
+              "key": "text"
+             },
+             "viewCount": {
+              "content": "text"
+             },
+             "date": {
+              "content": "text"
+             },
+             "viewCountLength": 14,
+             "dateLength": 9,
+             "truncationText": {
+              "content": "text"
+             },
+             "truncationTextLength": 3,
+             "truncationTextOnTap": {
+              "innertubeCommand": {
+               "showEngagementPanelEndpoint": {
+                "panelIdentifier": "text",
+                "forcePortrait": false,
+                "engagementPanelPresentationConfigs": {
+                 "engagementPanelPopupPresentationConfig": {
+                  "popupType": "PANEL_POPUP_TYPE_DIALOG"
+                 }
+                }
+               }
+              }
+             },
+             "dateA11yLabel": "text",
+             "badgesTextData": {},
+             "style": "VIDEO_SUBTITLE_VIEW_MODEL_STYLE_COMPACT",
+             "subtitleLength": 16,
+             "uploadTimeEntity": {
+              "key": "text"
+             },
+             "shouldPrefixSubtitle": true,
+             "likeCountEntity": {
+              "key": "text"
+             },
+             "likeStatusEntity": {
+              "key": "text",
+              "likeStatus": "INDIFFERENT"
+             },
+             "likeCountIfLiked": {
+              "likeCount": {
+               "content": "text"
+              },
+              "length": 16
+             },
+             "likeCountIfDisliked": {
+              "likeCount": {
+               "content": "text"
+              },
+              "length": 16
+             },
+             "likeCountIfIndifferent": {
+              "likeCount": {
+               "content": "text"
+              },
+              "length": 16
+             },
+             "videoType": "VIEW_COUNT_VIDEO_TYPE_VOD"
+            }
+           },
+           "videoMetadataStyle": "VIDEO_METADATA_STYLE_SIMPLE_WATCH"
+          }
+         },
+         {
+          "compactifyVideoActionBarViewModel": {
+           "buttons": [
+            {
+             "buttonViewModel": {
+              "likeButtonViewModel": {
+               "toggleButtonViewModel": {
+                "toggleButtonViewModel": {
+                 "defaultButtonViewModel": {
+                  "buttonViewModel": {
+                   "iconName": "LIKE",
+                   "onTap": {
+                    "serialCommand": {
+                     "commands": [
+                      {
+                       "logGestureCommand": {
+                        "gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+                       }
+                      },
+                      {
+                       "innertubeCommand": {
+                        "showDialogCommand": {
+                         "panelLoadingStrategy": {
+                          "inlineContent": {
+                           "dialogViewModel": {
+                            "header": {
+                             "dialogHeaderViewModel": {
+                              "headline": {
+                               "content": "text"
+                              },
+                              "alignment": "text"
+                             }
+                            },
+                            "customContent": {
+                             "linearLayoutViewModel": {
+                              "items": [
+                               {
+                                "basicContentViewModel": {
+                                 "paragraphs": [
+                                  {
+                                   "text": {
+                                    "content": "text",
+                                    "alignment": "text"
+                                   }
+                                  }
+                                 ]
+                                }
+                               },
+                               {
+                                "linearLayoutViewModel": {
+                                 "items": [
+                                  {
+                                   "buttonViewModel": {
+                                    "title": "text",
+                                    "onTap": {
+                                     "innertubeCommand": {
+                                      "commandMetadata": {
+                                       "webCommandMetadata": {
+                                        "url": "text",
+                                        "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                                        "rootVe": 83769
+                                       }
+                                      },
+                                      "nativeAppDeeplinkEndpoint": {
+                                       "url": "text",
+                                       "timeoutMs": 3000
+                                      }
+                                     }
+                                    },
+                                    "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                                    "isFullWidth": true,
+                                    "type": "BUTTON_VIEW_MODEL_TYPE_FILLED"
+                                   }
+                                  },
+                                  {
+                                   "linearLayoutViewModel": {
+                                    "items": [
+                                     {
+                                      "buttonViewModel": {
+                                       "title": "text",
+                                       "onTap": {
+                                        "innertubeCommand": {
+                                         "dismissDialogEndpoint": {}
+                                        }
+                                       },
+                                       "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                                       "type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+                                      }
+                                     },
+                                     {
+                                      "buttonViewModel": {
+                                       "title": "text",
+                                       "onTap": {
+                                        "innertubeCommand": {
+                                         "commandMetadata": {
+                                          "webCommandMetadata": {
+                                           "url": "https://example.invalid/",
+                                           "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                                           "rootVe": 83769
+                                          }
+                                         },
+                                         "signInEndpoint": {
+                                          "nextEndpoint": {
+                                           "commandMetadata": {
+                                            "webCommandMetadata": {
+                                             "sendPost": true,
+                                             "apiUrl": "/youtubei/v1/like/like"
+                                            }
+                                           },
+                                           "likeEndpoint": {
+                                            "status": "LIKE",
+                                            "target": {
+                                             "videoId": "video000001"
+                                            },
+                                            "likeParams": "text"
+                                           }
+                                          }
+                                         }
+                                        }
+                                       },
+                                       "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                                       "type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+                                      }
+                                     }
+                                    ],
+                                    "linearLayoutContainerConfiguration": {
+                                     "justifyContent": "text",
+                                     "flexDirection": "text",
+                                     "gap": {
+                                      "all": "text"
+                                     }
+                                    }
+                                   }
+                                  }
+                                 ],
+                                 "linearLayoutContainerConfiguration": {
+                                  "flexDirection": "text",
+                                  "gap": {
+                                   "all": "text"
+                                  }
+                                 }
+                                }
+                               }
+                              ],
+                              "linearLayoutContainerConfiguration": {
+                               "flexDirection": "text",
+                               "gap": {
+                                "all": "text"
+                               }
+                              }
+                             }
+                            }
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                   "isFullWidth": false,
+                   "type": "BUTTON_VIEW_MODEL_TYPE_TEXT",
+                   "buttonSize": "BUTTON_VIEW_MODEL_SIZE_LARGE",
+                   "accessibilityId": "text"
+                  }
+                 },
+                 "toggledButtonViewModel": {
+                  "buttonViewModel": {
+                   "iconName": "LIKE",
+                   "onTap": {
+                    "serialCommand": {
+                     "commands": [
+                      {
+                       "logGestureCommand": {
+                        "gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+                       }
+                      },
+                      {
+                       "innertubeCommand": {
+                        "commandMetadata": {
+                         "webCommandMetadata": {
+                          "sendPost": true,
+                          "apiUrl": "/youtubei/v1/like/removelike"
+                         }
+                        },
+                        "likeEndpoint": {
+                         "status": "INDIFFERENT",
+                         "target": {
+                          "videoId": "video000001"
+                         },
+                         "removeLikeParams": "text"
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                   "isFullWidth": false,
+                   "type": "BUTTON_VIEW_MODEL_TYPE_TEXT",
+                   "buttonSize": "BUTTON_VIEW_MODEL_SIZE_LARGE",
+                   "accessibilityId": "text"
+                  }
+                 },
+                 "identifier": "text",
+                 "isTogglingDisabled": true
+                }
+               },
+               "likeStatusEntity": {
+                "key": "text",
+                "likeStatus": "INDIFFERENT"
+               }
+              }
+             }
+            },
+            {
+             "buttonViewModel": {
+              "dislikeButtonViewModel": {
+               "toggleButtonViewModel": {
+                "toggleButtonViewModel": {
+                 "defaultButtonViewModel": {
+                  "buttonViewModel": {
+                   "iconName": "DISLIKE",
+                   "onTap": {
+                    "serialCommand": {
+                     "commands": [
+                      {
+                       "logGestureCommand": {
+                        "gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+                       }
+                      },
+                      {
+                       "innertubeCommand": {
+                        "showDialogCommand": {
+                         "panelLoadingStrategy": {
+                          "inlineContent": {
+                           "dialogViewModel": {
+                            "header": {
+                             "dialogHeaderViewModel": {
+                              "headline": {
+                               "content": "text"
+                              },
+                              "alignment": "text"
+                             }
+                            },
+                            "customContent": {
+                             "linearLayoutViewModel": {
+                              "items": [
+                               {
+                                "basicContentViewModel": {
+                                 "paragraphs": [
+                                  {
+                                   "text": {
+                                    "content": "text",
+                                    "alignment": "text"
+                                   }
+                                  }
+                                 ]
+                                }
+                               },
+                               {
+                                "linearLayoutViewModel": {
+                                 "items": [
+                                  {
+                                   "buttonViewModel": {
+                                    "title": "text",
+                                    "onTap": {
+                                     "innertubeCommand": {
+                                      "commandMetadata": {
+                                       "webCommandMetadata": {
+                                        "url": "text",
+                                        "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                                        "rootVe": 83769
+                                       }
+                                      },
+                                      "nativeAppDeeplinkEndpoint": {
+                                       "url": "text",
+                                       "timeoutMs": 3000
+                                      }
+                                     }
+                                    },
+                                    "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                                    "isFullWidth": true,
+                                    "type": "BUTTON_VIEW_MODEL_TYPE_FILLED"
+                                   }
+                                  },
+                                  {
+                                   "linearLayoutViewModel": {
+                                    "items": [
+                                     {
+                                      "buttonViewModel": {
+                                       "title": "text",
+                                       "onTap": {
+                                        "innertubeCommand": {
+                                         "dismissDialogEndpoint": {}
+                                        }
+                                       },
+                                       "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                                       "type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+                                      }
+                                     },
+                                     {
+                                      "buttonViewModel": {
+                                       "title": "text",
+                                       "onTap": {
+                                        "innertubeCommand": {
+                                         "commandMetadata": {
+                                          "webCommandMetadata": {
+                                           "url": "https://example.invalid/",
+                                           "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                                           "rootVe": 83769
+                                          }
+                                         },
+                                         "signInEndpoint": {
+                                          "nextEndpoint": {
+                                           "commandMetadata": {
+                                            "webCommandMetadata": {
+                                             "sendPost": true,
+                                             "apiUrl": "/youtubei/v1/like/dislike"
+                                            }
+                                           },
+                                           "likeEndpoint": {
+                                            "status": "DISLIKE",
+                                            "target": {
+                                             "videoId": "video000001"
+                                            },
+                                            "dislikeParams": "text"
+                                           }
+                                          }
+                                         }
+                                        }
+                                       },
+                                       "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                                       "type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+                                      }
+                                     }
+                                    ],
+                                    "linearLayoutContainerConfiguration": {
+                                     "justifyContent": "text",
+                                     "flexDirection": "text",
+                                     "gap": {
+                                      "all": "text"
+                                     }
+                                    }
+                                   }
+                                  }
+                                 ],
+                                 "linearLayoutContainerConfiguration": {
+                                  "flexDirection": "text",
+                                  "gap": {
+                                   "all": "text"
+                                  }
+                                 }
+                                }
+                               }
+                              ],
+                              "linearLayoutContainerConfiguration": {
+                               "flexDirection": "text",
+                               "gap": {
+                                "all": "text"
+                               }
+                              }
+                             }
+                            }
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                   "isFullWidth": false,
+                   "type": "BUTTON_VIEW_MODEL_TYPE_TEXT",
+                   "buttonSize": "BUTTON_VIEW_MODEL_SIZE_LARGE",
+                   "accessibilityId": "text"
+                  }
+                 },
+                 "toggledButtonViewModel": {
+                  "buttonViewModel": {
+                   "iconName": "DISLIKE_SELECTED",
+                   "onTap": {
+                    "serialCommand": {
+                     "commands": [
+                      {
+                       "logGestureCommand": {
+                        "gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+                       }
+                      },
+                      {
+                       "innertubeCommand": {
+                        "commandMetadata": {
+                         "webCommandMetadata": {
+                          "sendPost": true,
+                          "apiUrl": "/youtubei/v1/like/removelike"
+                         }
+                        },
+                        "likeEndpoint": {
+                         "status": "INDIFFERENT",
+                         "target": {
+                          "videoId": "video000001"
+                         },
+                         "removeLikeParams": "text"
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                   "isFullWidth": false,
+                   "type": "BUTTON_VIEW_MODEL_TYPE_TEXT",
+                   "buttonSize": "BUTTON_VIEW_MODEL_SIZE_LARGE",
+                   "accessibilityId": "text"
+                  }
+                 },
+                 "isTogglingDisabled": true
+                }
+               }
+              }
+             }
+            },
+            {
+             "buttonViewModel": {
+              "buttonViewModel": {
+               "iconName": "SHARE_ARROW",
+               "onTap": {
+                "serialCommand": {
+                 "commands": [
+                  {
+                   "logGestureCommand": {
+                    "gestureType": "GESTURE_EVENT_TYPE_LOG_GENERIC_CLICK"
+                   }
+                  },
+                  {
+                   "innertubeCommand": {
+                    "commandMetadata": {
+                     "webCommandMetadata": {
+                      "ignoreNavigation": true
+                     }
+                    },
+                    "shareEntityEndpoint": {
+                     "sharePanelType": "SHARE_PANEL_TYPE_UNIFIED_SHARE_PANEL"
+                    }
+                   }
+                  }
+                 ]
+                }
+               },
+               "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+               "isFullWidth": false,
+               "type": "BUTTON_VIEW_MODEL_TYPE_TEXT",
+               "buttonSize": "BUTTON_VIEW_MODEL_SIZE_LARGE",
+               "state": "BUTTON_VIEW_MODEL_STATE_ACTIVE",
+               "accessibilityId": "text"
+              }
+             }
+            },
+            {
+             "buttonViewModel": {
+              "overflowMenuButtonViewModel": {
+               "button": {
+                "buttonViewModel": {
+                 "iconName": "MORE_HORIZ",
+                 "onTap": {
+                  "innertubeCommand": {
+                   "showSheetCommand": {
+                    "panelLoadingStrategy": {
+                     "inlineContent": {
+                      "sheetViewModel": {
+                       "content": {
+                        "listViewModel": {
+                         "listItems": [
+                          {
+                           "toggleableListItemViewModel": {
+                            "defaultListItem": {
+                             "listItemViewModel": {
+                              "title": {
+                               "content": "text"
+                              },
+                              "leadingImage": {
+                               "sources": [
+                                {
+                                 "clientResource": {
+                                  "imageName": "LIKE"
+                                 }
+                                }
+                               ]
+                              },
+                              "accessibilityId": "text"
+                             }
+                            },
+                            "toggledListItem": {
+                             "listItemViewModel": {
+                              "title": {
+                               "content": "text"
+                              },
+                              "leadingImage": {
+                               "sources": [
+                                {
+                                 "clientResource": {
+                                  "imageName": "LIKE"
+                                 }
+                                }
+                               ]
+                              },
+                              "accessibilityId": "text"
+                             }
+                            },
+                            "entitySelectorType": "TOGGLEABLE_LIST_ITEM_ENTITY_SELECTOR_TYPE_LIKE_STATUS_ENTITY_LIKE"
+                           }
+                          },
+                          {
+                           "toggleableListItemViewModel": {
+                            "defaultListItem": {
+                             "listItemViewModel": {
+                              "title": {
+                               "content": "text"
+                              },
+                              "leadingImage": {
+                               "sources": [
+                                {
+                                 "clientResource": {
+                                  "imageName": "DISLIKE"
+                                 }
+                                }
+                               ]
+                              },
+                              "accessibilityId": "text"
+                             }
+                            },
+                            "toggledListItem": {
+                             "listItemViewModel": {
+                              "title": {
+                               "content": "text"
+                              },
+                              "leadingImage": {
+                               "sources": [
+                                {
+                                 "clientResource": {
+                                  "imageName": "DISLIKE_SELECTED"
+                                 }
+                                }
+                               ]
+                              },
+                              "accessibilityId": "text"
+                             }
+                            },
+                            "entitySelectorType": "TOGGLEABLE_LIST_ITEM_ENTITY_SELECTOR_TYPE_LIKE_STATUS_ENTITY_DISLIKE"
+                           }
+                          },
+                          {
+                           "listItemViewModel": {
+                            "title": {
+                             "content": "text"
+                            },
+                            "leadingImage": {
+                             "sources": [
+                              {
+                               "clientResource": {
+                                "imageName": "SHARE_ARROW"
+                               }
+                              }
+                             ]
+                            },
+                            "accessibilityId": "text"
+                           }
+                          },
+                          {
+                           "toggleableListItemViewModel": {
+                            "defaultListItem": {
+                             "listItemViewModel": {
+                              "title": {
+                               "content": "text"
+                              },
+                              "leadingImage": {
+                               "sources": [
+                                {
+                                 "clientResource": {
+                                  "imageName": "BOOKMARK"
+                                 }
+                                }
+                               ]
+                              },
+                              "accessibilityId": "text"
+                             }
+                            },
+                            "toggledListItem": {
+                             "listItemViewModel": {
+                              "title": {
+                               "content": "text"
+                              },
+                              "leadingImage": {
+                               "sources": [
+                                {
+                                 "clientResource": {
+                                  "imageName": "PLAYLIST_ADD_CHECK"
+                                 }
+                                }
+                               ]
+                              },
+                              "accessibilityId": "text"
+                             }
+                            },
+                            "entitySelectorType": "TOGGLEABLE_LIST_ITEM_ENTITY_SELECTOR_TYPE_SAVE_TO_PLAYLIST_LIST_ENTITY"
+                           }
+                          },
+                          {
+                           "listItemViewModel": {
+                            "title": {
+                             "content": "text"
+                            },
+                            "leadingImage": {
+                             "sources": [
+                              {
+                               "clientResource": {
+                                "imageName": "FLAG"
+                               }
+                              }
+                             ]
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       }
+                      }
+                     }
+                    }
+                   }
+                  }
+                 },
+                 "style": "BUTTON_VIEW_MODEL_STYLE_UNKNOWN",
+                 "isFullWidth": false,
+                 "type": "BUTTON_VIEW_MODEL_TYPE_TEXT",
+                 "buttonSize": "BUTTON_VIEW_MODEL_SIZE_LARGE"
+                }
+               },
+               "overflowMenuItems": [
+                {
+                 "toggleableListItemViewModel": {
+                  "defaultListItem": {
+                   "listItemViewModel": {
+                    "title": {
+                     "content": "text"
+                    },
+                    "leadingImage": {
+                     "sources": [
+                      {
+                       "clientResource": {
+                        "imageName": "BOOKMARK"
+                       }
+                      }
+                     ]
+                    },
+                    "accessibilityId": "text"
+                   }
+                  },
+                  "toggledListItem": {
+                   "listItemViewModel": {
+                    "title": {
+                     "content": "text"
+                    },
+                    "leadingImage": {
+                     "sources": [
+                      {
+                       "clientResource": {
+                        "imageName": "PLAYLIST_ADD_CHECK"
+                       }
+                      }
+                     ]
+                    },
+                    "accessibilityId": "text"
+                   }
+                  },
+                  "entitySelectorType": "TOGGLEABLE_LIST_ITEM_ENTITY_SELECTOR_TYPE_SAVE_TO_PLAYLIST_LIST_ENTITY"
+                 }
+                },
+                {
+                 "listItemViewModel": {
+                  "title": {
+                   "content": "text"
+                  },
+                  "leadingImage": {
+                   "sources": [
+                    {
+                     "clientResource": {
+                      "imageName": "FLAG"
+                     }
+                    }
+                   ]
+                  }
+                 }
+                }
+               ],
+               "pushoverOverflowMenuItems": [
+                {
+                 "toggleableListItemViewModel": {
+                  "defaultListItem": {
+                   "listItemViewModel": {
+                    "title": {
+                     "content": "text"
+                    },
+                    "leadingImage": {
+                     "sources": [
+                      {
+                       "clientResource": {
+                        "imageName": "LIKE"
+                       }
+                      }
+                     ]
+                    },
+                    "accessibilityId": "text"
+                   }
+                  },
+                  "toggledListItem": {
+                   "listItemViewModel": {
+                    "title": {
+                     "content": "text"
+                    },
+                    "leadingImage": {
+                     "sources": [
+                      {
+                       "clientResource": {
+                        "imageName": "LIKE"
+                       }
+                      }
+                     ]
+                    },
+                    "accessibilityId": "text"
+                   }
+                  },
+                  "entitySelectorType": "TOGGLEABLE_LIST_ITEM_ENTITY_SELECTOR_TYPE_LIKE_STATUS_ENTITY_LIKE"
+                 }
+                },
+                {
+                 "toggleableListItemViewModel": {
+                  "defaultListItem": {
+                   "listItemViewModel": {
+                    "title": {
+                     "content": "text"
+                    },
+                    "leadingImage": {
+                     "sources": [
+                      {
+                       "clientResource": {
+                        "imageName": "DISLIKE"
+                       }
+                      }
+                     ]
+                    },
+                    "accessibilityId": "text"
+                   }
+                  },
+                  "toggledListItem": {
+                   "listItemViewModel": {
+                    "title": {
+                     "content": "text"
+                    },
+                    "leadingImage": {
+                     "sources": [
+                      {
+                       "clientResource": {
+                        "imageName": "DISLIKE_SELECTED"
+                       }
+                      }
+                     ]
+                    },
+                    "accessibilityId": "text"
+                   }
+                  },
+                  "entitySelectorType": "TOGGLEABLE_LIST_ITEM_ENTITY_SELECTOR_TYPE_LIKE_STATUS_ENTITY_DISLIKE"
+                 }
+                },
+                {
+                 "listItemViewModel": {
+                  "title": {
+                   "content": "text"
+                  },
+                  "leadingImage": {
+                   "sources": [
+                    {
+                     "clientResource": {
+                      "imageName": "SHARE_ARROW"
+                     }
+                    }
+                   ]
+                  },
+                  "accessibilityId": "text"
+                 }
+                }
+               ],
+               "forceEnablePushoverOverflowMenuItems": true
+              }
+             }
+            }
+           ],
+           "barStyle": "VIDEO_ACTION_BAR_STYLE_SEPARATED",
+           "experiments": {
+            "useChannelAnimatedButtonsInActionBar": false,
+            "enableCompactifyVabMarginStartAdjustment": true,
+            "disableAssistantPushover": false
+           },
+           "channelBar": {
+            "compactChannelBarViewModel": {
+             "height": 48,
+             "subscribeButton": {
+              "subscribeButtonViewModel": {
+               "subscribeButtonContent": {
+                "buttonText": "text",
+                "imageName": "text",
+                "subscribeState": {
+                 "key": "text",
+                 "subscribed": false
+                },
+                "onTapCommand": {
+                 "innertubeCommand": {
+                  "showDialogCommand": {
+                   "panelLoadingStrategy": {
+                    "inlineContent": {
+                     "dialogViewModel": {
+                      "header": {
+                       "dialogHeaderViewModel": {
+                        "headline": {
+                         "content": "text"
+                        },
+                        "alignment": "text"
+                       }
+                      },
+                      "customContent": {
+                       "linearLayoutViewModel": {
+                        "items": [
+                         {
+                          "basicContentViewModel": {
+                           "paragraphs": [
+                            {
+                             "text": {
+                              "content": "text",
+                              "alignment": "text"
+                             }
+                            }
+                           ]
+                          }
+                         },
+                         {
+                          "linearLayoutViewModel": {
+                           "items": [
+                            {
+                             "buttonViewModel": {
+                              "title": "text",
+                              "onTap": {
+                               "innertubeCommand": {
+                                "commandMetadata": {
+                                 "webCommandMetadata": {
+                                  "url": "text",
+                                  "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                                  "rootVe": 83769
+                                 }
+                                },
+                                "nativeAppDeeplinkEndpoint": {
+                                 "url": "text",
+                                 "timeoutMs": 3000
+                                }
+                               }
+                              },
+                              "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                              "isFullWidth": true,
+                              "type": "BUTTON_VIEW_MODEL_TYPE_FILLED"
+                             }
+                            },
+                            {
+                             "linearLayoutViewModel": {
+                              "items": [
+                               {
+                                "buttonViewModel": {
+                                 "title": "text",
+                                 "onTap": {
+                                  "innertubeCommand": {
+                                   "dismissDialogEndpoint": {}
+                                  }
+                                 },
+                                 "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                                 "type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+                                }
+                               },
+                               {
+                                "buttonViewModel": {
+                                 "title": "text",
+                                 "onTap": {
+                                  "innertubeCommand": {
+                                   "commandMetadata": {
+                                    "webCommandMetadata": {
+                                     "url": "https://example.invalid/",
+                                     "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                                     "rootVe": 83769
+                                    }
+                                   },
+                                   "signInEndpoint": {
+                                    "nextEndpoint": {
+                                     "commandMetadata": {
+                                      "webCommandMetadata": {
+                                       "url": "/watch?v=video000001",
+                                       "webPageType": "WEB_PAGE_TYPE_WATCH",
+                                       "rootVe": 3832
+                                      }
+                                     },
+                                     "watchEndpoint": {
+                                      "videoId": "video000001"
+                                     }
+                                    }
+                                   }
+                                  }
+                                 },
+                                 "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                                 "type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+                                }
+                               }
+                              ],
+                              "linearLayoutContainerConfiguration": {
+                               "justifyContent": "text",
+                               "flexDirection": "text",
+                               "gap": {
+                                "all": "text"
+                               }
+                              }
+                             }
+                            }
+                           ],
+                           "linearLayoutContainerConfiguration": {
+                            "flexDirection": "text",
+                            "gap": {
+                             "all": "text"
+                            }
+                           }
+                          }
+                         }
+                        ],
+                        "linearLayoutContainerConfiguration": {
+                         "flexDirection": "text",
+                         "gap": {
+                          "all": "text"
+                         }
+                        }
+                       }
+                      }
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               },
+               "unsubscribeButtonContent": {
+                "buttonText": "text",
+                "imageName": "text",
+                "subscribeState": {
+                 "key": "text",
+                 "subscribed": true
+                },
+                "onTapCommand": {
+                 "innertubeCommand": {
+                  "commandMetadata": {
+                   "webCommandMetadata": {
+                    "sendPost": true
+                   }
+                  },
+                  "signalServiceEndpoint": {
+                   "signal": "CLIENT_SIGNAL",
+                   "actions": [
+                    {
+                     "openPopupAction": {
+                      "popup": {
+                       "confirmDialogRenderer": {
+                        "dialogMessages": [
+                         {
+                          "runs": [
+                           {
+                            "text": "text"
+                           },
+                           {
+                            "text": "text"
+                           },
+                           {
+                            "text": "text"
+                           }
+                          ]
+                         }
+                        ],
+                        "confirmButton": {
+                         "buttonRenderer": {
+                          "style": "STYLE_BRAND",
+                          "size": "SIZE_DEFAULT",
+                          "isDisabled": false,
+                          "text": {
+                           "runs": [
+                            {
+                             "text": "text"
+                            }
+                           ]
+                          },
+                          "serviceEndpoint": {
+                           "commandMetadata": {
+                            "webCommandMetadata": {
+                             "sendPost": true,
+                             "apiUrl": "/youtubei/v1/subscription/unsubscribe"
+                            }
+                           },
+                           "unsubscribeEndpoint": {
+                            "channelIds": [
+                             "text"
+                            ]
+                           }
+                          }
+                         }
+                        },
+                        "cancelButton": {
+                         "buttonRenderer": {
+                          "style": "STYLE_TEXT",
+                          "size": "SIZE_DEFAULT",
+                          "isDisabled": false,
+                          "text": {
+                           "runs": [
+                            {
+                             "text": "text"
+                            }
+                           ]
+                          }
+                         }
+                        },
+                        "primaryIsCancel": false
+                       }
+                      },
+                      "popupType": "DIALOG"
+                     }
+                    }
+                   ]
+                  }
+                 }
+                }
+               },
+               "stateEntityStoreKey": "text",
+               "disableNotificationBell": true,
+               "buttonStyle": {
+                "unsubscribedStateStyle": "SUBSCRIBE_BUTTON_VIEW_MODEL_UNSUBSCRIBED_STATE_STYLE_PILL",
+                "subscribedStateStyle": "SUBSCRIBE_BUTTON_VIEW_MODEL_SUBSCRIBED_STATE_STYLE_UNKNOWN",
+                "buttonSize": "SUBSCRIBE_BUTTON_VIEW_MODEL_SIZE_XSMALL",
+                "subscribeButtonAnimationStyle": "SUBSCRIBE_BUTTON_VIEW_MODEL_ANIMATION_STYLE_CAIRO"
+               },
+               "isSignedOut": true,
+               "backgroundStyle": "SUBSCRIBE_BUTTON_VIEW_MODEL_BACKGROUND_STYLE_UNKNOWN",
+               "disableSubscribeButton": false,
+               "channelId": "text",
+               "enableSubscribeButtonPostClickAnimation": true
+              }
+             },
+             "channelBarStyle": "CHANNEL_BAR_STYLE_AVATAR_ONLY_WITH_ACTIONS",
+             "channelBarHeader": {
+              "channelBarHeaderViewModel": {
+               "title": "text",
+               "subtitle": "text",
+               "avatar": {
+                "avatarViewModel": {
+                 "image": {
+                  "sources": [
+                   {
+                    "url": "https://example.invalid/"
+                   }
+                  ]
+                 },
+                 "avatarImageSize": "AVATAR_SIZE_S"
+                }
+               },
+               "onTap": {
+                "innertubeCommand": {
+                 "commandMetadata": {
+                  "webCommandMetadata": {
+                   "url": "/@channel0001",
+                   "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                   "rootVe": 3611,
+                   "apiUrl": "/youtubei/v1/browse"
+                  }
+                 },
+                 "browseEndpoint": {
+                  "browseId": "UCchannel0001",
+                  "canonicalBaseUrl": "/@channel0001"
+                 }
+                }
+               },
+               "style": "CHANNEL_BAR_HEADER_STYLE_SHOW_ONLY_AVATAR",
+               "showSubtitle": true,
+               "titleAccessibilityText": "text"
+              }
+             },
+             "enableCompactChannelBarInnerRefactor": false,
+             "compactChannelBarAnimatedButtonsData": {
+              "enableCompactChannelBarInnerRefactor": false
+             }
+            }
+           }
+          }
+         }
+        ],
+        "videoId": "video000001"
+       }
+      },
+      {
+       "itemSectionRenderer": {
+        "contents": [
+         {
+          "videoMetadataCarouselViewModel": {
+           "carouselTitles": [
+            {
+             "carouselTitleViewModel": {
+              "title": "text",
+              "subtitle": "text",
+              "rightChevronA11yText": "text",
+              "teaserType": "WATCH_UI_TEASER_TYPE_COMMENT"
+             }
+            }
+           ],
+           "carouselItems": [
+            {
+             "carouselItemViewModel": {
+              "carouselItem": {
+               "commentTeaserCarouselItemViewModel": {
+                "onTap": {
+                 "innertubeCommand": {
+                  "showEngagementPanelEndpoint": {
+                   "identifier": {
+                    "tag": "text"
+                   }
+                  }
+                 }
+                },
+                "teasers": [
+                 {
+                  "commentsEntryPointTeaserViewModel": {
+                   "avatar": {
+                    "avatarViewModel": {
+                     "image": {
+                      "sources": [
+                       {
+                        "url": "https://example.invalid/"
+                       }
+                      ],
+                      "processor": {
+                       "borderImageProcessor": {
+                        "circular": true
+                       }
+                      }
+                     },
+                     "avatarImageSize": "AVATAR_SIZE_XS"
+                    }
+                   },
+                   "teaserText": {
+                    "content": "text"
+                   },
+                   "avatarVerticallyCentered": false,
+                   "reducedHorizontalPadding": false,
+                   "author": {
+                    "displayName": "text",
+                    "displayNameLength": 9,
+                    "isVideoOwner": false,
+                    "isInfluencer": false,
+                    "hasVerifiedBadge": false,
+                    "hasMusicBadge": false,
+                    "authorBadgeA11y": "text",
+                    "isHost": false
+                   },
+                   "showAuthorBadge": false,
+                   "isRtl": false,
+                   "isAndroid": false,
+                   "enableAtfAmplifyInfluencersDecoration": false,
+                   "enableAtfAmplifyInfluencersChannelOwnerBadge": true,
+                   "teaserMaxLines": 2,
+                   "replaceAvatarWithAuthorName": false,
+                   "useElcLogging": false,
+                   "animatedTeaserKey": "text",
+                   "teaserType": "COMMENTS_ENTRY_POINT_TEASER_TYPE_UNKNOWN"
+                  }
+                 }
+                ]
+               }
+              },
+              "teaserType": "WATCH_UI_TEASER_TYPE_COMMENT"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "itemSectionRenderer": {
+        "contents": [
+         {
+          "videoWithContextRenderer": {
+           "headline": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "thumbnail": {
+            "thumbnails": [
+             {
+              "url": "https://example.invalid/",
+              "width": 120,
+              "height": 90
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 320,
+              "height": 180
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 480,
+              "height": 360
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 640,
+              "height": 480
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 686,
+              "height": 386
+             }
+            ]
+           },
+           "shortBylineText": {
+            "runs": [
+             {
+              "text": "text",
+              "navigationEndpoint": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "url": "/@channel0002",
+                 "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                 "rootVe": 3611,
+                 "apiUrl": "/youtubei/v1/browse"
+                }
+               },
+               "browseEndpoint": {
+                "browseId": "UCchannel0002",
+                "canonicalBaseUrl": "/@channel0002"
+               }
+              }
+             }
+            ]
+           },
+           "lengthText": {
+            "runs": [
+             {
+              "text": "44:04"
+             }
+            ]
+           },
+           "shortViewCountText": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/watch?v=video000002",
+              "webPageType": "WEB_PAGE_TYPE_WATCH",
+              "rootVe": 3832
+             }
+            },
+            "watchEndpoint": {
+             "videoId": "video000002",
+             "nofollow": true
+            }
+           },
+           "isWatched": false,
+           "videoId": "video000002",
+           "thumbnailOverlays": [
+            {
+             "thumbnailOverlayTimeStatusRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "44:04"
+                }
+               ]
+              },
+              "style": "DEFAULT"
+             }
+            }
+           ],
+           "channelThumbnail": {
+            "channelThumbnailWithLinkRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://example.invalid/",
+                "width": 68,
+                "height": 68
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "commandMetadata": {
+               "webCommandMetadata": {
+                "url": "/@channel0002",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+               }
+              },
+              "browseEndpoint": {
+               "browseId": "UCchannel0002",
+               "canonicalBaseUrl": "/@channel0002"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "videoWithContextRenderer": {
+           "headline": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "thumbnail": {
+            "thumbnails": [
+             {
+              "url": "https://example.invalid/",
+              "width": 120,
+              "height": 90
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 320,
+              "height": 180
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 480,
+              "height": 360
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 640,
+              "height": 480
+             }
+            ]
+           },
+           "shortBylineText": {
+            "runs": [
+             {
+              "text": "text",
+              "navigationEndpoint": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "url": "/@channel0003",
+                 "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                 "rootVe": 3611,
+                 "apiUrl": "/youtubei/v1/browse"
+                }
+               },
+               "browseEndpoint": {
+                "browseId": "UCchannel0003",
+                "canonicalBaseUrl": "/@channel0003"
+               }
+              }
+             }
+            ]
+           },
+           "lengthText": {
+            "runs": [
+             {
+              "text": "23:57"
+             }
+            ]
+           },
+           "shortViewCountText": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/watch?v=video000003",
+              "webPageType": "WEB_PAGE_TYPE_WATCH",
+              "rootVe": 3832
+             }
+            },
+            "watchEndpoint": {
+             "videoId": "video000003",
+             "nofollow": true
+            }
+           },
+           "isWatched": false,
+           "videoId": "video000003",
+           "thumbnailOverlays": [
+            {
+             "thumbnailOverlayTimeStatusRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "23:57"
+                }
+               ]
+              },
+              "style": "DEFAULT"
+             }
+            }
+           ],
+           "channelThumbnail": {
+            "channelThumbnailWithLinkRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://example.invalid/",
+                "width": 68,
+                "height": 68
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "commandMetadata": {
+               "webCommandMetadata": {
+                "url": "/@channel0003",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+               }
+              },
+              "browseEndpoint": {
+               "browseId": "UCchannel0003",
+               "canonicalBaseUrl": "/@channel0003"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "videoWithContextRenderer": {
+           "headline": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "thumbnail": {
+            "thumbnails": [
+             {
+              "url": "https://example.invalid/",
+              "width": 120,
+              "height": 90
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 320,
+              "height": 180
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 480,
+              "height": 360
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 640,
+              "height": 480
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 686,
+              "height": 386
+             }
+            ]
+           },
+           "shortBylineText": {
+            "runs": [
+             {
+              "text": "text",
+              "navigationEndpoint": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "url": "/@channel0004",
+                 "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                 "rootVe": 3611,
+                 "apiUrl": "/youtubei/v1/browse"
+                }
+               },
+               "browseEndpoint": {
+                "browseId": "UCchannel0004",
+                "canonicalBaseUrl": "/@channel0004"
+               }
+              }
+             }
+            ]
+           },
+           "lengthText": {
+            "runs": [
+             {
+              "text": "10:11"
+             }
+            ]
+           },
+           "shortViewCountText": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/watch?v=video000004",
+              "webPageType": "WEB_PAGE_TYPE_WATCH",
+              "rootVe": 3832
+             }
+            },
+            "watchEndpoint": {
+             "videoId": "video000004",
+             "nofollow": true
+            }
+           },
+           "isWatched": false,
+           "videoId": "video000004",
+           "thumbnailOverlays": [
+            {
+             "thumbnailOverlayTimeStatusRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "10:11"
+                }
+               ]
+              },
+              "style": "DEFAULT"
+             }
+            }
+           ],
+           "channelThumbnail": {
+            "channelThumbnailWithLinkRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://example.invalid/",
+                "width": 68,
+                "height": 68
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "commandMetadata": {
+               "webCommandMetadata": {
+                "url": "/@channel0004",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+               }
+              },
+              "browseEndpoint": {
+               "browseId": "UCchannel0004",
+               "canonicalBaseUrl": "/@channel0004"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "videoWithContextRenderer": {
+           "headline": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "thumbnail": {
+            "thumbnails": [
+             {
+              "url": "https://example.invalid/",
+              "width": 120,
+              "height": 90
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 320,
+              "height": 180
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 480,
+              "height": 360
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 640,
+              "height": 480
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 686,
+              "height": 386
+             }
+            ]
+           },
+           "shortBylineText": {
+            "runs": [
+             {
+              "text": "text",
+              "navigationEndpoint": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "url": "/@channel0005",
+                 "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                 "rootVe": 3611,
+                 "apiUrl": "/youtubei/v1/browse"
+                }
+               },
+               "browseEndpoint": {
+                "browseId": "UCchannel0005",
+                "canonicalBaseUrl": "/@channel0005"
+               }
+              }
+             }
+            ]
+           },
+           "lengthText": {
+            "runs": [
+             {
+              "text": "8:01"
+             }
+            ]
+           },
+           "shortViewCountText": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/watch?v=video000005",
+              "webPageType": "WEB_PAGE_TYPE_WATCH",
+              "rootVe": 3832
+             }
+            },
+            "watchEndpoint": {
+             "videoId": "video000005",
+             "nofollow": true
+            }
+           },
+           "isWatched": false,
+           "videoId": "video000005",
+           "thumbnailOverlays": [
+            {
+             "thumbnailOverlayTimeStatusRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "8:01"
+                }
+               ]
+              },
+              "style": "DEFAULT"
+             }
+            }
+           ],
+           "channelThumbnail": {
+            "channelThumbnailWithLinkRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://example.invalid/",
+                "width": 68,
+                "height": 68
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "commandMetadata": {
+               "webCommandMetadata": {
+                "url": "/@channel0005",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+               }
+              },
+              "browseEndpoint": {
+               "browseId": "UCchannel0005",
+               "canonicalBaseUrl": "/@channel0005"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "videoWithContextRenderer": {
+           "headline": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "thumbnail": {
+            "thumbnails": [
+             {
+              "url": "https://example.invalid/",
+              "width": 120,
+              "height": 90
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 320,
+              "height": 180
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 480,
+              "height": 360
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 640,
+              "height": 480
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 686,
+              "height": 386
+             }
+            ]
+           },
+           "shortBylineText": {
+            "runs": [
+             {
+              "text": "text",
+              "navigationEndpoint": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "url": "/@channel0006",
+                 "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                 "rootVe": 3611,
+                 "apiUrl": "/youtubei/v1/browse"
+                }
+               },
+               "browseEndpoint": {
+                "browseId": "UCchannel0006",
+                "canonicalBaseUrl": "/@channel0006"
+               }
+              }
+             }
+            ]
+           },
+           "lengthText": {
+            "runs": [
+             {
+              "text": "26:49"
+             }
+            ]
+           },
+           "shortViewCountText": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/watch?v=video000006",
+              "webPageType": "WEB_PAGE_TYPE_WATCH",
+              "rootVe": 3832
+             }
+            },
+            "watchEndpoint": {
+             "videoId": "video000006",
+             "nofollow": true
+            }
+           },
+           "isWatched": false,
+           "videoId": "video000006",
+           "thumbnailOverlays": [
+            {
+             "thumbnailOverlayTimeStatusRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "26:49"
+                }
+               ]
+              },
+              "style": "DEFAULT"
+             }
+            }
+           ],
+           "channelThumbnail": {
+            "channelThumbnailWithLinkRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://example.invalid/",
+                "width": 68,
+                "height": 68
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "commandMetadata": {
+               "webCommandMetadata": {
+                "url": "/@channel0006",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+               }
+              },
+              "browseEndpoint": {
+               "browseId": "UCchannel0006",
+               "canonicalBaseUrl": "/@channel0006"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "videoWithContextRenderer": {
+           "headline": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "thumbnail": {
+            "thumbnails": [
+             {
+              "url": "https://example.invalid/",
+              "width": 120,
+              "height": 90
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 320,
+              "height": 180
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 480,
+              "height": 360
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 640,
+              "height": 480
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 686,
+              "height": 386
+             }
+            ]
+           },
+           "shortBylineText": {
+            "runs": [
+             {
+              "text": "text",
+              "navigationEndpoint": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "url": "/@channel0007",
+                 "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                 "rootVe": 3611,
+                 "apiUrl": "/youtubei/v1/browse"
+                }
+               },
+               "browseEndpoint": {
+                "browseId": "UCchannel0007",
+                "canonicalBaseUrl": "/@channel0007"
+               }
+              }
+             }
+            ]
+           },
+           "lengthText": {
+            "runs": [
+             {
+              "text": "7:23"
+             }
+            ]
+           },
+           "shortViewCountText": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/watch?v=video000007",
+              "webPageType": "WEB_PAGE_TYPE_WATCH",
+              "rootVe": 3832
+             }
+            },
+            "watchEndpoint": {
+             "videoId": "video000007",
+             "nofollow": true
+            }
+           },
+           "isWatched": false,
+           "videoId": "video000007",
+           "thumbnailOverlays": [
+            {
+             "thumbnailOverlayTimeStatusRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "7:23"
+                }
+               ]
+              },
+              "style": "DEFAULT"
+             }
+            }
+           ],
+           "channelThumbnail": {
+            "channelThumbnailWithLinkRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://example.invalid/",
+                "width": 68,
+                "height": 68
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "commandMetadata": {
+               "webCommandMetadata": {
+                "url": "/@channel0007",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+               }
+              },
+              "browseEndpoint": {
+               "browseId": "UCchannel0007",
+               "canonicalBaseUrl": "/@channel0007"
+              }
+             }
+            }
+           }
+          }
+         }
+        ],
+        "sectionIdentifier": "text"
+       }
+      },
+      {
+       "itemSectionRenderer": {
+        "contents": [
+         {
+          "reelShelfRenderer": {
+           "title": {
+            "runs": [
+             {
+              "text": "Shorts"
+             }
+            ]
+           },
+           "items": [
+            {
+             "shortsLockupViewModel": {
+              "entityId": "text",
+              "onTap": {
+               "innertubeCommand": {
+                "commandMetadata": {
+                 "webCommandMetadata": {
+                  "url": "/shorts/video000008",
+                  "webPageType": "WEB_PAGE_TYPE_SHORTS",
+                  "rootVe": 37414
+                 }
+                },
+                "reelWatchEndpoint": {
+                 "videoId": "video000008",
+                 "thumbnail": {
+                  "thumbnails": [
+                   {
+                    "url": "https://example.invalid/",
+                    "width": 1080,
+                    "height": 1920
+                   }
+                  ],
+                  "isOriginalAspectRatio": true
+                 },
+                 "overlay": {
+                  "reelPlayerOverlayRenderer": {
+                   "style": "REEL_PLAYER_OVERLAY_STYLE_SHORTS",
+                   "reelPlayerNavigationModel": "text"
+                  }
+                 },
+                 "sequenceProvider": "text",
+                 "sequenceParams": "text",
+                 "ustreamerConfig": "text",
+                 "nofollow": true
+                }
+               }
+              },
+              "menuOnTap": {
+               "innertubeCommand": {
+                "showSheetCommand": {
+                 "panelLoadingStrategy": {
+                  "inlineContent": {
+                   "sheetViewModel": {
+                    "content": {
+                     "listViewModel": {
+                      "listItems": [
+                       {
+                        "listItemViewModel": {
+                         "title": {
+                          "content": "text"
+                         },
+                         "leadingImage": {
+                          "sources": [
+                           {
+                            "clientResource": {
+                             "imageName": "FEEDBACK"
+                            }
+                           }
+                          ]
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              },
+              "indexInCollection": 0,
+              "menuOnTapA11yLabel": "text",
+              "overlayMetadata": {
+               "primaryText": {
+                "content": "text"
+               },
+               "secondRow": {
+                "metadataParts": [
+                 {
+                  "text": {
+                   "content": "text"
+                  }
+                 }
+                ]
+               }
+              },
+              "thumbnailViewModel": {
+               "thumbnailViewModel": {
+                "image": {
+                 "sources": [
+                  {
+                   "url": "https://example.invalid/",
+                   "width": 405,
+                   "height": 720
+                  },
+                  {
+                   "url": "https://example.invalid/",
+                   "width": 405,
+                   "height": 608
+                  }
+                 ]
+                }
+               }
+              },
+              "stackedFrameData": {},
+              "titleTruncationStyle": "SHORTS_LOCKUP_TITLE_TRUNCATION_STYLE_UNKNOWN"
+             }
+            }
+           ],
+           "icon": {
+            "iconType": "YOUTUBE_SHORTS_BRAND_24"
+           }
+          }
+         }
+        ],
+        "sectionIdentifier": "text"
+       }
+      },
+      {
+       "itemSectionRenderer": {
+        "contents": [
+         {
+          "videoWithContextRenderer": {
+           "headline": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "thumbnail": {
+            "thumbnails": [
+             {
+              "url": "https://example.invalid/",
+              "width": 120,
+              "height": 90
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 320,
+              "height": 180
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 480,
+              "height": 360
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 640,
+              "height": 480
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 686,
+              "height": 386
+             }
+            ]
+           },
+           "shortBylineText": {
+            "runs": [
+             {
+              "text": "text",
+              "navigationEndpoint": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "url": "/@channel0008",
+                 "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                 "rootVe": 3611,
+                 "apiUrl": "/youtubei/v1/browse"
+                }
+               },
+               "browseEndpoint": {
+                "browseId": "UCchannel0008",
+                "canonicalBaseUrl": "/@channel0008"
+               }
+              }
+             }
+            ]
+           },
+           "lengthText": {
+            "runs": [
+             {
+              "text": "8:17"
+             }
+            ]
+           },
+           "shortViewCountText": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/watch?v=video000009",
+              "webPageType": "WEB_PAGE_TYPE_WATCH",
+              "rootVe": 3832
+             }
+            },
+            "watchEndpoint": {
+             "videoId": "video000009",
+             "nofollow": true
+            }
+           },
+           "isWatched": false,
+           "videoId": "video000009",
+           "thumbnailOverlays": [
+            {
+             "thumbnailOverlayTimeStatusRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "8:17"
+                }
+               ]
+              },
+              "style": "DEFAULT"
+             }
+            }
+           ],
+           "channelThumbnail": {
+            "channelThumbnailWithLinkRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://example.invalid/",
+                "width": 68,
+                "height": 68
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "commandMetadata": {
+               "webCommandMetadata": {
+                "url": "/@channel0008",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+               }
+              },
+              "browseEndpoint": {
+               "browseId": "UCchannel0008",
+               "canonicalBaseUrl": "/@channel0008"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "videoWithContextRenderer": {
+           "headline": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "thumbnail": {
+            "thumbnails": [
+             {
+              "url": "https://example.invalid/",
+              "width": 120,
+              "height": 90
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 320,
+              "height": 180
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 480,
+              "height": 360
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 640,
+              "height": 480
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 686,
+              "height": 386
+             }
+            ]
+           },
+           "shortBylineText": {
+            "runs": [
+             {
+              "text": "text",
+              "navigationEndpoint": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "url": "/@channel0009",
+                 "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                 "rootVe": 3611,
+                 "apiUrl": "/youtubei/v1/browse"
+                }
+               },
+               "browseEndpoint": {
+                "browseId": "UCchannel0009",
+                "canonicalBaseUrl": "/@channel0009"
+               }
+              }
+             }
+            ]
+           },
+           "lengthText": {
+            "runs": [
+             {
+              "text": "12:45"
+             }
+            ]
+           },
+           "shortViewCountText": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/watch?v=video000010",
+              "webPageType": "WEB_PAGE_TYPE_WATCH",
+              "rootVe": 3832
+             }
+            },
+            "watchEndpoint": {
+             "videoId": "video000010",
+             "nofollow": true
+            }
+           },
+           "isWatched": false,
+           "videoId": "video000010",
+           "thumbnailOverlays": [
+            {
+             "thumbnailOverlayTimeStatusRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "12:45"
+                }
+               ]
+              },
+              "style": "DEFAULT"
+             }
+            }
+           ],
+           "channelThumbnail": {
+            "channelThumbnailWithLinkRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://example.invalid/",
+                "width": 68,
+                "height": 68
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "commandMetadata": {
+               "webCommandMetadata": {
+                "url": "/@channel0009",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+               }
+              },
+              "browseEndpoint": {
+               "browseId": "UCchannel0009",
+               "canonicalBaseUrl": "/@channel0009"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "videoWithContextRenderer": {
+           "headline": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "thumbnail": {
+            "thumbnails": [
+             {
+              "url": "https://example.invalid/",
+              "width": 120,
+              "height": 90
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 320,
+              "height": 180
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 480,
+              "height": 360
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 640,
+              "height": 480
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 686,
+              "height": 386
+             }
+            ]
+           },
+           "shortBylineText": {
+            "runs": [
+             {
+              "text": "text",
+              "navigationEndpoint": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "url": "/@channel0010",
+                 "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                 "rootVe": 3611,
+                 "apiUrl": "/youtubei/v1/browse"
+                }
+               },
+               "browseEndpoint": {
+                "browseId": "UCchannel0010",
+                "canonicalBaseUrl": "/@channel0010"
+               }
+              }
+             }
+            ]
+           },
+           "lengthText": {
+            "runs": [
+             {
+              "text": "1:16:24"
+             }
+            ]
+           },
+           "shortViewCountText": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/watch?v=video000011",
+              "webPageType": "WEB_PAGE_TYPE_WATCH",
+              "rootVe": 3832
+             }
+            },
+            "watchEndpoint": {
+             "videoId": "video000011",
+             "nofollow": true,
+             "ustreamerConfig": "text"
+            }
+           },
+           "isWatched": false,
+           "videoId": "video000011",
+           "thumbnailOverlays": [
+            {
+             "thumbnailOverlayTimeStatusRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "1:16:24"
+                }
+               ]
+              },
+              "style": "DEFAULT"
+             }
+            }
+           ],
+           "channelThumbnail": {
+            "channelThumbnailWithLinkRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://example.invalid/",
+                "width": 68,
+                "height": 68
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "commandMetadata": {
+               "webCommandMetadata": {
+                "url": "/@channel0010",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+               }
+              },
+              "browseEndpoint": {
+               "browseId": "UCchannel0010",
+               "canonicalBaseUrl": "/@channel0010"
+              }
+             }
+            }
+           },
+           "badges": [
+            {
+             "metadataBadgeRenderer": {
+              "icon": {
+               "iconType": "PERSON_RADAR_FILLED"
+              },
+              "style": "BADGE_STYLE_TYPE_SIMPLE",
+              "label": "text"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "videoWithContextRenderer": {
+           "headline": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "thumbnail": {
+            "thumbnails": [
+             {
+              "url": "https://example.invalid/",
+              "width": 120,
+              "height": 90
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 320,
+              "height": 180
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 480,
+              "height": 360
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 640,
+              "height": 480
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 686,
+              "height": 386
+             }
+            ]
+           },
+           "shortBylineText": {
+            "runs": [
+             {
+              "text": "text",
+              "navigationEndpoint": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "url": "/@channel0011",
+                 "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                 "rootVe": 3611,
+                 "apiUrl": "/youtubei/v1/browse"
+                }
+               },
+               "browseEndpoint": {
+                "browseId": "UCchannel0011",
+                "canonicalBaseUrl": "/@channel0011"
+               }
+              }
+             }
+            ]
+           },
+           "lengthText": {
+            "runs": [
+             {
+              "text": "7:28"
+             }
+            ]
+           },
+           "shortViewCountText": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/watch?v=video000012",
+              "webPageType": "WEB_PAGE_TYPE_WATCH",
+              "rootVe": 3832
+             }
+            },
+            "watchEndpoint": {
+             "videoId": "video000012",
+             "nofollow": true
+            }
+           },
+           "isWatched": false,
+           "videoId": "video000012",
+           "thumbnailOverlays": [
+            {
+             "thumbnailOverlayTimeStatusRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "7:28"
+                }
+               ]
+              },
+              "style": "DEFAULT"
+             }
+            }
+           ],
+           "channelThumbnail": {
+            "channelThumbnailWithLinkRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://example.invalid/",
+                "width": 68,
+                "height": 68
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "commandMetadata": {
+               "webCommandMetadata": {
+                "url": "/@channel0011",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+               }
+              },
+              "browseEndpoint": {
+               "browseId": "UCchannel0011",
+               "canonicalBaseUrl": "/@channel0011"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "videoWithContextRenderer": {
+           "headline": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "thumbnail": {
+            "thumbnails": [
+             {
+              "url": "https://example.invalid/",
+              "width": 120,
+              "height": 90
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 320,
+              "height": 180
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 480,
+              "height": 360
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 640,
+              "height": 480
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 686,
+              "height": 386
+             }
+            ]
+           },
+           "shortBylineText": {
+            "runs": [
+             {
+              "text": "text",
+              "navigationEndpoint": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "url": "/@channel0012",
+                 "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                 "rootVe": 3611,
+                 "apiUrl": "/youtubei/v1/browse"
+                }
+               },
+               "browseEndpoint": {
+                "browseId": "UCchannel0012",
+                "canonicalBaseUrl": "/@channel0012"
+               }
+              }
+             }
+            ]
+           },
+           "lengthText": {
+            "runs": [
+             {
+              "text": "12:47"
+             }
+            ]
+           },
+           "shortViewCountText": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/watch?v=video000013",
+              "webPageType": "WEB_PAGE_TYPE_WATCH",
+              "rootVe": 3832
+             }
+            },
+            "watchEndpoint": {
+             "videoId": "video000013",
+             "nofollow": true
+            }
+           },
+           "isWatched": false,
+           "videoId": "video000013",
+           "thumbnailOverlays": [
+            {
+             "thumbnailOverlayTimeStatusRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "12:47"
+                }
+               ]
+              },
+              "style": "DEFAULT"
+             }
+            }
+           ],
+           "channelThumbnail": {
+            "channelThumbnailWithLinkRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://example.invalid/",
+                "width": 68,
+                "height": 68
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "commandMetadata": {
+               "webCommandMetadata": {
+                "url": "/@channel0012",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+               }
+              },
+              "browseEndpoint": {
+               "browseId": "UCchannel0012",
+               "canonicalBaseUrl": "/@channel0012"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "videoWithContextRenderer": {
+           "headline": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "thumbnail": {
+            "thumbnails": [
+             {
+              "url": "https://example.invalid/",
+              "width": 120,
+              "height": 90
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 320,
+              "height": 180
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 480,
+              "height": 360
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 640,
+              "height": 480
+             },
+             {
+              "url": "https://example.invalid/",
+              "width": 686,
+              "height": 386
+             }
+            ]
+           },
+           "shortBylineText": {
+            "runs": [
+             {
+              "text": "text",
+              "navigationEndpoint": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "url": "/@channel0013",
+                 "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                 "rootVe": 3611,
+                 "apiUrl": "/youtubei/v1/browse"
+                }
+               },
+               "browseEndpoint": {
+                "browseId": "UCchannel0013",
+                "canonicalBaseUrl": "/@channel0013"
+               }
+              }
+             }
+            ]
+           },
+           "lengthText": {
+            "runs": [
+             {
+              "text": "11:46"
+             }
+            ]
+           },
+           "shortViewCountText": {
+            "runs": [
+             {
+              "text": "text"
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/watch?v=video000014",
+              "webPageType": "WEB_PAGE_TYPE_WATCH",
+              "rootVe": 3832
+             }
+            },
+            "watchEndpoint": {
+             "videoId": "video000014",
+             "nofollow": true
+            }
+           },
+           "isWatched": false,
+           "videoId": "video000014",
+           "thumbnailOverlays": [
+            {
+             "thumbnailOverlayTimeStatusRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "11:46"
+                }
+               ]
+              },
+              "style": "DEFAULT"
+             }
+            }
+           ],
+           "channelThumbnail": {
+            "channelThumbnailWithLinkRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://example.invalid/",
+                "width": 68,
+                "height": 68
+               }
+              ]
+             },
+             "navigationEndpoint": {
+              "commandMetadata": {
+               "webCommandMetadata": {
+                "url": "/@channel0013",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+               }
+              },
+              "browseEndpoint": {
+               "browseId": "UCchannel0013",
+               "canonicalBaseUrl": "/@channel0013"
+              }
+             }
+            }
+           },
+           "badges": [
+            {
+             "metadataBadgeRenderer": {
+              "style": "BADGE_STYLE_TYPE_YPC",
+              "label": "text"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "continuationItemRenderer": {
+           "trigger": "text",
+           "continuationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "sendPost": true,
+              "apiUrl": "/youtubei/v1/next"
+             }
+            },
+            "continuationCommand": {
+             "token": "token",
+             "request": "text"
+            }
+           }
+          }
+         }
+        ],
+        "sectionIdentifier": "text"
+       }
+      }
+     ],
+     "continuations": [
+      {
+       "reloadContinuationData": {
+        "continuation": "token"
+       }
+      }
+     ]
+    }
+   },
+   "autoplay": {
+    "autoplay": {
+     "sets": [
+      {
+       "mode": "text",
+       "autoplayVideo": {
+        "commandMetadata": {
+         "webCommandMetadata": {
+          "url": "/watch?v=video000013",
+          "webPageType": "WEB_PAGE_TYPE_WATCH",
+          "rootVe": 3832
+         }
+        },
+        "watchEndpoint": {
+         "videoId": "video000013"
+        }
+       }
+      }
+     ],
+     "title": {
+      "runs": [
+       {
+        "text": "text"
+       }
+      ]
+     },
+     "countDownSecs": 5
+    }
+   }
+  }
+ },
+ "currentVideoEndpoint": {
+  "commandMetadata": {
+   "webCommandMetadata": {
+    "url": "/watch?v=video000001",
+    "webPageType": "WEB_PAGE_TYPE_WATCH",
+    "rootVe": 3832
+   }
+  },
+  "watchEndpoint": {
+   "videoId": "video000001"
+  }
+ },
+ "playerOverlays": {
+  "playerOverlayRenderer": {
+   "endScreen": {
+    "watchNextEndScreenRenderer": {
+     "results": [
+      {
+       "endScreenVideoRenderer": {
+        "videoId": "video000002",
+        "thumbnail": {
+         "thumbnails": [
+          {
+           "url": "https://example.invalid/",
+           "width": 120,
+           "height": 90
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 320,
+           "height": 180
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 480,
+           "height": 360
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 640,
+           "height": 480
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 686,
+           "height": 386
+          }
+         ]
+        },
+        "title": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "text",
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/@channel0002",
+              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+              "rootVe": 3611,
+              "apiUrl": "/youtubei/v1/browse"
+             }
+            },
+            "browseEndpoint": {
+             "browseId": "UCchannel0002",
+             "canonicalBaseUrl": "/@channel0002"
+            }
+           }
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "44:04"
+          }
+         ]
+        },
+        "lengthInSeconds": 2644,
+        "navigationEndpoint": {
+         "commandMetadata": {
+          "webCommandMetadata": {
+           "url": "/watch?v=video000002",
+           "webPageType": "WEB_PAGE_TYPE_WATCH",
+           "rootVe": 3832
+          }
+         },
+         "watchEndpoint": {
+          "videoId": "video000002"
+         }
+        },
+        "shortViewCountText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "publishedTimeText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "thumbnailOverlays": [
+         {
+          "thumbnailOverlayTimeStatusRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "44:04"
+             }
+            ]
+           },
+           "style": "DEFAULT"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "endScreenVideoRenderer": {
+        "videoId": "video000003",
+        "thumbnail": {
+         "thumbnails": [
+          {
+           "url": "https://example.invalid/",
+           "width": 120,
+           "height": 90
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 320,
+           "height": 180
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 480,
+           "height": 360
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 640,
+           "height": 480
+          }
+         ]
+        },
+        "title": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "text",
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/@channel0003",
+              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+              "rootVe": 3611,
+              "apiUrl": "/youtubei/v1/browse"
+             }
+            },
+            "browseEndpoint": {
+             "browseId": "UCchannel0003",
+             "canonicalBaseUrl": "/@channel0003"
+            }
+           }
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "23:57"
+          }
+         ]
+        },
+        "lengthInSeconds": 1437,
+        "navigationEndpoint": {
+         "commandMetadata": {
+          "webCommandMetadata": {
+           "url": "/watch?v=video000003",
+           "webPageType": "WEB_PAGE_TYPE_WATCH",
+           "rootVe": 3832
+          }
+         },
+         "watchEndpoint": {
+          "videoId": "video000003"
+         }
+        },
+        "shortViewCountText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "publishedTimeText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "thumbnailOverlays": [
+         {
+          "thumbnailOverlayTimeStatusRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "23:57"
+             }
+            ]
+           },
+           "style": "DEFAULT"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "endScreenVideoRenderer": {
+        "videoId": "video000004",
+        "thumbnail": {
+         "thumbnails": [
+          {
+           "url": "https://example.invalid/",
+           "width": 120,
+           "height": 90
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 320,
+           "height": 180
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 480,
+           "height": 360
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 640,
+           "height": 480
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 686,
+           "height": 386
+          }
+         ]
+        },
+        "title": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "text",
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/@channel0004",
+              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+              "rootVe": 3611,
+              "apiUrl": "/youtubei/v1/browse"
+             }
+            },
+            "browseEndpoint": {
+             "browseId": "UCchannel0004",
+             "canonicalBaseUrl": "/@channel0004"
+            }
+           }
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "10:11"
+          }
+         ]
+        },
+        "lengthInSeconds": 611,
+        "navigationEndpoint": {
+         "commandMetadata": {
+          "webCommandMetadata": {
+           "url": "/watch?v=video000004",
+           "webPageType": "WEB_PAGE_TYPE_WATCH",
+           "rootVe": 3832
+          }
+         },
+         "watchEndpoint": {
+          "videoId": "video000004"
+         }
+        },
+        "shortViewCountText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "publishedTimeText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "thumbnailOverlays": [
+         {
+          "thumbnailOverlayTimeStatusRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "10:11"
+             }
+            ]
+           },
+           "style": "DEFAULT"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "endScreenVideoRenderer": {
+        "videoId": "video000005",
+        "thumbnail": {
+         "thumbnails": [
+          {
+           "url": "https://example.invalid/",
+           "width": 120,
+           "height": 90
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 320,
+           "height": 180
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 480,
+           "height": 360
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 640,
+           "height": 480
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 686,
+           "height": 386
+          }
+         ]
+        },
+        "title": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "text",
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/@channel0005",
+              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+              "rootVe": 3611,
+              "apiUrl": "/youtubei/v1/browse"
+             }
+            },
+            "browseEndpoint": {
+             "browseId": "UCchannel0005",
+             "canonicalBaseUrl": "/@channel0005"
+            }
+           }
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "8:01"
+          }
+         ]
+        },
+        "lengthInSeconds": 481,
+        "navigationEndpoint": {
+         "commandMetadata": {
+          "webCommandMetadata": {
+           "url": "/watch?v=video000005",
+           "webPageType": "WEB_PAGE_TYPE_WATCH",
+           "rootVe": 3832
+          }
+         },
+         "watchEndpoint": {
+          "videoId": "video000005"
+         }
+        },
+        "shortViewCountText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "publishedTimeText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "thumbnailOverlays": [
+         {
+          "thumbnailOverlayTimeStatusRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "8:01"
+             }
+            ]
+           },
+           "style": "DEFAULT"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "endScreenVideoRenderer": {
+        "videoId": "video000006",
+        "thumbnail": {
+         "thumbnails": [
+          {
+           "url": "https://example.invalid/",
+           "width": 120,
+           "height": 90
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 320,
+           "height": 180
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 480,
+           "height": 360
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 640,
+           "height": 480
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 686,
+           "height": 386
+          }
+         ]
+        },
+        "title": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "text",
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/@channel0006",
+              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+              "rootVe": 3611,
+              "apiUrl": "/youtubei/v1/browse"
+             }
+            },
+            "browseEndpoint": {
+             "browseId": "UCchannel0006",
+             "canonicalBaseUrl": "/@channel0006"
+            }
+           }
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "26:49"
+          }
+         ]
+        },
+        "lengthInSeconds": 1609,
+        "navigationEndpoint": {
+         "commandMetadata": {
+          "webCommandMetadata": {
+           "url": "/watch?v=video000006",
+           "webPageType": "WEB_PAGE_TYPE_WATCH",
+           "rootVe": 3832
+          }
+         },
+         "watchEndpoint": {
+          "videoId": "video000006"
+         }
+        },
+        "shortViewCountText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "publishedTimeText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "thumbnailOverlays": [
+         {
+          "thumbnailOverlayTimeStatusRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "26:49"
+             }
+            ]
+           },
+           "style": "DEFAULT"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "endScreenVideoRenderer": {
+        "videoId": "video000007",
+        "thumbnail": {
+         "thumbnails": [
+          {
+           "url": "https://example.invalid/",
+           "width": 120,
+           "height": 90
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 320,
+           "height": 180
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 480,
+           "height": 360
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 640,
+           "height": 480
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 686,
+           "height": 386
+          }
+         ]
+        },
+        "title": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "text",
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/@channel0007",
+              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+              "rootVe": 3611,
+              "apiUrl": "/youtubei/v1/browse"
+             }
+            },
+            "browseEndpoint": {
+             "browseId": "UCchannel0007",
+             "canonicalBaseUrl": "/@channel0007"
+            }
+           }
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "7:23"
+          }
+         ]
+        },
+        "lengthInSeconds": 443,
+        "navigationEndpoint": {
+         "commandMetadata": {
+          "webCommandMetadata": {
+           "url": "/watch?v=video000007",
+           "webPageType": "WEB_PAGE_TYPE_WATCH",
+           "rootVe": 3832
+          }
+         },
+         "watchEndpoint": {
+          "videoId": "video000007"
+         }
+        },
+        "shortViewCountText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "publishedTimeText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "thumbnailOverlays": [
+         {
+          "thumbnailOverlayTimeStatusRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "7:23"
+             }
+            ]
+           },
+           "style": "DEFAULT"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "endScreenVideoRenderer": {
+        "videoId": "video000009",
+        "thumbnail": {
+         "thumbnails": [
+          {
+           "url": "https://example.invalid/",
+           "width": 120,
+           "height": 90
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 320,
+           "height": 180
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 480,
+           "height": 360
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 640,
+           "height": 480
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 686,
+           "height": 386
+          }
+         ]
+        },
+        "title": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "text",
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/@channel0008",
+              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+              "rootVe": 3611,
+              "apiUrl": "/youtubei/v1/browse"
+             }
+            },
+            "browseEndpoint": {
+             "browseId": "UCchannel0008",
+             "canonicalBaseUrl": "/@channel0008"
+            }
+           }
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "8:17"
+          }
+         ]
+        },
+        "lengthInSeconds": 497,
+        "navigationEndpoint": {
+         "commandMetadata": {
+          "webCommandMetadata": {
+           "url": "/watch?v=video000009",
+           "webPageType": "WEB_PAGE_TYPE_WATCH",
+           "rootVe": 3832
+          }
+         },
+         "watchEndpoint": {
+          "videoId": "video000009"
+         }
+        },
+        "shortViewCountText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "publishedTimeText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "thumbnailOverlays": [
+         {
+          "thumbnailOverlayTimeStatusRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "8:17"
+             }
+            ]
+           },
+           "style": "DEFAULT"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "endScreenVideoRenderer": {
+        "videoId": "video000010",
+        "thumbnail": {
+         "thumbnails": [
+          {
+           "url": "https://example.invalid/",
+           "width": 120,
+           "height": 90
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 320,
+           "height": 180
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 480,
+           "height": 360
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 640,
+           "height": 480
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 686,
+           "height": 386
+          }
+         ]
+        },
+        "title": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "text",
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/@channel0009",
+              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+              "rootVe": 3611,
+              "apiUrl": "/youtubei/v1/browse"
+             }
+            },
+            "browseEndpoint": {
+             "browseId": "UCchannel0009",
+             "canonicalBaseUrl": "/@channel0009"
+            }
+           }
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "12:45"
+          }
+         ]
+        },
+        "lengthInSeconds": 765,
+        "navigationEndpoint": {
+         "commandMetadata": {
+          "webCommandMetadata": {
+           "url": "/watch?v=video000010",
+           "webPageType": "WEB_PAGE_TYPE_WATCH",
+           "rootVe": 3832
+          }
+         },
+         "watchEndpoint": {
+          "videoId": "video000010"
+         }
+        },
+        "shortViewCountText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "publishedTimeText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "thumbnailOverlays": [
+         {
+          "thumbnailOverlayTimeStatusRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "12:45"
+             }
+            ]
+           },
+           "style": "DEFAULT"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "endScreenVideoRenderer": {
+        "videoId": "video000011",
+        "thumbnail": {
+         "thumbnails": [
+          {
+           "url": "https://example.invalid/",
+           "width": 120,
+           "height": 90
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 320,
+           "height": 180
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 480,
+           "height": 360
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 640,
+           "height": 480
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 686,
+           "height": 386
+          }
+         ]
+        },
+        "title": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "text",
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/@channel0010",
+              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+              "rootVe": 3611,
+              "apiUrl": "/youtubei/v1/browse"
+             }
+            },
+            "browseEndpoint": {
+             "browseId": "UCchannel0010",
+             "canonicalBaseUrl": "/@channel0010"
+            }
+           }
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "1:16:24"
+          }
+         ]
+        },
+        "lengthInSeconds": 4584,
+        "navigationEndpoint": {
+         "commandMetadata": {
+          "webCommandMetadata": {
+           "url": "/watch?v=video000011",
+           "webPageType": "WEB_PAGE_TYPE_WATCH",
+           "rootVe": 3832
+          }
+         },
+         "watchEndpoint": {
+          "videoId": "video000011",
+          "ustreamerConfig": "text"
+         }
+        },
+        "shortViewCountText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "publishedTimeText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "thumbnailOverlays": [
+         {
+          "thumbnailOverlayTimeStatusRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "1:16:24"
+             }
+            ]
+           },
+           "style": "DEFAULT"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "endScreenVideoRenderer": {
+        "videoId": "video000012",
+        "thumbnail": {
+         "thumbnails": [
+          {
+           "url": "https://example.invalid/",
+           "width": 120,
+           "height": 90
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 320,
+           "height": 180
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 480,
+           "height": 360
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 640,
+           "height": 480
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 686,
+           "height": 386
+          }
+         ]
+        },
+        "title": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "text",
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/@channel0011",
+              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+              "rootVe": 3611,
+              "apiUrl": "/youtubei/v1/browse"
+             }
+            },
+            "browseEndpoint": {
+             "browseId": "UCchannel0011",
+             "canonicalBaseUrl": "/@channel0011"
+            }
+           }
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "7:28"
+          }
+         ]
+        },
+        "lengthInSeconds": 448,
+        "navigationEndpoint": {
+         "commandMetadata": {
+          "webCommandMetadata": {
+           "url": "/watch?v=video000012",
+           "webPageType": "WEB_PAGE_TYPE_WATCH",
+           "rootVe": 3832
+          }
+         },
+         "watchEndpoint": {
+          "videoId": "video000012"
+         }
+        },
+        "shortViewCountText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "publishedTimeText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "thumbnailOverlays": [
+         {
+          "thumbnailOverlayTimeStatusRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "7:28"
+             }
+            ]
+           },
+           "style": "DEFAULT"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "endScreenVideoRenderer": {
+        "videoId": "video000013",
+        "thumbnail": {
+         "thumbnails": [
+          {
+           "url": "https://example.invalid/",
+           "width": 120,
+           "height": 90
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 320,
+           "height": 180
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 480,
+           "height": 360
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 640,
+           "height": 480
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 686,
+           "height": 386
+          }
+         ]
+        },
+        "title": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "text",
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/@channel0012",
+              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+              "rootVe": 3611,
+              "apiUrl": "/youtubei/v1/browse"
+             }
+            },
+            "browseEndpoint": {
+             "browseId": "UCchannel0012",
+             "canonicalBaseUrl": "/@channel0012"
+            }
+           }
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "12:47"
+          }
+         ]
+        },
+        "lengthInSeconds": 767,
+        "navigationEndpoint": {
+         "commandMetadata": {
+          "webCommandMetadata": {
+           "url": "/watch?v=video000013",
+           "webPageType": "WEB_PAGE_TYPE_WATCH",
+           "rootVe": 3832
+          }
+         },
+         "watchEndpoint": {
+          "videoId": "video000013"
+         }
+        },
+        "shortViewCountText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "publishedTimeText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "thumbnailOverlays": [
+         {
+          "thumbnailOverlayTimeStatusRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "12:47"
+             }
+            ]
+           },
+           "style": "DEFAULT"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "endScreenVideoRenderer": {
+        "videoId": "video000014",
+        "thumbnail": {
+         "thumbnails": [
+          {
+           "url": "https://example.invalid/",
+           "width": 120,
+           "height": 90
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 320,
+           "height": 180
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 480,
+           "height": 360
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 640,
+           "height": 480
+          },
+          {
+           "url": "https://example.invalid/",
+           "width": 686,
+           "height": 386
+          }
+         ]
+        },
+        "title": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "shortBylineText": {
+         "runs": [
+          {
+           "text": "text",
+           "navigationEndpoint": {
+            "commandMetadata": {
+             "webCommandMetadata": {
+              "url": "/@channel0013",
+              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+              "rootVe": 3611,
+              "apiUrl": "/youtubei/v1/browse"
+             }
+            },
+            "browseEndpoint": {
+             "browseId": "UCchannel0013",
+             "canonicalBaseUrl": "/@channel0013"
+            }
+           }
+          }
+         ]
+        },
+        "lengthText": {
+         "runs": [
+          {
+           "text": "11:46"
+          }
+         ]
+        },
+        "lengthInSeconds": 706,
+        "navigationEndpoint": {
+         "commandMetadata": {
+          "webCommandMetadata": {
+           "url": "/watch?v=video000014",
+           "webPageType": "WEB_PAGE_TYPE_WATCH",
+           "rootVe": 3832
+          }
+         },
+         "watchEndpoint": {
+          "videoId": "video000014"
+         }
+        },
+        "shortViewCountText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "publishedTimeText": {
+         "runs": [
+          {
+           "text": "text"
+          }
+         ]
+        },
+        "thumbnailOverlays": [
+         {
+          "thumbnailOverlayTimeStatusRenderer": {
+           "text": {
+            "runs": [
+             {
+              "text": "11:46"
+             }
+            ]
+           },
+           "style": "DEFAULT"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "title": {
+      "runs": [
+       {
+        "text": "text"
+       }
+      ]
+     }
+    }
+   },
+   "autoplay": {
+    "playerOverlayAutoplayRenderer": {
+     "title": {
+      "runs": [
+       {
+        "text": "text"
+       }
+      ]
+     },
+     "videoTitle": {
+      "runs": [
+       {
+        "text": "text"
+       }
+      ]
+     },
+     "byline": {
+      "runs": [
+       {
+        "text": "text",
+        "navigationEndpoint": {
+         "commandMetadata": {
+          "webCommandMetadata": {
+           "url": "/@channel0012",
+           "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+           "rootVe": 3611,
+           "apiUrl": "/youtubei/v1/browse"
+          }
+         },
+         "browseEndpoint": {
+          "browseId": "UCchannel0012",
+          "canonicalBaseUrl": "/@channel0012"
+         }
+        }
+       }
+      ]
+     },
+     "pauseText": {
+      "runs": [
+       {
+        "text": "text"
+       }
+      ]
+     },
+     "background": {
+      "thumbnails": [
+       {
+        "url": "https://example.invalid/",
+        "width": 120,
+        "height": 90
+       },
+       {
+        "url": "https://example.invalid/",
+        "width": 320,
+        "height": 180
+       },
+       {
+        "url": "https://example.invalid/",
+        "width": 480,
+        "height": 360
+       },
+       {
+        "url": "https://example.invalid/",
+        "width": 640,
+        "height": 480
+       },
+       {
+        "url": "https://example.invalid/",
+        "width": 686,
+        "height": 386
+       }
+      ]
+     },
+     "countDownSecs": 10,
+     "cancelButton": {
+      "buttonRenderer": {
+       "style": "STYLE_DEFAULT",
+       "size": "SIZE_DEFAULT",
+       "isDisabled": false,
+       "text": {
+        "runs": [
+         {
+          "text": "text"
+         }
+        ]
+       }
+      }
+     },
+     "nextButton": {
+      "buttonRenderer": {
+       "style": "STYLE_DEFAULT",
+       "size": "SIZE_DEFAULT",
+       "isDisabled": false,
+       "text": {
+        "runs": [
+         {
+          "text": "text"
+         }
+        ]
+       },
+       "navigationEndpoint": {
+        "commandMetadata": {
+         "webCommandMetadata": {
+          "url": "/watch?v=video000013",
+          "webPageType": "WEB_PAGE_TYPE_WATCH",
+          "rootVe": 3832
+         }
+        },
+        "watchEndpoint": {
+         "videoId": "video000013"
+        }
+       }
+      }
+     },
+     "closeButton": {
+      "buttonRenderer": {
+       "style": "STYLE_DEFAULT",
+       "size": "SIZE_DEFAULT",
+       "isDisabled": false,
+       "icon": {
+        "iconType": "REMOVE"
+       }
+      }
+     },
+     "thumbnailOverlays": [
+      {
+       "thumbnailOverlayTimeStatusRenderer": {
+        "text": {
+         "runs": [
+          {
+           "text": "12:47"
+          }
+         ]
+        },
+        "style": "DEFAULT"
+       }
+      }
+     ],
+     "preferImmediateRedirect": false,
+     "videoId": "video000013",
+     "publishedTimeText": {
+      "runs": [
+       {
+        "text": "text"
+       }
+      ]
+     },
+     "shortViewCountText": {
+      "runs": [
+       {
+        "text": "text"
+       }
+      ]
+     },
+     "countDownSecsForFullscreen": 10
+    }
+   },
+   "videoDetails": {
+    "playerOverlayVideoDetailsRenderer": {
+     "title": {
+      "runs": [
+       {
+        "text": "text"
+       }
+      ]
+     },
+     "subtitle": {
+      "runs": [
+       {
+        "text": "text"
+       },
+       {
+        "text": "text"
+       },
+       {
+        "text": "text"
+       }
+      ]
+     },
+     "onTap": {
+      "showEngagementPanelEndpoint": {
+       "identifier": {
+        "tag": "text"
+       }
+      }
+     }
+    }
+   },
+   "fullscreenEngagement": {
+    "fullscreenEngagementOverlayRenderer": {
+     "title": {
+      "runs": [
+       {
+        "text": "text"
+       }
+      ]
+     },
+     "actionBar": {
+      "fullscreenEngagementActionBarRenderer": {
+       "actionBarButtons": [
+        {
+         "slimMetadataToggleButtonRenderer": {
+          "target": {
+           "videoId": "video000001"
+          },
+          "isLike": true,
+          "button": {
+           "toggleButtonRenderer": {
+            "style": {
+             "styleType": "STYLE_TEXT"
+            },
+            "isToggled": false,
+            "isDisabled": false,
+            "defaultIcon": {
+             "iconType": "LIKE"
+            },
+            "toggledIcon": {
+             "iconType": "LIKE_SELECTED"
+            },
+            "defaultTooltip": "text",
+            "toggledTooltip": "text",
+            "toggledStyle": {
+             "styleType": "STYLE_DEFAULT_ACTIVE"
+            },
+            "defaultNavigationEndpoint": {
+             "commandMetadata": {
+              "webCommandMetadata": {
+               "ignoreNavigation": true
+              }
+             },
+             "modalEndpoint": {
+              "modal": {
+               "modalWithTitleAndButtonRenderer": {
+                "title": {
+                 "runs": [
+                  {
+                   "text": "text"
+                  }
+                 ]
+                },
+                "content": {
+                 "runs": [
+                  {
+                   "text": "text"
+                  }
+                 ]
+                },
+                "button": {
+                 "buttonRenderer": {
+                  "style": "STYLE_BRAND",
+                  "size": "SIZE_DEFAULT",
+                  "isDisabled": false,
+                  "text": {
+                   "runs": [
+                    {
+                     "text": "text"
+                    }
+                   ]
+                  },
+                  "navigationEndpoint": {
+                   "commandMetadata": {
+                    "webCommandMetadata": {
+                     "url": "https://example.invalid/",
+                     "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                     "rootVe": 83769
+                    }
+                   },
+                   "signInEndpoint": {
+                    "nextEndpoint": {
+                     "commandMetadata": {
+                      "webCommandMetadata": {
+                       "url": "/watch?v=video000001",
+                       "webPageType": "WEB_PAGE_TYPE_WATCH",
+                       "rootVe": 3832
+                      }
+                     },
+                     "watchEndpoint": {
+                      "videoId": "video000001"
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            },
+            "toggledAccessibilityData": {}
+           }
+          }
+         }
+        },
+        {
+         "slimMetadataToggleButtonRenderer": {
+          "target": {
+           "videoId": "video000001"
+          },
+          "isDislike": true,
+          "button": {
+           "toggleButtonRenderer": {
+            "style": {
+             "styleType": "STYLE_TEXT"
+            },
+            "isToggled": false,
+            "isDisabled": false,
+            "defaultIcon": {
+             "iconType": "DISLIKE"
+            },
+            "toggledIcon": {
+             "iconType": "DISLIKE_SELECTED"
+            },
+            "defaultTooltip": "text",
+            "toggledTooltip": "text",
+            "toggledStyle": {
+             "styleType": "STYLE_DEFAULT_ACTIVE"
+            },
+            "defaultNavigationEndpoint": {
+             "commandMetadata": {
+              "webCommandMetadata": {
+               "ignoreNavigation": true
+              }
+             },
+             "modalEndpoint": {
+              "modal": {
+               "modalWithTitleAndButtonRenderer": {
+                "title": {
+                 "runs": [
+                  {
+                   "text": "text"
+                  }
+                 ]
+                },
+                "content": {
+                 "runs": [
+                  {
+                   "text": "text"
+                  }
+                 ]
+                },
+                "button": {
+                 "buttonRenderer": {
+                  "style": "STYLE_BRAND",
+                  "size": "SIZE_DEFAULT",
+                  "isDisabled": false,
+                  "text": {
+                   "runs": [
+                    {
+                     "text": "text"
+                    }
+                   ]
+                  },
+                  "navigationEndpoint": {
+                   "commandMetadata": {
+                    "webCommandMetadata": {
+                     "url": "https://example.invalid/",
+                     "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                     "rootVe": 83769
+                    }
+                   },
+                   "signInEndpoint": {
+                    "nextEndpoint": {
+                     "commandMetadata": {
+                      "webCommandMetadata": {
+                       "url": "/watch?v=video000001",
+                       "webPageType": "WEB_PAGE_TYPE_WATCH",
+                       "rootVe": 3832
+                      }
+                     },
+                     "watchEndpoint": {
+                      "videoId": "video000001"
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            },
+            "toggledAccessibilityData": {}
+           }
+          }
+         }
+        },
+        {
+         "slimMetadataButtonRenderer": {
+          "button": {
+           "buttonRenderer": {
+            "style": "STYLE_OPACITY",
+            "size": "SIZE_DEFAULT",
+            "isDisabled": false,
+            "icon": {
+             "iconType": "SHARE_ARROW"
+            },
+            "navigationEndpoint": {
+             "commandMetadata": {
+              "webCommandMetadata": {
+               "ignoreNavigation": true
+              }
+             },
+             "shareEntityEndpoint": {
+              "sharePanelType": "SHARE_PANEL_TYPE_UNIFIED_SHARE_PANEL"
+             }
+            },
+            "tooltip": "text"
+           }
+          }
+         }
+        },
+        {
+         "fullscreenEngagementActionBarSaveButtonRenderer": {
+          "button": {
+           "buttonRenderer": {
+            "style": "STYLE_TEXT",
+            "size": "SIZE_DEFAULT",
+            "isDisabled": false,
+            "icon": {
+             "iconType": "BOOKMARK"
+            },
+            "tooltip": "text",
+            "command": {
+             "showDialogCommand": {
+              "panelLoadingStrategy": {
+               "inlineContent": {
+                "dialogViewModel": {
+                 "header": {
+                  "dialogHeaderViewModel": {
+                   "headline": {
+                    "content": "text"
+                   },
+                   "alignment": "text"
+                  }
+                 },
+                 "customContent": {
+                  "linearLayoutViewModel": {
+                   "items": [
+                    {
+                     "basicContentViewModel": {
+                      "paragraphs": [
+                       {
+                        "text": {
+                         "content": "text",
+                         "alignment": "text"
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    {
+                     "linearLayoutViewModel": {
+                      "items": [
+                       {
+                        "buttonViewModel": {
+                         "title": "text",
+                         "onTap": {
+                          "innertubeCommand": {
+                           "commandMetadata": {
+                            "webCommandMetadata": {
+                             "url": "text",
+                             "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                             "rootVe": 83769
+                            }
+                           },
+                           "nativeAppDeeplinkEndpoint": {
+                            "url": "text",
+                            "timeoutMs": 3000
+                           }
+                          }
+                         },
+                         "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                         "isFullWidth": true,
+                         "type": "BUTTON_VIEW_MODEL_TYPE_FILLED"
+                        }
+                       },
+                       {
+                        "linearLayoutViewModel": {
+                         "items": [
+                          {
+                           "buttonViewModel": {
+                            "title": "text",
+                            "onTap": {
+                             "innertubeCommand": {
+                              "dismissDialogEndpoint": {}
+                             }
+                            },
+                            "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                            "type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+                           }
+                          },
+                          {
+                           "buttonViewModel": {
+                            "title": "text",
+                            "onTap": {
+                             "innertubeCommand": {
+                              "commandMetadata": {
+                               "webCommandMetadata": {
+                                "url": "https://example.invalid/",
+                                "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                                "rootVe": 83769
+                               }
+                              },
+                              "signInEndpoint": {
+                               "nextEndpoint": {
+                                "commandMetadata": {
+                                 "webCommandMetadata": {
+                                  "url": "/watch?v=video000001",
+                                  "webPageType": "WEB_PAGE_TYPE_WATCH",
+                                  "rootVe": 3832
+                                 }
+                                },
+                                "watchEndpoint": {
+                                 "videoId": "video000001"
+                                }
+                               }
+                              }
+                             }
+                            },
+                            "style": "BUTTON_VIEW_MODEL_STYLE_MONO",
+                            "type": "BUTTON_VIEW_MODEL_TYPE_TONAL"
+                           }
+                          }
+                         ],
+                         "linearLayoutContainerConfiguration": {
+                          "justifyContent": "text",
+                          "flexDirection": "text",
+                          "gap": {
+                           "all": "text"
+                          }
+                         }
+                        }
+                       }
+                      ],
+                      "linearLayoutContainerConfiguration": {
+                       "flexDirection": "text",
+                       "gap": {
+                        "all": "text"
+                       }
+                      }
+                     }
+                    }
+                   ],
+                   "linearLayoutContainerConfiguration": {
+                    "flexDirection": "text",
+                    "gap": {
+                     "all": "text"
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   "autonavToggle": {
+    "autoplaySwitchButtonRenderer": {
+     "onEnabledCommand": {
+      "commandMetadata": {
+       "webCommandMetadata": {
+        "sendPost": true,
+        "apiUrl": "/youtubei/v1/account/set_setting"
+       }
+      },
+      "setSettingEndpoint": {
+       "settingItemId": "text",
+       "boolValue": true,
+       "settingItemIdForClient": "text"
+      }
+     },
+     "onDisabledCommand": {
+      "commandMetadata": {
+       "webCommandMetadata": {
+        "sendPost": true,
+        "apiUrl": "/youtubei/v1/account/set_setting"
+       }
+      },
+      "setSettingEndpoint": {
+       "settingItemId": "text",
+       "boolValue": false,
+       "settingItemIdForClient": "text"
+      }
+     },
+     "enabledEduCommand": {
+      "playerToastCommand": {
+       "text": {
+        "runs": [
+         {
+          "text": "text"
+         }
+        ]
+       },
+       "durationMs": 4000
+      }
+     },
+     "disabledEduCommand": {
+      "playerToastCommand": {
+       "text": {
+        "runs": [
+         {
+          "text": "text"
+         }
+        ]
+       },
+       "durationMs": 4000
+      }
+     },
+     "enabledAccessibilityData": {},
+     "disabledAccessibilityData": {},
+     "enabled": true
+    }
+   },
+   "decoratedPlayerBarRenderer": {
+    "decoratedPlayerBarRenderer": {
+     "playerBar": {
+      "multiMarkersPlayerBarRenderer": {
+       "visibleOnLoad": {
+        "key": ""
+       },
+       "markersMap": [
+        {
+         "key": "text",
+         "value": {
+          "heatmap": {
+           "heatmapRenderer": {
+            "maxHeightDp": 40,
+            "minHeightDp": 4,
+            "showHideAnimationDurationMillis": 200,
+            "heatMarkers": [
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 0,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.17032654583454132
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 6350,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.10272592306137085
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 12700,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.10938099026679993
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 19050,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11660554260015488
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 25400,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11261150985956192
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 31750,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.10520314425230026
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 38100,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1052812784910202
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 44450,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11120505630970001
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 50800,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11158305406570435
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 57150,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11147301644086838
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 63500,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.10475887358188629
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 69850,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.10954616963863373
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 76200,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.10942656546831131
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 82550,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11342908442020416
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 88900,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11802446842193604
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 95250,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11167319118976593
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 101600,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11033320426940918
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 107950,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11096017062664032
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 114300,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1125379204750061
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 120650,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11351527273654938
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 127000,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11446720361709595
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 133350,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11428486555814743
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 139700,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11686301231384277
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 146050,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.11827432364225388
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 152400,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.12280359864234924
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 158750,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.12452808767557144
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 165100,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.12634152173995972
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 171450,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1288207471370697
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 177800,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.13137207925319672
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 184150,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.13497371971607208
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 190500,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.15194594860076904
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 196850,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.13645848631858826
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 203200,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.13290998339653015
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 209550,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1304878294467926
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 215900,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.13151681423187256
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 222250,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.13196377456188202
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 228600,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1325923204421997
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 234950,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.13209140300750732
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 241300,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.13446226716041565
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 247650,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.13786296546459198
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 254000,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14094461500644684
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 260350,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.13987205922603607
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 266700,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14183460175991058
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 273050,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1430460512638092
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 279400,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1418139636516571
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 285750,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1397470384836197
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 292100,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14296263456344604
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 298450,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14277105033397675
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 304800,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.140648752450943
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 311150,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1417890191078186
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 317500,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1428704410791397
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 323850,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14557890594005585
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 330200,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14749343693256378
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 336550,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.15195588767528534
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 342900,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14824432134628296
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 349250,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14698106050491333
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 355600,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14659617841243744
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 361950,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14443950355052948
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 368300,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14800669252872467
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 374650,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.15250228345394135
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 381000,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.152435764670372
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 387350,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1468949019908905
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 393700,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1494404673576355
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 400050,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14475764334201813
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 406400,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14467447996139526
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 412750,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14349058270454407
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 419100,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1536434441804886
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 425450,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.15033894777297974
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 431800,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.15192538499832153
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 438150,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.15650595724582672
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 444500,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.15861384570598602
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 450850,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14944665133953094
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 457200,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.15257267653942108
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 463550,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.149347186088562
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 469900,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.14536981284618378
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 476250,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.15258285403251648
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 482600,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.1526227593421936
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 488950,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.15687231719493866
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 495300,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.16176874935626984
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 501650,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.17301703989505768
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 508000,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.19360969960689545
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 514350,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.21951033174991608
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 520700,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.23865333199501038
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 527050,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.2458173930644989
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 533400,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.25207340717315674
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 539750,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.2656698226928711
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 546100,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.2639271914958954
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 552450,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.27497199177742004
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 558800,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.28469088673591614
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 565150,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.29284554719924927
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 571500,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.30461394786834717
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 577850,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.3212166726589203
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 584200,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.3263866603374481
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 590550,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.35921406745910645
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 596900,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.3641892671585083
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 603250,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.372159481048584
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 609600,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.3771413266658783
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 615950,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.38199010491371155
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 622300,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.38177984952926636
+              }
+             },
+             {
+              "heatMarkerRenderer": {
+               "timeRangeStartMillis": 628650,
+               "markerDurationMillis": 6350,
+               "heatMarkerIntensityScoreNormalized": 0.41031453013420105
+              }
+             }
+            ],
+            "heatMarkersDecorations": [
+             {
+              "timedMarkerDecorationRenderer": {
+               "visibleTimeRangeStartMillis": 622300,
+               "visibleTimeRangeEndMillis": 641350,
+               "decorationTimeMillis": 628650,
+               "label": {
+                "runs": [
+                 {
+                  "text": "text"
+                 }
+                ]
+               },
+               "icon": "text"
+              }
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   "fullscreenQuickActionsBar": {
+    "quickActionsViewModel": {
+     "fullscreenRelatedVideosEntryPoint": {
+      "fullscreenRelatedVideosEntryPointViewModel": {
+       "title": {
+        "content": "text"
+       },
+       "subtitle": {
+        "content": "text"
+       },
+       "imageFront": {
+        "sources": [
+         {
+          "url": "https://example.invalid/",
+          "width": 120,
+          "height": 90
+         },
+         {
+          "url": "https://example.invalid/",
+          "width": 320,
+          "height": 180
+         },
+         {
+          "url": "https://example.invalid/",
+          "width": 480,
+          "height": 360
+         },
+         {
+          "url": "https://example.invalid/",
+          "width": 640,
+          "height": 480
+         },
+         {
+          "url": "https://example.invalid/",
+          "width": 686,
+          "height": 386
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "pageVisualEffects": [
+  {
+   "cinematicContainerRenderer": {
+    "presentationStyle": "CINEMATIC_CONTAINER_PRESENTATION_STYLE_DYNAMIC_SINGLE_COLOR",
+    "config": {
+     "lightThemeBackgroundColor": 0,
+     "darkThemeBackgroundColor": 0,
+     "animationConfig": {
+      "minImageUpdateIntervalMs": 5000,
+      "crossfadeDurationMs": 5000,
+      "crossfadeStartOffset": 1,
+      "maxFrameRate": 30
+     },
+     "colorSourceSizeMultiplier": 1.4,
+     "applyClientImageBlur": true,
+     "bottomColorSourceHeightMultiplier": 0.67000002,
+     "maxBottomColorSourceHeight": 260,
+     "colorSourceWidthMultiplier": 1.5,
+     "colorSourceHeightMultiplier": 2.5,
+     "blurStrength": 5,
+     "watchFullscreenConfig": {
+      "colorSourceWidthMultiplier": 1.5,
+      "colorSourceHeightMultiplier": 2.5,
+      "scrimWidthMultiplier": 2.5,
+      "scrimHeightMultiplier": 2.5,
+      "scrimGradientConfig": {
+       "gradientType": "CINEMATIC_CONTAINER_GRADIENT_TYPE_RADIAL",
+       "gradientStartPointX": 0.5,
+       "gradientStartPointY": 0.5,
+       "gradientEndPointX": 1,
+       "gradientEndPointY": 1
+      }
+     },
+     "enableInLightTheme": false
+    },
+    "colorStore": {
+     "sampledColors": [
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      },
+      {
+       "key": "text",
+       "value": 0
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "microformat": {
+  "microformatDataRenderer": {
+   "videoDetails": {
+    "comments": [
+     {
+      "type": "https://example.invalid/",
+      "dateCreated": "text",
+      "text": "text",
+      "author": {
+       "type": "https://example.invalid/",
+       "name": "text",
+       "url": "/@channel0014",
+       "alternateName": "text"
+      },
+      "upvoteCount": 2800
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,5 +1,22 @@
-// Only writer of the usage counter. It keeps nothing in memory, because Firefox may suspend it.
+// Registers the interceptor for the current mode and is the only writer of the usage counter.
+// It keeps nothing in memory, because Firefox may suspend it.
+import { readMode } from "./mode.ts";
 import { USAGE_KEY, addTime, markWarned, readUsage, shouldWarn } from "./usage.ts";
+
+// The registration survives restarts, so the filter is ready before the first page. The mode only changes
+// with the managed storage file, which Firefox reads when it starts.
+const registerInterceptor = async () => {
+  const file = `interceptor-${await readMode()}.js`;
+  const [current] = await browser.scripting.getRegisteredContentScripts({ ids: ["interceptor"] });
+  if (current?.js?.[0]?.endsWith(file)) return;
+  if (current) await browser.scripting.unregisterContentScripts({ ids: ["interceptor"] });
+  await browser.scripting.registerContentScripts([{
+    id: "interceptor", js: [file], matches: browser.runtime.getManifest().host_permissions!,
+    runAt: "document_start", world: "MAIN", persistAcrossSessions: true,
+  }]);
+};
+registerInterceptor();
+browser.runtime.onStartup.addListener(() => {}); // Wakes this script when Firefox starts, in case the mode changed.
 
 export interface ActivityReport { type: "activity"; elapsed: number; visible: boolean }
 

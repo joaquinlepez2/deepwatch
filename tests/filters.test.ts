@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { classify, filterItems, parseDuration } from "../src/filters.ts";
-const home = () => JSON.parse(readFileSync(join(import.meta.dirname, "fixtures/desktop-home-items.json"), "utf8"));
+import { classify, filterItems, hasMinimum, parseDuration } from "../src/filters.ts";
+const fixture = (name: string) => JSON.parse(readFileSync(join(import.meta.dirname, `fixtures/${name}.json`), "utf8"));
+const home = () => fixture("desktop-home-items");
 const video = (time?: string) => ({ videoRenderer: { videoId: "video000001", ...(time && { lengthText: { simpleText: time } }) } });
 const minimum = { minimum: true }, none = { minimum: false };
 
@@ -48,4 +49,33 @@ test("the live badge of a channel avatar does not give the video a duration or a
   assert.ok(item);
   item.richItemRenderer.content.lockupViewModel.contentImage.thumbnailViewModel.overlays = [];
   assert.equal(filterItems([item], minimum).unknownDuration, 1);
+});
+
+test("FIL-02 CA3: live videos in a real search stay without a duration", () => {
+  assert.deepEqual(filterItems(fixture("desktop-search-live"), minimum), { shorts: 0, tooShort: 0, unknownDuration: 0, kept: 20 });
+});
+
+test("FIL-02 CA5 and CA6: where the minimum applies", () => {
+  for (const path of ["/", "/results?search_query=x", "/watch?v=x&list=WL", "/feed/subscriptions", "/playlist?list=PLx", "/@channel/videos"]) assert.equal(hasMinimum("ocio", path), true, path);
+  for (const path of ["/feed/history", "/feed/you", "/playlist?list=WL", "/playlist?list=LL&x=1"]) assert.equal(hasMinimum("ocio", path), false, path);
+  assert.equal(hasMinimum("ocio", "/", "FEhistory"), false);
+  assert.equal(hasMinimum("ocio", "/feed/history", "FEwhat_to_watch"), true);
+  assert.equal(hasMinimum("estudio", "/"), false);
+});
+
+for (const name of ["desktop-home", "desktop-home-continuation", "desktop-search", "desktop-search-continuation", "desktop-watch",
+  "desktop-channel-home", "desktop-channel-videos", "mobile-search", "mobile-search-continuation", "mobile-watch", "mobile-channel-videos"]) {
+  test(`${name}: real data keeps only long or live videos, without Shorts or empty shelves`, () => {
+    const data = fixture(name), first = filterItems(data, minimum), again = filterItems(data, minimum);
+    assert.ok(first.kept + first.tooShort > 0);
+    assert.deepEqual(again, { shorts: 0, tooShort: 0, unknownDuration: 0, kept: first.kept });
+    assert.doesNotMatch(JSON.stringify(data), /"(shortsLockupViewModel|reelShelfRenderer)"|"(richShelfRenderer|gridShelfViewModel)": ?\{[^{}]*"contents":\[\]/);
+  });
+}
+
+test("a live lockup in the real home feed stays", () => {
+  const data = fixture("desktop-home");
+  assert.match(JSON.stringify(data), /THUMBNAIL_OVERLAY_BADGE_STYLE_LIVE/);
+  filterItems(data, minimum);
+  assert.match(JSON.stringify(data), /THUMBNAIL_OVERLAY_BADGE_STYLE_LIVE/);
 });

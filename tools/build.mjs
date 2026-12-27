@@ -8,7 +8,7 @@ const read = (file) => JSON.parse(readFileSync(join(root, file), "utf8"));
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
 await build({
-  entryPoints: ["background", "interceptor", "interface", "popup"].map((n) => join(root, "src", n + ".ts")),
+  entryPoints: ["background", "interceptor-ocio", "interceptor-estudio", "interface", "popup"].map((n) => join(root, "src", n + ".ts")),
   outdir: dist, bundle: true, format: "iife", target: "firefox140", logLevel: "warning",
 });
 copyFileSync(join(root, "src/popup.html"), join(dist, "popup.html"));

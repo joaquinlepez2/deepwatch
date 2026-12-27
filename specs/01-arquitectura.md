@@ -18,6 +18,7 @@ WebExtension Manifest V3 en TypeScript. Un solo paquete para PC y Android.
 - El interceptor no expone permisos ni datos de la extensión a la página. Los mensajes que vienen de la página se validan.
 - El fondo puede suspenderse: su estado se guarda en `storage.local`, nunca solo en memoria.
 - El mismo filtro cubre la carga inicial y la navegación interna de YouTube.
+- La primera vez, el interceptor se registra justo después de instalar la extensión: las pestañas de YouTube ya abiertas hay que recargarlas.
 - El modo se conoce antes de cargar la página: el fondo lo lee y registra con `scripting` el interceptor que corresponde. No se guarda en el almacenamiento de YouTube, que la página puede modificar.
 - Permisos mínimos: `storage`, `scripting` y los dos sitios. Agregar otro exige actualizar esta spec.
 

@@ -1,0 +1,843 @@
+{
+ "contents": {
+  "singleColumnBrowseResultsRenderer": {
+   "tabs": [
+    {
+     "tabRenderer": {
+      "endpoint": {
+       "commandMetadata": {
+        "webCommandMetadata": {
+         "url": "/",
+         "webPageType": "WEB_PAGE_TYPE_BROWSE",
+         "rootVe": 3854,
+         "apiUrl": "/youtubei/v1/browse"
+        }
+       },
+       "browseEndpoint": {
+        "browseId": "FEwhat_to_watch"
+       }
+      },
+      "title": "text",
+      "selected": true,
+      "content": {
+       "richGridRenderer": {
+        "contents": [
+         {
+          "richSectionRenderer": {
+           "content": {
+            "searchBarEntryPointViewModel": {
+             "onTap": {
+              "innertubeCommand": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "url": "text",
+                 "webPageType": "WEB_PAGE_TYPE_SEARCH",
+                 "rootVe": 4724
+                }
+               },
+               "searchEndpoint": {}
+              }
+             },
+             "placeholderText": "text",
+             "topImage": {
+              "sources": [
+               {
+                "url": "https://example.invalid/",
+                "width": 79,
+                "height": 55
+               },
+               {
+                "url": "https://example.invalid/",
+                "width": 158,
+                "height": 110
+               }
+              ]
+             },
+             "topImageHeight": 55,
+             "topImageWidth": 79,
+             "onVoiceSearchTap": {
+              "innertubeCommand": {
+               "commandMetadata": {
+                "webCommandMetadata": {
+                 "sendPost": true
+                }
+               },
+               "signalServiceEndpoint": {
+                "signal": "CLIENT_SIGNAL",
+                "actions": [
+                 {
+                  "openPopupAction": {
+                   "popup": {
+                    "voiceSearchDialogRenderer": {
+                     "placeholderHeader": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     },
+                     "promptHeader": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     },
+                     "exampleQuery1": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     },
+                     "exampleQuery2": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     },
+                     "promptMicrophoneLabel": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     },
+                     "loadingHeader": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     },
+                     "connectionErrorHeader": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     },
+                     "connectionErrorMicrophoneLabel": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     },
+                     "permissionsHeader": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     },
+                     "permissionsSubtext": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     },
+                     "disabledHeader": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     },
+                     "disabledSubtext": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     },
+                     "microphoneButtonAriaLabel": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     },
+                     "exitButton": {
+                      "buttonRenderer": {
+                       "style": "STYLE_DEFAULT",
+                       "size": "SIZE_DEFAULT",
+                       "isDisabled": false,
+                       "icon": {
+                        "iconType": "CLOSE"
+                       }
+                      }
+                     },
+                     "microphoneOffPromptHeader": {
+                      "runs": [
+                       {
+                        "text": "text"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "popupType": "BOTTOM_SHEET"
+                  }
+                 }
+                ]
+               }
+              }
+             },
+             "voiceSearchA11yText": "text",
+             "moreDrawerButton": {
+              "onTap": {
+               "innertubeCommand": {
+                "showMoreDrawerCommand": {
+                 "loadingStrategy": {
+                  "inlineContent": {
+                   "moreDrawerViewModel": {
+                    "header": {
+                     "logoViewModel": {
+                      "lightThemeLogo": {
+                       "sources": [
+                        {
+                         "clientResource": {
+                          "bundleId": "text",
+                          "imageName": "text"
+                         }
+                        }
+                       ]
+                      },
+                      "darkThemeLogo": {
+                       "sources": [
+                        {
+                         "clientResource": {
+                          "bundleId": "text",
+                          "imageName": "text"
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    },
+                    "content": [
+                     {
+                      "navigationItemViewModel": {
+                       "text": {
+                        "content": "text"
+                       },
+                       "icon": {
+                        "sources": [
+                         {
+                          "clientResource": {
+                           "imageName": "MUSIC_CAIRO"
+                          }
+                         }
+                        ]
+                       },
+                       "onTap": {
+                        "parallelCommand": {
+                         "commands": [
+                          {
+                           "innertubeCommand": {
+                            "hideMoreDrawerCommand": {}
+                           }
+                          },
+                          {
+                           "innertubeCommand": {
+                            "commandMetadata": {
+                             "webCommandMetadata": {
+                              "url": "/channel/UCchannel0001",
+                              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                              "rootVe": 3611,
+                              "apiUrl": "/youtubei/v1/browse"
+                             }
+                            },
+                            "browseEndpoint": {
+                             "browseId": "UCchannel0001"
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       }
+                      }
+                     },
+                     {
+                      "navigationItemViewModel": {
+                       "text": {
+                        "content": "text"
+                       },
+                       "icon": {
+                        "sources": [
+                         {
+                          "clientResource": {
+                           "imageName": "LIVE_CAIRO"
+                          }
+                         }
+                        ]
+                       },
+                       "onTap": {
+                        "parallelCommand": {
+                         "commands": [
+                          {
+                           "innertubeCommand": {
+                            "hideMoreDrawerCommand": {}
+                           }
+                          },
+                          {
+                           "innertubeCommand": {
+                            "commandMetadata": {
+                             "webCommandMetadata": {
+                              "url": "/channel/UCchannel0002",
+                              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                              "rootVe": 3611,
+                              "apiUrl": "/youtubei/v1/browse"
+                             }
+                            },
+                            "browseEndpoint": {
+                             "browseId": "UCchannel0002"
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       }
+                      }
+                     },
+                     {
+                      "navigationItemViewModel": {
+                       "text": {
+                        "content": "text"
+                       },
+                       "icon": {
+                        "sources": [
+                         {
+                          "clientResource": {
+                           "imageName": "GAMING_LOGO_CAIRO"
+                          }
+                         }
+                        ]
+                       },
+                       "onTap": {
+                        "parallelCommand": {
+                         "commands": [
+                          {
+                           "innertubeCommand": {
+                            "hideMoreDrawerCommand": {}
+                           }
+                          },
+                          {
+                           "innertubeCommand": {
+                            "commandMetadata": {
+                             "webCommandMetadata": {
+                              "url": "/gaming",
+                              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                              "rootVe": 3611,
+                              "apiUrl": "/youtubei/v1/browse"
+                             }
+                            },
+                            "browseEndpoint": {
+                             "browseId": "UCchannel0003"
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       }
+                      }
+                     },
+                     {
+                      "navigationItemViewModel": {
+                       "text": {
+                        "content": "text"
+                       },
+                       "icon": {
+                        "sources": [
+                         {
+                          "clientResource": {
+                           "imageName": "BROADCAST_CAIRO"
+                          }
+                         }
+                        ]
+                       },
+                       "onTap": {
+                        "parallelCommand": {
+                         "commands": [
+                          {
+                           "innertubeCommand": {
+                            "hideMoreDrawerCommand": {}
+                           }
+                          },
+                          {
+                           "innertubeCommand": {
+                            "commandMetadata": {
+                             "webCommandMetadata": {
+                              "url": "text",
+                              "webPageType": "WEB_PAGE_TYPE_BROWSE",
+                              "rootVe": 6827,
+                              "apiUrl": "/youtubei/v1/browse"
+                             }
+                            },
+                            "browseEndpoint": {
+                             "browseId": "FEpodcasts_destination"
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       }
+                      }
+                     },
+                     {
+                      "navigationItemViewModel": {
+                       "text": {
+                        "content": "text"
+                       },
+                       "icon": {
+                        "sources": [
+                         {
+                          "clientResource": {
+                           "imageName": "PLAYABLES_LOGO_CAIRO"
+                          }
+                         }
+                        ]
+                       },
+                       "onTap": {
+                        "parallelCommand": {
+                         "commands": [
+                          {
+                           "innertubeCommand": {
+                            "hideMoreDrawerCommand": {}
+                           }
+                          },
+                          {
+                           "innertubeCommand": {
+                            "commandMetadata": {
+                             "webCommandMetadata": {
+                              "url": "text",
+                              "webPageType": "WEB_PAGE_TYPE_BROWSE",
+                              "rootVe": 204572,
+                              "apiUrl": "/youtubei/v1/browse"
+                             }
+                            },
+                            "browseEndpoint": {
+                             "browseId": "FEmini_app_destination"
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       }
+                      }
+                     },
+                     {
+                      "navigationItemViewModel": {
+                       "text": {
+                        "content": "text"
+                       },
+                       "icon": {
+                        "sources": [
+                         {
+                          "customImageSource": {
+                           "youtubeIconSource": {
+                            "clientResource": {
+                             "icon": "text"
+                            }
+                           }
+                          }
+                         },
+                         {
+                          "clientResource": {
+                           "imageName": "SPONSORSHIP_STAR"
+                          }
+                         }
+                        ]
+                       },
+                       "onTap": {
+                        "parallelCommand": {
+                         "commands": [
+                          {
+                           "innertubeCommand": {
+                            "hideMoreDrawerCommand": {}
+                           }
+                          },
+                          {
+                           "innertubeCommand": {
+                            "commandMetadata": {
+                             "webCommandMetadata": {
+                              "url": "text",
+                              "webPageType": "WEB_PAGE_TYPE_BROWSE",
+                              "rootVe": 6827,
+                              "apiUrl": "/youtubei/v1/browse"
+                             }
+                            },
+                            "browseEndpoint": {
+                             "browseId": "FEchannel_memberships"
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       }
+                      }
+                     },
+                     {
+                      "dividerViewModel": {
+                       "dividerStyle": "DIVIDER_STYLE_FULL_BLEED_THIN"
+                      }
+                     },
+                     {
+                      "navigationItemViewModel": {
+                       "text": {
+                        "content": "text"
+                       },
+                       "icon": {
+                        "sources": [
+                         {
+                          "clientResource": {
+                           "imageName": "UNPLUGGED_RED_LOGO"
+                          }
+                         }
+                        ]
+                       },
+                       "onTap": {
+                        "parallelCommand": {
+                         "commands": [
+                          {
+                           "innertubeCommand": {
+                            "hideMoreDrawerCommand": {}
+                           }
+                          },
+                          {
+                           "innertubeCommand": {
+                            "commandMetadata": {
+                             "webCommandMetadata": {
+                              "url": "https://example.invalid/",
+                              "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                              "rootVe": 83769
+                             }
+                            },
+                            "urlEndpoint": {
+                             "url": "https://example.invalid/",
+                             "target": "text"
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       },
+                       "disableIconTinting": true
+                      }
+                     },
+                     {
+                      "navigationItemViewModel": {
+                       "text": {
+                        "content": "text"
+                       },
+                       "icon": {
+                        "sources": [
+                         {
+                          "clientResource": {
+                           "imageName": "MUSIC_RED_LOGO"
+                          }
+                         }
+                        ]
+                       },
+                       "onTap": {
+                        "parallelCommand": {
+                         "commands": [
+                          {
+                           "innertubeCommand": {
+                            "hideMoreDrawerCommand": {}
+                           }
+                          },
+                          {
+                           "innertubeCommand": {
+                            "commandMetadata": {
+                             "webCommandMetadata": {
+                              "url": "https://example.invalid/",
+                              "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                              "rootVe": 83769
+                             }
+                            },
+                            "urlEndpoint": {
+                             "url": "https://example.invalid/",
+                             "target": "text"
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       },
+                       "disableIconTinting": true
+                      }
+                     },
+                     {
+                      "navigationItemViewModel": {
+                       "text": {
+                        "content": "text"
+                       },
+                       "icon": {
+                        "sources": [
+                         {
+                          "clientResource": {
+                           "imageName": "KIDS_RED_LOGO"
+                          }
+                         }
+                        ]
+                       },
+                       "onTap": {
+                        "parallelCommand": {
+                         "commands": [
+                          {
+                           "innertubeCommand": {
+                            "hideMoreDrawerCommand": {}
+                           }
+                          },
+                          {
+                           "innertubeCommand": {
+                            "commandMetadata": {
+                             "webCommandMetadata": {
+                              "url": "https://example.invalid/",
+                              "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                              "rootVe": 83769
+                             }
+                            },
+                            "urlEndpoint": {
+                             "url": "https://example.invalid/",
+                             "target": "text"
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       },
+                       "disableIconTinting": true
+                      }
+                     },
+                     {
+                      "navigationItemViewModel": {
+                       "text": {
+                        "content": "text"
+                       },
+                       "icon": {
+                        "sources": [
+                         {
+                          "clientResource": {
+                           "imageName": "YOUTUBE_LABS_RED_LOGO"
+                          }
+                         }
+                        ]
+                       },
+                       "onTap": {
+                        "parallelCommand": {
+                         "commands": [
+                          {
+                           "innertubeCommand": {
+                            "hideMoreDrawerCommand": {}
+                           }
+                          },
+                          {
+                           "innertubeCommand": {
+                            "commandMetadata": {
+                             "webCommandMetadata": {
+                              "url": "text",
+                              "webPageType": "WEB_PAGE_TYPE_BROWSE",
+                              "rootVe": 6827,
+                              "apiUrl": "/youtubei/v1/browse"
+                             }
+                            },
+                            "browseEndpoint": {
+                             "browseId": "SPyoutube_labs"
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       },
+                       "disableIconTinting": true
+                      }
+                     },
+                     {
+                      "navigationItemViewModel": {
+                       "text": {
+                        "content": "text"
+                       },
+                       "icon": {
+                        "sources": [
+                         {
+                          "clientResource": {
+                           "imageName": "YOUTUBE_CREATE_RED_LOGO"
+                          }
+                         }
+                        ]
+                       },
+                       "onTap": {
+                        "parallelCommand": {
+                         "commands": [
+                          {
+                           "innertubeCommand": {
+                            "hideMoreDrawerCommand": {}
+                           }
+                          },
+                          {
+                           "innertubeCommand": {
+                            "commandMetadata": {
+                             "webCommandMetadata": {
+                              "url": "https://example.invalid/",
+                              "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                              "rootVe": 83769
+                             }
+                            },
+                            "urlEndpoint": {
+                             "url": "https://example.invalid/",
+                             "target": "text"
+                            }
+                           }
+                          }
+                         ]
+                        }
+                       },
+                       "disableIconTinting": true
+                      }
+                     }
+                    ],
+                    "privacyTos": {
+                     "privacyTosViewModel": {
+                      "privacyText": {
+                       "content": "text"
+                      },
+                      "tosText": {
+                       "content": "text"
+                      },
+                      "privacyLink": {
+                       "parallelCommand": {
+                        "commands": [
+                         {
+                          "innertubeCommand": {
+                           "hideMoreDrawerCommand": {}
+                          }
+                         },
+                         {
+                          "innertubeCommand": {
+                           "commandMetadata": {
+                            "webCommandMetadata": {
+                             "url": "https://example.invalid/",
+                             "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                             "rootVe": 83769
+                            }
+                           },
+                           "urlEndpoint": {
+                            "url": "https://example.invalid/",
+                            "target": "text"
+                           }
+                          }
+                         }
+                        ]
+                       }
+                      },
+                      "tosLink": {
+                       "parallelCommand": {
+                        "commands": [
+                         {
+                          "innertubeCommand": {
+                           "hideMoreDrawerCommand": {}
+                          }
+                         },
+                         {
+                          "innertubeCommand": {
+                           "commandMetadata": {
+                            "webCommandMetadata": {
+                             "url": "https://example.invalid/",
+                             "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                             "rootVe": 83769
+                            }
+                           },
+                           "urlEndpoint": {
+                            "url": "https://example.invalid/"
+                           }
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             },
+             "moreDrawerButtonUiType": 11760,
+             "searchBarA11yText": "text"
+            }
+           }
+          }
+         },
+         {
+          "richSectionRenderer": {
+           "content": {
+            "feedNudgeRenderer": {
+             "title": {
+              "runs": [
+               {
+                "text": "text"
+               }
+              ]
+             },
+             "subtitle": {
+              "runs": [
+               {
+                "text": "text"
+               }
+              ]
+             },
+             "impressionEndpoint": {
+              "commandMetadata": {
+               "webCommandMetadata": {
+                "sendPost": true,
+                "apiUrl": "/youtubei/v1/feedback"
+               }
+              },
+              "feedbackEndpoint": {
+               "feedbackToken": "text"
+              }
+             },
+             "applyModernizedStyle": true,
+             "contentsLocation": "text",
+             "trimStyle": "FEED_NUDGE_TRIM_STYLE_NO_TRIM",
+             "backgroundStyle": "FEED_NUDGE_BACKGROUND_STYLE_UNKNOWN",
+             "disableDropShadow": false
+            }
+           }
+          }
+         }
+        ],
+        "reflowOptions": {
+         "minimumRowsOfVideosAtStart": 2,
+         "minimumRowsOfVideosBetweenSections": 1
+        }
+       }
+      },
+      "icon": {
+       "iconType": "TAB_HOME"
+      },
+      "tabIdentifier": "FEwhat_to_watch"
+     }
+    }
+   ]
+  }
+ },
+ "header": {
+  "feedTabbedHeaderRenderer": {
+   "title": {
+    "runs": [
+     {
+      "text": "text"
+     }
+    ]
+   }
+  }
+ }
+}
