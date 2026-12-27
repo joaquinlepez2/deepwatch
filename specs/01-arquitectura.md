@@ -62,6 +62,8 @@ Código descartable. Cada una termina con una nota breve: funciona o no, evidenc
 **Si falla:** guardar solo los datos básicos y dibujar tarjetas propias.
 
 ### PT-5: Medir con pantalla apagada
+**Aplazada el 2026-12-27:** no se hace como prueba previa. Se verifica en el teléfono al implementar LIM-01 (CA1 y CA8), en la etapa 3.
+
 ¿El tiempo de reproducción se mide bien en Android con la pantalla bloqueada, sin cortar el audio?
 
 - **CA1:** En una hora con la pantalla bloqueada, el error es menor a 1 minuto.

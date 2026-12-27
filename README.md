@@ -47,7 +47,7 @@ El diseño se valida primero con pruebas técnicas, así que puede cambiar.
 ## Hoja de ruta
 
 - [x] Especificaciones de la v1
-- [ ] Pruebas técnicas
+- [x] Pruebas técnicas
 - [ ] Base del proyecto
 - [ ] Filtrado: Shorts, duración y "Cargar más"
 - [ ] Límite diario

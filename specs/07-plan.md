@@ -4,10 +4,10 @@ Cada etapa termina con algo utilizable y comprobado antes de pasar a la siguient
 
 | Etapa | Historias | Resultado |
 |---|---|---|
-| 0. Pruebas técnicas | PT-1 a PT-5 | Arquitectura confirmada o corregida |
+| 0. Pruebas técnicas | PT-1 a PT-4 (PT-5 pasa a la etapa 3) | Arquitectura confirmada o corregida |
 | 1. Base | Proyecto, pruebas y JSON anonimizados (INS-05 CA1) | Extensión vacía que carga en PC y Android |
 | 2. Filtrado | FIL-01 a FIL-05 | Sin Shorts, sin videos cortos, sin scroll infinito |
-| 3. Límite diario | LIM-01 a LIM-05 | Dos horas por día, con medición |
+| 3. Límite diario | LIM-01 a LIM-05, con PT-5 | Dos horas por día, con medición |
 | 4. Ocio | OCI-01 a OCI-04 | Inicio de 25 videos fijos |
 | 5. Estudio | INS-01, EST-01 a EST-03 | Los dos modos en la PC |
 | 6. Entrega | INS-02 a INS-05 | v1 firmada, instalada y publicada |
