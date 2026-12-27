@@ -4,10 +4,12 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Makes desktop Firefox receive the mobile site.
+export const MOBILE = 'user_pref("general.useragent.override","Mozilla/5.0 (Android 13; Mobile; rv:162.0) Gecko/162.0 Firefox/162.0");';
 
-export async function withFirefox(port, extension, task, env = {}) {
+export async function withFirefox(port, extension, task, env = {}, prefs = "") {
   const profile = mkdtempSync(join(tmpdir(), "deepwatch-"));
-  writeFileSync(join(profile, "user.js"), 'user_pref("media.volume_scale","0.0");user_pref("media.autoplay.default",0);user_pref("intl.accept_languages","es-AR,es");');
+  writeFileSync(join(profile, "user.js"), 'user_pref("media.volume_scale","0.0");user_pref("media.autoplay.default",0);user_pref("intl.accept_languages","es-AR,es");' + prefs);
   const ff = spawn("firefox", ["--headless", "--no-remote", "--profile", profile, "--remote-debugging-port", String(port), "--width", "1400", "--height", "1000", "about:blank"], { stdio: "ignore", env: { ...process.env, ...env } });
   let ws;
   try {

@@ -1,6 +1,6 @@
 # PT-2: Modo por usuario de Linux
 
-**Estado:** funciona en escritorio con los dos usuarios reales. Falta Android.
+**Estado:** funciona en escritorio con los dos usuarios reales, y en Android queda en ocio.
 
 Código descartable. `node probar.mjs` simula usuarios con carpetas personales temporales. `modo.sh` crea, muestra o borra el archivo de modo del usuario actual.
 
@@ -26,7 +26,7 @@ Con los dos usuarios reales de la PC (prueba manual), mientras existía el archi
 | Criterio | Resultado |
 |---|---|
 | CA1: con `estudio`, la extensión lee ese modo | Cumple |
-| CA2: sin archivo, o en Android, queda en ocio sin errores | Cumple en escritorio, falta Android |
+| CA2: sin archivo, o en Android, queda en ocio sin errores | Cumple. En Android 13 con Firefox 162, `storage.managed` devuelve un error que se trata como ocio (`node telefono.mjs`) |
 | CA3: el archivo de un usuario no afecta al otro | Cumple |
 
 ## Hallazgos para las próximas etapas

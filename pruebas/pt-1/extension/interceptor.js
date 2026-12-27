@@ -34,6 +34,8 @@
     if (!o || typeof o !== "object") return null;
     if (item.richSectionRenderer?.content?.richShelfRenderer?.icon?.iconType === "YOUTUBE_SHORTS_BRAND_24" ||
         item.richSectionRenderer?.content?.richShelfRenderer?.isShorts) return { short: true };
+    const shelf = (o.gridShelfViewModel ?? item.richSectionRenderer?.content?.gridShelfViewModel)?.contents; // Mobile: remove the whole shelf, title included.
+    if (shelf?.length && shelf.every((i) => i.shortsLockupViewModel)) return { short: true };
     if (o.reelShelfRenderer || o.shortsLockupViewModel || o.reelItemRenderer) return { short: true };
     const v = o.videoRenderer || o.compactVideoRenderer || o.gridVideoRenderer || o.videoWithContextRenderer;
     if (v?.videoId) return { id: v.videoId, s: seconds(text(v.lengthText)) };

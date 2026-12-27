@@ -4,7 +4,7 @@
   const log = (window.__pt4 = { mode: null, requests: 0, batches: [], unknown: [], homeFetches: 0, errors: [] });
   // Counts only, no titles or IDs, so it is safe to share. The code changes if the list does.
   log.resumen = () => {
-    const ids = [...document.querySelectorAll("ytd-rich-item-renderer")].filter((e) => e.getBoundingClientRect().height)
+    const ids = [...document.querySelectorAll("ytd-rich-item-renderer, ytm-rich-item-renderer")].filter((e) => e.getBoundingClientRect().height)
       .map((e) => e.querySelector('a[href*="/watch?v="]')?.getAttribute("href").match(/v=([\w-]{11})/)?.[1]);
     const code = [...ids.join()].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
     return `PT-4 | sesión ${window.ytcfg?.get?.("LOGGED_IN") ? "sí" : "no"} | ${log.mode} | videos ${ids.length} (${new Set(ids).size} únicos) | pedidos ${log.requests} | tandas ${log.batches.map((b) => b.added + "/" + b.videos).join(" ") || "-"} | lista ${code} | errores ${log.errors.join("; ") || 0}`;
@@ -29,6 +29,11 @@
     if (l?.contentType === "LOCKUP_CONTENT_TYPE_VIDEO") {
       const b = badges(l.contentImage);
       return { id: l.contentId, s: b.map(seconds).find((s) => s !== null) ?? null, b };
+    }
+    const m = c?.videoWithContextRenderer; // Mobile site.
+    if (m?.videoId) {
+      const time = m.lengthText?.simpleText ?? m.lengthText?.runs?.map((r) => r.text).join("");
+      return { id: m.videoId, s: seconds(time), b: [time ?? "?"] };
     }
     if (v?.videoId) return { id: v.videoId, s: seconds(v.lengthText?.simpleText), b: [] };
     return null;
@@ -58,14 +63,16 @@
     log.batches.push({ videos, added });
   };
 
-  const grid = (data) => data?.contents?.twoColumnBrowseResultsRenderer?.tabs?.map((t) => t.tabRenderer?.content?.richGridRenderer).find(Boolean);
+  const grid = (data) => (data?.contents?.twoColumnBrowseResultsRenderer ?? data?.contents?.singleColumnBrowseResultsRenderer)?.tabs?.map((t) => t.tabRenderer?.content?.richGridRenderer).find(Boolean);
   const appended = (data) => data?.onResponseReceivedActions?.map((a) => a.appendContinuationItemsAction).find((a) => a?.continuationItems);
 
   // Full page load. The setter cannot wait, so without a saved list it leaves only YouTube's
   // own continuation item: the page shows its spinner and asks for more, and fetch answers.
   const initial = (data) => {
     const g = grid(data);
-    if (!g) return;
+    // Mobile assigns the data twice, as text and as an object: the mark survives the round trip.
+    if (!g || g.deepwatch) return;
+    g.deepwatch = true;
     const saved = load();
     delete g.header;
     if (saved) { log.mode = "saved"; g.contents = saved.items; return; }
@@ -78,7 +85,12 @@
   let value;
   Object.defineProperty(window, "ytInitialData", {
     configurable: true, enumerable: true, get: () => value,
-    set: (v) => { value = v; if (isHome()) try { initial(v); } catch (e) { log.errors.push(String(e)); } },
+    set: (v) => {
+      value = v;
+      if (isHome()) try {
+        if (typeof v === "string") { const data = JSON.parse(v); initial(data); value = JSON.stringify(data); } else initial(v);
+      } catch (e) { log.errors.push(String(e)); }
+    },
   });
 
   const nativeFetch = window.fetch;
