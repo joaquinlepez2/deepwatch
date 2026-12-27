@@ -15,9 +15,11 @@ export function startLoadMore(): void {
   box.append(notice, button);
   button.addEventListener("click", () => document.dispatchEvent(new Event(PRESS_EVENT)));
 
+  // Mobile comments scroll inside a panel, so the position of the page says nothing there.
+  const inPanel = () => location.host === "m.youtube.com" && location.pathname === "/watch";
   const draw = () => {
     const page = document.documentElement;
-    const show = state !== "none" && page.scrollHeight - (scrollY + innerHeight) < NEAR_END;
+    const show = state !== "none" && (inPanel() || page.scrollHeight - (scrollY + innerHeight) < NEAR_END);
     button.textContent = state === "loading" ? "Cargando…" : "Cargar más";
     button.disabled = state === "loading";
     notice.hidden = state !== "empty";

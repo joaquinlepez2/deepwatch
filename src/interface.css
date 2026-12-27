@@ -1,1 +1,18 @@
+/* Everything here backs up the data filter. The mobile and menu selectors are not verified yet. */
 html[data-deepwatch-more] ytd-continuation-item-renderer { visibility: hidden; }
+
+/* FIL-01: Shorts */
+ytd-reel-shelf-renderer, ytm-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts],
+ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+:is(ytd-video-renderer, ytd-rich-item-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model):has(a[href^="/shorts/"]),
+:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(a:is([title="Shorts"], [href^="/shorts"], [href^="/feed/trending"], [href^="/feed/explore"])),
+ytm-pivot-bar-item-renderer:has(.pivot-shorts), yt-tab-shape[tab-title="Shorts"],
+/* FIL-04: notifications, end screens and previews */
+ytd-notification-topbar-button-renderer, .ytp-ce-element, .ytp-endscreen-content, ytd-video-preview,
+/* FIL-04 CA2: folded comments */
+html:not([data-deepwatch-comments]) ytd-comments,
+/* FIL-05 CA1: sections that could not be filtered */
+html[data-deepwatch-failed~="inicio"] :is(ytd-browse[page-subtype="home"], ytm-browse),
+html[data-deepwatch-failed~="relacionados"] :is(ytd-watch-next-secondary-results-renderer, ytm-item-section-renderer[section-identifier="related-items"]) {
+  display: none !important;
+}

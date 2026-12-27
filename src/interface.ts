@@ -1,6 +1,11 @@
 // Runs isolated from the page. The attribute scopes the fallback CSS and shows that the extension is active.
+import { startComments } from "./comments.ts";
 import { startDailyLimit } from "./daily-limit.ts";
 import { startLoadMore } from "./load-more.ts";
+import { startNotices } from "./notices.ts";
 document.documentElement.dataset.deepwatch = browser.runtime.getManifest().version;
-startDailyLimit();
-startLoadMore();
+if (startNotices()) {
+  startDailyLimit();
+  startLoadMore();
+  startComments();
+}

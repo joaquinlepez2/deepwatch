@@ -48,9 +48,11 @@ const results = `<!doctype html><div style="height:3000px"></div><script>
   var ytInitialData = ${JSON.stringify({ contents: [video("a", "1:00:00"), next(1)] })};
   window.more = (n) => { window.got = null; fetch("/youtubei/v1/search?x=1", { method: "POST", body: JSON.stringify({ continuation: String(n) }) }).then((r) => r.json()).then((d) => (window.got = d), (e) => (window.got = e.name)); };
 </script>`;
+const watch = `<!doctype html><div style="height:300px">video</div><ytd-comments style="display:block;height:200px">comments</ytd-comments>`;
+const broken = `<!doctype html><ytd-browse page-subtype="home" style="display:block;height:200px">feed</ytd-browse><script>var ytInitialData = { contents: { newGrid: [{ newCard: { videoId: "a" } }] } };</script>`;
 const feed = `<!doctype html><script>var ytInitialData = ${raw("desktop-search")};</script>`;
 const server = createServer((q, r) => q.url.startsWith("/youtubei/") ? answer(q, r)
-  : r.setHeader("content-type", "text/html").end(q.url === "/results" ? feed : q.url === "/results?more" ? results : page)).listen(0, "127.0.0.1");
+  : r.setHeader("content-type", "text/html").end(q.url === "/results" ? feed : q.url.startsWith("/watch") ? watch : q.url === "/?broken" ? broken : q.url === "/results?more" ? results : page)).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 const url = `http://127.0.0.1:${server.address().port}/`;
 const check = (name, ok, extra = "") => { console.log(`${ok ? "ok  " : "FAIL"} ${name} ${extra}`); if (!ok) process.exitCode = 1; };
@@ -85,6 +87,23 @@ const filters = () => withFirefox(9372, filtering, async (b) => {
     for (let i = 0; i < 10 && !clean; i++) { await b.go(url + "results"); clean = !(await b.run("return JSON.stringify(ytInitialData).includes('shortsLockupViewModel')")); }
     check("FIL-01 initial data has no Shorts", clean && (await b.run("return JSON.stringify(ytInitialData).includes('sectionListRenderer')")));
     check("FIL-01 responses have no Shorts", await b.run(`const t = await (await fetch("/youtubei/v1/search?x=1", { method: "POST", body: "{}" })).text(); return !t.includes("shortsLockupViewModel") && t.includes("continuationItemRenderer")`));
+    await b.go(url + "shorts/abc");
+    const HOME_NOTICE = 'location.pathname + location.search === "/" && document.querySelector("deepwatch-layer")';
+    check("FIL-01 CA4 a Shorts address lands on the home page with a notice", await b.until(HOME_NOTICE, 5000));
+    await b.go(url + "watch?v=a");
+    await b.run('history.pushState({}, "", "/shorts/abc")');
+    check("FIL-01 CA4 so does opening a Short from the site", await b.until(HOME_NOTICE, 5000));
+    await b.go(url + "?broken");
+    check("FIL-05 CA1 an unknown home is hidden, with a notice", await b.until('document.querySelector("deepwatch-layer")', 3000) && (await b.run('return document.querySelector("ytd-browse").getBoundingClientRect().height')) === 0);
+    await b.shot(join(tmpdir(), "deepwatch-broken.png"));
+    const COMMENTS = 'document.querySelector("ytd-comments").getBoundingClientRect().height > 0';
+    await b.go(url + "watch?v=a");
+    check("FIL-04 CA2 comments start folded", await b.until('document.querySelector("deepwatch-layer")', 3000) && !(await b.run(`return ${COMMENTS}`)));
+    await b.shot(join(tmpdir(), "deepwatch-comments.png"));
+    await b.click(...(await b.run('const r = document.querySelector("deepwatch-layer").getBoundingClientRect(); return [Math.round(r.x + 40), Math.round(r.y + r.height / 2)]')));
+    check("FIL-04 CA2 one click opens them", await b.until(COMMENTS, 2000));
+    await b.run('history.pushState({}, "", "/watch?v=b")');
+    check("FIL-04 CA2 and they fold again on the next video", await b.until(`!(${COMMENTS})`, 2000));
     await b.go(url + "results?more");
     await b.run("more(1)");
     await sleep(800);

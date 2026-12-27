@@ -30,13 +30,13 @@ Como usuario, quiero decidir cuándo ver más resultados.
 
 ## FIL-04: Ocultar distracciones
 - **CA1:** No se muestran tendencias, notificaciones, pantallas finales ni vistas previas animadas.
-- **CA2:** Los comentarios empiezan plegados en cada video y se abren con un clic.
+- **CA2:** Los comentarios empiezan plegados en cada video y se abren con un clic. En `m.youtube.com` ya se abren aparte, con un toque.
 - **CA3:** Una vez abiertos, los comentarios no cargan más sin una acción del usuario.
 
 ## FIL-05: Fallo seguro
 Como usuario, quiero que un cambio de YouTube no me devuelva el feed sin filtrar.
 
-- **CA1:** Si no se reconoce la estructura del inicio o de los relacionados, esa sección se oculta y aparece un aviso.
+- **CA1:** Si no se reconoce la estructura del inicio o de los relacionados, esa sección se oculta y aparece un aviso. Si un video no trae la sección de relacionados, no hay aviso: algunos no tienen.
 - **CA2:** La búsqueda y la reproducción siguen funcionando aunque falle el filtro.
 - **CA3:** Un error de la extensión nunca deja la página en blanco.
 - **CA4:** El aviso indica la superficie y la versión, sin datos personales.

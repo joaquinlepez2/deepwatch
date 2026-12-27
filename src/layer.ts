@@ -8,6 +8,7 @@ const STYLE = `
     border-radius: 10px; background: #14171c; color: #e8eaed; font: 15px/1.4 system-ui, sans-serif; box-shadow: 0 2px 16px #0008; }
   aside.corner { right: 16px; } aside.corner button { margin-left: 12px; }
   aside.center { left: 50%; transform: translateX(-50%); width: max-content; text-align: center; } aside.center p { margin: 0 0 8px; }
+  section { margin: 16px 0; font: 15px/1.4 system-ui, sans-serif; color: #8a919c; }
   button { padding: 6px 12px; border: 1px solid #8a919c; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
   button:disabled { opacity: .6; cursor: default; }`;
 

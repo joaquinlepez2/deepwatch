@@ -1318,7 +1318,7 @@
           "screenReaderOnly": true
          }
         },
-        "sectionIdentifier": "text"
+        "sectionIdentifier": "comment-item-section"
        }
       }
      ]
@@ -6669,7 +6669,7 @@
           }
          }
         ],
-        "sectionIdentifier": "text"
+        "sectionIdentifier": "sid-wn-chips"
        }
       }
      ]
@@ -8750,7 +8750,7 @@
              "commands": [
               {
                "showEngagementPanelEndpoint": {
-                "panelIdentifier": "text"
+                "panelIdentifier": "engagement-panel-comments-section"
                }
               },
               {
@@ -8780,7 +8780,7 @@
           "onTap": {
            "innertubeCommand": {
             "hideEngagementPanelEndpoint": {
-             "panelIdentifier": "text"
+             "panelIdentifier": "engagement-panel-comments-section"
             }
            }
           },

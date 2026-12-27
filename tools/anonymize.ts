@@ -34,6 +34,8 @@ export function anonymize(input: Json): Json {
     if (isSafe(value)) return value;
     // Enums are kept only under keys that hold types, never under free text or identifiers.
     if (ENUM.test(value) && /(type|style|iconName|imageName|status|signal|size|state|layout|position)$/i.test(key)) return value;
+    // Names of page sections, the same for everybody.
+    if (/^(section|panel)Identifier$/.test(key) && /^[a-z]+(-[a-z]+)+$/.test(value)) return value;
     if (/^(videoId|contentId|videoIds)$/.test(key)) return /^[\w-]{11}$/.test(value) ? video(value) : list(value);
     if (key === "playlistId") return list(value);
     if (key === "browseId") return value.startsWith("UC") ? channel(value) : value.startsWith("VL") ? "VL" + list(value.slice(2)) : "text";

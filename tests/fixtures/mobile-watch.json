@@ -20,7 +20,7 @@
            "onTap": {
             "innertubeCommand": {
              "showEngagementPanelEndpoint": {
-              "panelIdentifier": "text",
+              "panelIdentifier": "video-description-ep-identifier",
               "forcePortrait": false,
               "engagementPanelPresentationConfigs": {
                "engagementPanelPopupPresentationConfig": {
@@ -63,7 +63,7 @@
              "truncationTextOnTap": {
               "innertubeCommand": {
                "showEngagementPanelEndpoint": {
-                "panelIdentifier": "text",
+                "panelIdentifier": "video-description-ep-identifier",
                 "forcePortrait": false,
                 "engagementPanelPresentationConfigs": {
                  "engagementPanelPopupPresentationConfig": {
@@ -2094,7 +2094,7 @@
           }
          }
         ],
-        "sectionIdentifier": "text"
+        "sectionIdentifier": "related-items"
        }
       },
       {
@@ -2226,7 +2226,7 @@
           }
          }
         ],
-        "sectionIdentifier": "text"
+        "sectionIdentifier": "related-items"
        }
       },
       {
@@ -3056,7 +3056,7 @@
           }
          }
         ],
-        "sectionIdentifier": "text"
+        "sectionIdentifier": "related-items"
        }
       }
      ],

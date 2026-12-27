@@ -12,16 +12,18 @@ export const hasLoadMore = (path: string): boolean => !/^\/($|\?|watch\b|shorts\
 /**
  * Continuations that YouTube requests on its own at the end of a list. They come after other items;
  * one that is alone fills a panel the user has just opened, and must not wait.
+ * With `commentsOnly`, only the ones that follow comments (FIL-04 CA3).
  */
-export const scrollTokens = (data: Data, found: string[] = []): string[] => {
+export const scrollTokens = (data: Data, commentsOnly = false, found: string[] = []): string[] => {
   if (!data || typeof data !== "object") return found;
-  if (Array.isArray(data) && data.length > 1) {
+  if (Array.isArray(data) && data.length > 1 && (!commentsOnly || data.some((item) => item?.commentThreadRenderer))) {
     for (const item of data) {
+      if (item?.continuationItemRenderer?.button && commentsOnly) continue; // Already waits for a click.
       const token = item?.continuationItemRenderer?.continuationEndpoint?.continuationCommand?.token;
       if (typeof token === "string") found.push(token);
     }
   }
-  for (const value of Object.values(data)) scrollTokens(value, found);
+  for (const value of Object.values(data)) scrollTokens(value, commentsOnly, found);
   return found;
 };
 

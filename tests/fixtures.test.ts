@@ -24,7 +24,7 @@ for (const file of files) {
     assert.doesNotMatch(text, /"UC(?!channel)[\w-]{10,}"/, "real channel");
     assert.doesNotMatch(text, /(?:v=|shorts\/)(?!video\d{6})[\w-]{11}/, "real video");
     for (const [, value] of text.matchAll(/"([\w%+/=-]{25,})"(?!:)/g)) {
-      assert.match(value!, /^([A-Z0-9_]+|\/youtubei\/[a-z0-9_/]+)$/, "long opaque value");
+      assert.match(value!, /^([A-Z0-9_]+|[a-z]+(-[a-z]+)+|\/youtubei\/[a-z0-9_/]+)$/, "long opaque value");
     }
   });
 }
