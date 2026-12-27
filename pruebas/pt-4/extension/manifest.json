@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "DeepWatch PT-4",
+  "version": "0.0.1",
+  "browser_specific_settings": { "gecko": { "id": "pt4@deepwatch.invalid", "strict_min_version": "128.0" } },
+  "host_permissions": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+  "content_scripts": [{
+    "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+    "js": ["interceptor.js"],
+    "run_at": "document_start",
+    "world": "MAIN"
+  }]
+}

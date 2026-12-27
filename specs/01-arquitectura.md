@@ -57,7 +57,7 @@ Código descartable. Cada una termina con una nota breve: funciona o no, evidenc
 
 - **CA1:** Se llega a 25 videos de 20 minutos o más, sin repetidos, en 10 pedidos como máximo.
 - **CA2:** Se anota cuántos pedidos hicieron falta en varios intentos.
-- **CA3:** 6 horas después, la lista guardada se muestra igual y sus enlaces funcionan.
+- **CA3:** 6 horas después, la lista guardada se muestra igual y sus enlaces funcionan. Se verifica con el uso, sin bloquear la etapa.
 
 **Si falla:** guardar solo los datos básicos y dibujar tarjetas propias.
 

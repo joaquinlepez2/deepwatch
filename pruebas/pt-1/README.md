@@ -19,6 +19,14 @@ Firefox 162 en Fedora, modo headless, sin cuenta, 2026-12-27. Búsqueda "receta 
 
 Los valores se acumulan mientras no se recarga la página. Incluyen Shorts y videos de menos de 20 minutos.
 
+Con sesión iniciada, en el Firefox habitual del usuario (prueba manual, sin control):
+
+| Situación | Quitados | Vistos | Errores |
+|---|---|---|---|
+| Inicio | 25 | 0 | 0 |
+| Búsqueda | 69 | 0 | 0 |
+| Video, desde la búsqueda | 76 | 0 | 0 |
+
 | Criterio | Resultado |
 |---|---|
 | CA1: nada se ve ni por un instante | Cumple en escritorio |
@@ -44,7 +52,6 @@ Los valores se acumulan mientras no se recarga la página. Incluyen Shorts y vid
 ## Sin comprobar
 
 - Android y `m.youtube.com`.
-- Con sesión iniciada.
 
 ## Decisión
 

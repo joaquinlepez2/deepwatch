@@ -1,0 +1,52 @@
+// Drives a throwaway headless Firefox profile over WebDriver BiDi. Needs Firefox and Node 22+.
+import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export async function withFirefox(port, extension, task) {
+  const profile = mkdtempSync(join(tmpdir(), "deepwatch-"));
+  writeFileSync(join(profile, "user.js"), 'user_pref("media.volume_scale","0.0");user_pref("media.autoplay.default",0);user_pref("intl.accept_languages","es-AR,es");');
+  const ff = spawn("firefox", ["--headless", "--no-remote", "--profile", profile, "--remote-debugging-port", String(port), "--width", "1400", "--height", "1000", "about:blank"], { stdio: "ignore" });
+  let ws;
+  try {
+    for (let i = 0; ; i++) {
+      try {
+        ws = new WebSocket(`ws://127.0.0.1:${port}/session`);
+        await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = () => no(new Error("no connection")); });
+        break;
+      } catch (e) { if (i > 60) throw e; await sleep(250); }
+    }
+    let id = 0; const wait = new Map();
+    ws.onmessage = ({ data }) => {
+      const m = JSON.parse(data), w = wait.get(m.id);
+      if (!w) return;
+      wait.delete(m.id);
+      m.type === "error" ? w.no(new Error(m.error + ": " + m.message)) : w.ok(m.result);
+    };
+    const send = (method, params = {}) => new Promise((ok, no) => {
+      const n = ++id; wait.set(n, { ok, no }); ws.send(JSON.stringify({ id: n, method, params }));
+      setTimeout(() => wait.delete(n) && no(new Error("timeout " + method)), 30000).unref();
+    });
+    await send("session.new", { capabilities: {} });
+    await send("webExtension.install", { extensionData: { type: "path", path: extension } });
+    const context = (await send("browsingContext.getTree")).contexts[0].context;
+    const run = async (code) => {
+      const r = await send("script.evaluate", { expression: `(async()=>JSON.stringify(await (async()=>{${code}})()))()`, target: { context }, awaitPromise: true, userActivation: true });
+      if (r.type === "exception") throw new Error(r.exceptionDetails.text);
+      return r.result.value === undefined ? undefined : JSON.parse(r.result.value);
+    };
+    const go = (url) => send("browsingContext.navigate", { context, url, wait: "interactive" });
+    const until = async (code, ms = 15000) => {
+      for (const end = Date.now() + ms; Date.now() < end; await sleep(200)) if (await run(`return !!(${code})`).catch(() => false)) return true;
+      return false;
+    };
+    const shot = async (file) => writeFileSync(file, Buffer.from((await send("browsingContext.captureScreenshot", { context })).data, "base64"));
+    return await task({ run, go, until, shot });
+  } finally {
+    ws?.close(); ff.kill();
+    await Promise.race([new Promise((r) => ff.once("exit", r)), sleep(5000)]);
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+  }
+}

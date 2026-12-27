@@ -6,6 +6,9 @@
     filter: FILTER, start: performance.now(), dropped: {}, kept: {}, sources: [], errors: [], seen: {},
   });
 
+  // Counts only, no titles or IDs, so it is safe to share.
+  log.resumen = () => `PT-1 | sesión ${window.ytcfg?.get?.("LOGGED_IN") ? "sí" : "no"} | ${location.pathname} | quitados ${Object.keys(log.dropped).length} | vistos ${Object.keys(log.seen).length} | quedan ${Object.keys(log.kept).length} | errores ${log.errors.length}`;
+
   const seconds = (t) => {
     const m = /^\s*(?:(\d+):)?(\d{1,2}):(\d{2})\s*$/.exec(t || "");
     return m ? (+m[1] || 0) * 3600 + +m[2] * 60 + +m[3] : null;
