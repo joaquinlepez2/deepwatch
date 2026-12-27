@@ -5,10 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function withFirefox(port, extension, task) {
+export async function withFirefox(port, extension, task, env = {}) {
   const profile = mkdtempSync(join(tmpdir(), "deepwatch-"));
   writeFileSync(join(profile, "user.js"), 'user_pref("media.volume_scale","0.0");user_pref("media.autoplay.default",0);user_pref("intl.accept_languages","es-AR,es");');
-  const ff = spawn("firefox", ["--headless", "--no-remote", "--profile", profile, "--remote-debugging-port", String(port), "--width", "1400", "--height", "1000", "about:blank"], { stdio: "ignore" });
+  const ff = spawn("firefox", ["--headless", "--no-remote", "--profile", profile, "--remote-debugging-port", String(port), "--width", "1400", "--height", "1000", "about:blank"], { stdio: "ignore", env: { ...process.env, ...env } });
   let ws;
   try {
     for (let i = 0; ; i++) {
