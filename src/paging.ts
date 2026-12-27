@@ -3,7 +3,8 @@ import type { Diagnostic } from "./filters.ts";
 
 // YouTube publishes no types for its data.
 type Data = any;
-/** After an empty batch, how many more are requested without asking again. */
+/** Videos that one click tries to bring, and how many more batches it may request for that. */
+export const BATCH_VIDEOS = 5;
 export const EXTRA_BATCHES = 3;
 
 /** CA5: the home feed and the related videos never offer more. */
@@ -27,17 +28,37 @@ export const scrollTokens = (data: Data, commentsOnly = false, found: string[] =
   return found;
 };
 
-/** The filter removed videos and left none. A batch with other content, such as posts, is not empty. */
-export const isEmptyBatch = (d: Diagnostic): boolean => d.kept === 0 && d.shorts + d.tooShort + d.unknownDuration > 0;
+export interface Batch { data: Data; tokens: string[]; kept: number; removed: number }
+export const toBatch = (data: Data, tokens: string[], d: Diagnostic): Batch => ({ data, tokens, kept: d.kept, removed: d.shorts + d.tooShort + d.unknownDuration });
 
-export interface Batch { data: Data; tokens: string[]; empty: boolean }
-/** CA3: goes past empty batches, up to EXTRA_BATCHES more, and returns the last one read. */
-export const skipEmptyBatches = async (first: Batch, request: (token: string) => Promise<Batch | null>): Promise<Batch> => {
-  let batch = first;
-  for (let extra = 0; batch.empty && batch.tokens[0] && extra < EXTRA_BATCHES; extra++) {
-    const next = await request(batch.tokens[0]);
-    if (!next) break;
-    batch = next;
+/** The filter removed videos and left none. A batch with other content, such as posts, is not empty. */
+export const isEmpty = (b: Batch): boolean => b.kept === 0 && b.removed > 0;
+
+const ACTIONS = ["onResponseReceivedCommands", "onResponseReceivedActions", "onResponseReceivedEndpoints"];
+/** The list that YouTube appends to the page. */
+const appended = (data: Data): Data[] | undefined =>
+  ACTIONS.flatMap((key) => data?.[key] ?? []).map((a: Data) => a?.appendContinuationItemsAction?.continuationItems).find(Array.isArray);
+
+/**
+ * CA2 and CA3: while the filter leaves fewer than BATCH_VIDEOS, adds up to EXTRA_BATCHES more to the first one.
+ * If a request fails, what was already gathered stays.
+ */
+export const gatherBatches = async (first: Batch, request: (token: string) => Promise<Batch | null>): Promise<Batch> => {
+  const all = { ...first }, items = appended(first.data);
+  let last = first;
+  for (let extra = 0; items && all.removed > 0 && all.kept < BATCH_VIDEOS && last.tokens[0] && extra < EXTRA_BATCHES; extra++) {
+    const next = await request(last.tokens[0]).catch(() => null), more = appended(next?.data);
+    if (!next || !more) break;
+    // The new end of the list replaces the previous one.
+    items.splice(0, items.length, ...items.filter((item) => !item?.continuationItemRenderer), ...more);
+    // Shared data that the new cards may refer to.
+    const mutations = next.data.frameworkUpdates?.entityBatchUpdate?.mutations;
+    if (mutations) {
+      const updates = ((first.data.frameworkUpdates ??= {}).entityBatchUpdate ??= {});
+      updates.mutations = [...(updates.mutations ?? []), ...mutations];
+    }
+    all.kept += next.kept; all.removed += next.removed; all.tokens = next.tokens;
+    last = next;
   }
-  return batch;
+  return all;
 };

@@ -23,14 +23,14 @@ Como usuario en ocio, quiero ver solo videos de 20 minutos o más.
 Como usuario, quiero decidir cuándo ver más resultados.
 
 - **CA1:** En búsqueda, canales, suscripciones, listas e historial, llegar al final no pide datos nuevos.
-- **CA2:** Al pulsar "Cargar más" se agrega una sola tanda.
-- **CA3:** Si la tanda queda vacía tras filtrar, se piden hasta 3 tandas más. Si siguen vacías, se avisa y el botón permanece.
+- **CA2:** Cada clic en "Cargar más" agrega una tanda. Si tras filtrar quedan menos de 5 videos, suma otras hasta llegar a 5.
+- **CA3:** Se piden como máximo 3 tandas extra por clic. Si no queda ningún video, se avisa y el botón permanece.
 - **CA4:** Si no hay más datos, el botón desaparece.
 - **CA5:** El inicio y los relacionados no tienen "Cargar más".
 
 ## FIL-04: Ocultar distracciones
 - **CA1:** No se muestran tendencias, notificaciones, pantallas finales ni vistas previas animadas.
-- **CA2:** Los comentarios empiezan plegados en cada video y se abren con un clic. En `m.youtube.com` ya se abren aparte, con un toque.
+- **CA2:** Los comentarios empiezan plegados en cada video y se abren y se cierran con un botón. En `m.youtube.com` ya se abren aparte, con un toque.
 - **CA3:** Una vez abiertos, los comentarios no cargan más sin una acción del usuario.
 
 ## FIL-05: Fallo seguro

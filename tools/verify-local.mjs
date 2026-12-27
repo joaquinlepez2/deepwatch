@@ -31,11 +31,11 @@ const page = `<!doctype html><title>local</title><video loop></video><script>
   window.keys = 0; addEventListener("keydown", () => keys++);
 </script>`;
 const raw = (name) => readFileSync(join(import.meta.dirname, `../tests/fixtures/${name}.json`), "utf8");
-// Endless results: each token gives one batch. Only token 3 has a long video; 8 is the last one.
+// Endless results: each token gives one batch. Only token 3 has a long video; 9 is the last one.
 const video = (id, time) => ({ videoRenderer: { videoId: id, lengthText: { simpleText: time } } });
 const next = (n) => ({ continuationItemRenderer: { continuationEndpoint: { continuationCommand: { token: String(n) } } } });
 const asked = [];
-const batch = (n) => ({ items: [{ itemSectionRenderer: { contents: [video("v" + n, n === 3 ? "1:00:00" : "0:30")] } }, ...(n < 8 ? [next(n + 1)] : [])] });
+const batch = (n) => ({ onResponseReceivedCommands: [{ appendContinuationItemsAction: { continuationItems: [{ itemSectionRenderer: { contents: [video("v" + n, n === 3 ? "1:00:00" : "0:30")] } }, ...(n < 9 ? [next(n + 1)] : [])] } }] });
 const answer = (q, r) => {
   let body = "";
   q.on("data", (c) => (body += c)).on("end", () => {
@@ -102,6 +102,11 @@ const filters = () => withFirefox(9372, filtering, async (b) => {
     await b.shot(join(tmpdir(), "deepwatch-comments.png"));
     await b.click(...(await b.run('const r = document.querySelector("deepwatch-layer").getBoundingClientRect(); return [Math.round(r.x + 40), Math.round(r.y + r.height / 2)]')));
     check("FIL-04 CA2 one click opens them", await b.until(COMMENTS, 2000));
+    const button = await b.run('const r = document.querySelector("deepwatch-layer").getBoundingClientRect(); return [Math.round(r.x + 40), Math.round(r.y + r.height / 2)]');
+    await b.click(...button);
+    check("FIL-04 CA2 a second click folds them", await b.until(`!(${COMMENTS})`, 2000));
+    await b.click(...button);
+    await b.until(COMMENTS, 2000);
     await b.run('history.pushState({}, "", "/watch?v=b")');
     check("FIL-04 CA2 and they fold again on the next video", await b.until(`!(${COMMENTS})`, 2000));
     await b.go(url + "results?more");
@@ -114,13 +119,13 @@ const filters = () => withFirefox(9372, filtering, async (b) => {
     await b.shot(join(tmpdir(), "deepwatch-more.png"));
     const press = async () => { const p = await b.run("return [innerWidth / 2, innerHeight - 90].map(Math.round)"); await b.click(...p); await b.until("got !== null", 4000); };
     await press();
-    check("FIL-03 CA2 and CA3 one click skips empty batches and stops at the first video", asked.join() === "1,2,3" && (await b.run('return JSON.stringify(got).includes("v3")')), asked.join());
+    check("FIL-03 CA2 and CA3 one click joins batches until it has 5 videos or 3 extra requests", asked.join() === "1,2,3,4" && (await b.run('return JSON.stringify(got).includes("v3")')), asked.join());
     check("FIL-03 button leaves when nothing waits", await b.until(`!(${BUTTON})`, 2000));
     asked.length = 0;
-    await b.run("more(4)");
+    await b.run("more(5)");
     await b.until(BUTTON, 3000); await press();
-    check("FIL-03 CA3 stops after 3 extra batches", asked.join() === "4,5,6,7", asked.join());
-    await b.run("more(8)");
+    check("FIL-03 CA3 stops after 3 extra batches", asked.join() === "5,6,7,8", asked.join());
+    await b.run("more(9)");
     check("FIL-03 CA3 button is still there", await b.until(BUTTON, 3000));
     await b.shot(join(tmpdir(), "deepwatch-more-empty.png"));
     await b.run('history.pushState({}, "", "/other")');

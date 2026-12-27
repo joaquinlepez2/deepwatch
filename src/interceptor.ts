@@ -4,7 +4,7 @@ import { filterItems, hasMinimum } from "./filters.ts";
 import { type MoreState, PRESS_EVENT, STATE_EVENT } from "./load-more.ts";
 import type { Mode } from "./mode.ts";
 import { FAILURE_EVENT, SHORTS_REDIRECT, isShorts } from "./notices.ts";
-import { type Batch, hasLoadMore, isEmptyBatch, scrollTokens, skipEmptyBatches } from "./paging.ts";
+import { type Batch, gatherBatches, hasLoadMore, isEmpty, scrollTokens, toBatch } from "./paging.ts";
 import { type Section, isRecognized, sectionOf } from "./recognize.ts";
 
 const API = /\/youtubei\/v1\/(browse|search|next|get_watch|guide)(?:\?|$)/;
@@ -28,7 +28,7 @@ export function startInterceptor(mode: Mode): void {
     const tokens = scrollTokens(data, path.startsWith("/watch"));
     if (hasLoadMore(path) || path.startsWith("/watch")) tokens.forEach((t) => waiting.add(t));
     removeDistractions(data);
-    return { data, tokens, empty: isEmptyBatch(filterItems(data, { minimum: hasMinimum(mode, path, browseId) })) };
+    return toBatch(data, tokens, filterItems(data, { minimum: hasMinimum(mode, path, browseId) }));
   };
 
   const report = (section: Section, ok: boolean) => document.dispatchEvent(new CustomEvent(FAILURE_EVENT, { detail: `${section}:${ok ? "ok" : "failed"}` }));
@@ -109,11 +109,11 @@ export function startInterceptor(mode: Mode): void {
         if (spare) {
           const headers = new Headers(spare.headers);
           headers.delete("content-encoding");
-          batch = await skipEmptyBatches(batch, async (continuation) => {
+          batch = await gatherBatches(batch, async (continuation) => {
             const r = await nativeFetch(spare.url, { method: "POST", headers, credentials: "include", signal: request.signal, body: JSON.stringify({ ...body, continuation }) });
             return r.ok ? filter(await r.json()) : null;
-          }).catch(() => batch); // A failed extra request keeps what the first one brought.
-          lastWasEmpty = batch.empty;
+          });
+          lastWasEmpty = isEmpty(batch);
         }
         return rebuild(response, batch.data);
       } catch (e) {
