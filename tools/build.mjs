@@ -11,5 +11,5 @@ await build({
   entryPoints: ["background", "interceptor-ocio", "interceptor-estudio", "interface", "popup"].map((n) => join(root, "src", n + ".ts")),
   outdir: dist, bundle: true, format: "iife", target: "firefox140", logLevel: "warning",
 });
-copyFileSync(join(root, "src/popup.html"), join(dist, "popup.html"));
+for (const file of ["popup.html", "interface.css"]) copyFileSync(join(root, "src", file), join(dist, file));
 writeFileSync(join(dist, "manifest.json"), JSON.stringify({ ...read("src/manifest.json"), version: read("package.json").version }, null, 2));

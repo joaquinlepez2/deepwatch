@@ -38,7 +38,10 @@
       "js": [
         "interface.js"
       ],
-      "run_at": "document_start"
+      "run_at": "document_start",
+      "css": [
+        "interface.css"
+      ]
     }
   ],
   "action": {

@@ -5,12 +5,13 @@ import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync }
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-const copy = mkdtempSync(join(tmpdir(), "deepwatch-ext-"));
+const copy = mkdtempSync(join(tmpdir(), "deepwatch-ext-")), filtering = mkdtempSync(join(tmpdir(), "deepwatch-ext-"));
 cpSync(join(import.meta.dirname, "../dist"), copy, { recursive: true });
 const manifest = JSON.parse(readFileSync(join(copy, "manifest.json"), "utf8"));
 manifest.host_permissions.push("http://127.0.0.1/*");
 for (const s of manifest.content_scripts) s.matches.push("http://127.0.0.1/*");
 writeFileSync(join(copy, "manifest.json"), JSON.stringify(manifest));
+cpSync(copy, filtering, { recursive: true }); // This copy keeps the real daily limit.
 let patched = 0;
 for (const f of readdirSync(copy).filter((f) => f.endsWith(".js"))) {
   const js = readFileSync(join(copy, f), "utf8");
@@ -30,25 +31,35 @@ const page = `<!doctype html><title>local</title><video loop></video><script>
   window.keys = 0; addEventListener("keydown", () => keys++);
 </script>`;
 const raw = (name) => readFileSync(join(import.meta.dirname, `../tests/fixtures/${name}.json`), "utf8");
+// Endless results: each token gives one batch. Only token 3 has a long video; 8 is the last one.
+const video = (id, time) => ({ videoRenderer: { videoId: id, lengthText: { simpleText: time } } });
+const next = (n) => ({ continuationItemRenderer: { continuationEndpoint: { continuationCommand: { token: String(n) } } } });
+const asked = [];
+const batch = (n) => ({ items: [{ itemSectionRenderer: { contents: [video("v" + n, n === 3 ? "1:00:00" : "0:30")] } }, ...(n < 8 ? [next(n + 1)] : [])] });
+const answer = (q, r) => {
+  let body = "";
+  q.on("data", (c) => (body += c)).on("end", () => {
+    const n = Number(JSON.parse(body || "{}").continuation);
+    if (n) asked.push(n);
+    r.setHeader("content-type", "application/json").end(n ? JSON.stringify(batch(n)) : raw("desktop-search-continuation"));
+  });
+};
+const results = `<!doctype html><div style="height:3000px"></div><script>
+  var ytInitialData = ${JSON.stringify({ contents: [video("a", "1:00:00"), next(1)] })};
+  window.more = (n) => { window.got = null; fetch("/youtubei/v1/search?x=1", { method: "POST", body: JSON.stringify({ continuation: String(n) }) }).then((r) => r.json()).then((d) => (window.got = d), (e) => (window.got = e.name)); };
+</script>`;
 const feed = `<!doctype html><script>var ytInitialData = ${raw("desktop-search")};</script>`;
-const server = createServer((q, r) => q.url.startsWith("/youtubei/") ? r.setHeader("content-type", "application/json").end(raw("desktop-search-continuation"))
-  : r.setHeader("content-type", "text/html").end(q.url === "/results" ? feed : page)).listen(0, "127.0.0.1");
+const server = createServer((q, r) => q.url.startsWith("/youtubei/") ? answer(q, r)
+  : r.setHeader("content-type", "text/html").end(q.url === "/results" ? feed : q.url === "/results?more" ? results : page)).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 const url = `http://127.0.0.1:${server.address().port}/`;
 const check = (name, ok, extra = "") => { console.log(`${ok ? "ok  " : "FAIL"} ${name} ${extra}`); if (!ok) process.exitCode = 1; };
 const LAYER = 'document.querySelector("deepwatch-layer")', PAUSED = 'document.querySelector("video").paused';
 // The layer is closed to the page, so the block is recognised by what lies at the centre.
 const COVERED = `document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.localName === "deepwatch-layer"`;
-try {
-  await withFirefox(9371, copy, async (b) => {
+const limit = () => withFirefox(9371, copy, async (b) => {
     await b.go(url);
     check("extension active", await b.until("document.documentElement.dataset.deepwatch"));
-    // The background registers the interceptor right after the installation.
-    let clean = false;
-    for (let i = 0; i < 10 && !clean; i++) { await b.go(url + "results"); clean = !(await b.run("return JSON.stringify(ytInitialData).includes('shortsLockupViewModel')")); }
-    check("FIL-01 initial data has no Shorts", clean && (await b.run("return JSON.stringify(ytInitialData).includes('sectionListRenderer')")));
-    check("FIL-01 responses have no Shorts", await b.run(`const t = await (await fetch("/youtubei/v1/search?x=1", { method: "POST", body: "{}" })).text(); return !t.includes("shortsLockupViewModel") && t.includes("continuationItemRenderer")`));
-    await b.go(url);
     const start = Date.now();
     await b.run('await document.querySelector("video").play()');
     check("LIM-02 CA1 warning appears", await b.until(LAYER, 10000), `at ${Date.now() - start} ms`);
@@ -66,4 +77,36 @@ try {
     await b.run(`${LAYER}.remove()`);
     check("block comes back if the page removes it", await b.until(COVERED, 5000));
   });
-} finally { server.close(); rmSync(copy, { recursive: true, force: true }); }
+
+const BUTTON = `document.elementFromPoint(innerWidth / 2, innerHeight - 90)?.localName === "deepwatch-layer"`;
+const filters = () => withFirefox(9372, filtering, async (b) => {
+    // The background registers the interceptor right after the installation.
+    let clean = false;
+    for (let i = 0; i < 10 && !clean; i++) { await b.go(url + "results"); clean = !(await b.run("return JSON.stringify(ytInitialData).includes('shortsLockupViewModel')")); }
+    check("FIL-01 initial data has no Shorts", clean && (await b.run("return JSON.stringify(ytInitialData).includes('sectionListRenderer')")));
+    check("FIL-01 responses have no Shorts", await b.run(`const t = await (await fetch("/youtubei/v1/search?x=1", { method: "POST", body: "{}" })).text(); return !t.includes("shortsLockupViewModel") && t.includes("continuationItemRenderer")`));
+    await b.go(url + "results?more");
+    await b.run("more(1)");
+    await sleep(800);
+    check("FIL-03 CA1 nothing is requested without a click", asked.length === 0 && (await b.run("return got")) === null);
+    check("FIL-03 button stays hidden far from the end", !(await b.run(`return ${BUTTON}`)));
+    await b.run("scrollTo(0, 99999)");
+    check("FIL-03 button appears at the end", await b.until(BUTTON, 3000));
+    await b.shot(join(tmpdir(), "deepwatch-more.png"));
+    const press = async () => { const p = await b.run("return [innerWidth / 2, innerHeight - 90].map(Math.round)"); await b.click(...p); await b.until("got !== null", 4000); };
+    await press();
+    check("FIL-03 CA2 and CA3 one click skips empty batches and stops at the first video", asked.join() === "1,2,3" && (await b.run('return JSON.stringify(got).includes("v3")')), asked.join());
+    check("FIL-03 button leaves when nothing waits", await b.until(`!(${BUTTON})`, 2000));
+    asked.length = 0;
+    await b.run("more(4)");
+    await b.until(BUTTON, 3000); await press();
+    check("FIL-03 CA3 stops after 3 extra batches", asked.join() === "4,5,6,7", asked.join());
+    await b.run("more(8)");
+    check("FIL-03 CA3 button is still there", await b.until(BUTTON, 3000));
+    await b.shot(join(tmpdir(), "deepwatch-more-empty.png"));
+    await b.run('history.pushState({}, "", "/other")');
+    check("FIL-03 leaving the page drops the request", await b.until('got === "AbortError"', 3000) && asked.length === 4 && !(await b.run(`return ${BUTTON}`)));
+  });
+
+try { await Promise.all([limit(), filters()]);
+} finally { server.close(); for (const dir of [copy, filtering]) rmSync(dir, { recursive: true, force: true }); }

@@ -45,7 +45,9 @@ export async function withFirefox(port, extension, task, env = {}, prefs = "", v
       return false;
     };
     const shot = async (file) => writeFileSync(file, Buffer.from((await send("browsingContext.captureScreenshot", { context })).data, "base64"));
-    return await task({ run, go, until, shot });
+    const click = (x, y) => send("input.performActions", { context, actions: [{ type: "pointer", id: "mouse", actions: [
+      { type: "pointerMove", x, y }, { type: "pointerDown", button: 0 }, { type: "pointerUp", button: 0 }] }] });
+    return await task({ run, go, until, shot, click });
   } finally {
     ws?.close(); ff.kill();
     await Promise.race([new Promise((r) => ff.once("exit", r)), sleep(5000)]);

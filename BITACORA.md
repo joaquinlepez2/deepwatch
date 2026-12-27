@@ -6,17 +6,17 @@ El detalle de cada etapa está en [`specs/07-plan.md`](specs/07-plan.md).
 
 ## Estado actual
 
-**Próximo paso:** seguir la etapa 2: "Cargar más" (FIL-03), distracciones (FIL-04), aviso de fallo (FIL-05) y `/shorts/ID` (FIL-01 CA4).
+**Próximo paso:** seguir la etapa 2: distracciones (FIL-04), aviso de fallo (FIL-05) y `/shorts/ID` (FIL-01 CA4).
 
 **Bloqueos:** ninguno para seguir. La captura (`npm run capture`) abre una ventana visible para que una persona resuelva el captcha si aparece. Faltan datos del menú lateral, listas, estrenos y el inicio móvil con videos.
 
-**Verificación agrupada pendiente:** carga en Android (`npm run verify:phone`), límite diario en YouTube real y PT-5 en el teléfono.
+**Verificación agrupada pendiente:** carga en Android (`npm run verify:phone`), límite diario en YouTube real, PT-5 en el teléfono, y "Cargar más" en búsqueda, canal, suscripciones e historial, incluido volver atrás desde un video.
 
 | Etapa | Estado | Detalle |
 |---|---|---|
 | 0. Pruebas técnicas | Completa | [PT-1](pruebas/pt-1/README.md) y [PT-2](pruebas/pt-2/README.md) cumplen en escritorio y Android. [PT-4](pruebas/pt-4/README.md) también; la lista a las 6 horas se verifica con el uso. [PT-3](pruebas/pt-3/README.md) cumple. PT-5 aplazada a la etapa 3 |
 | 1. Base | Implementada, sin verificar en Android | Carga en Firefox de escritorio y en el sitio móvil simulado. Hay 14 JSON anonimizados de escritorio y móvil |
-| 2. Filtrado | Empezada | Shorts y duración mínima ya se filtran en la página según el modo, probado con datos reales y en Firefox con una página local. Falta comprobarlo en YouTube |
+| 2. Filtrado | Empezada | Shorts y duración mínima ya se filtran en la página según el modo, probado con datos reales y en Firefox con una página local. "Cargar más" (FIL-03) también funciona ahí. Falta comprobar todo en YouTube |
 | 3. Límite diario | Implementada, sin verificar en YouTube ni Android | Aviso y bloqueo comprobados en Firefox con una página local. Falta PT-5 |
 | 4. Ocio | Pendiente | |
 | 5. Estudio | Pendiente | |
@@ -33,4 +33,5 @@ La más reciente va primero.
 - **Más tarde, etapas 1 a 3:** proyecto en TypeScript, anonimizador con prueba automática, límite diario con resumen semanal y núcleo del filtrado. Las verificaciones manuales se agrupan en una sola pasada.
 - **Decisión:** se agrega el permiso `scripting` para registrar el interceptor según el modo. El fondo ya lo registra al instalar y al iniciar Firefox.
 - **Hallazgos:** el "EN VIVO" de una tarjeta puede ser del avatar del canal y no del video. Los directos se reconocen por `BADGE_STYLE_TYPE_LIVE_NOW` (búsqueda) y `THUMBNAIL_OVERLAY_BADGE_STYLE_LIVE` (inicio). Una búsqueda real puede quedar en 0 videos tras filtrar.
+- **"Cargar más":** el pedido de YouTube queda retenido hasta pulsar el botón. Probado con una página local. No se sabe cómo reacciona YouTube si se abandona la página con un pedido retenido.
 - **Pendiente:** ver Estado actual. Sigue sin comprobarse si el tiempo se mide bien en Android con la pantalla apagada.
