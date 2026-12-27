@@ -27,6 +27,7 @@ Como usuario, quiero decidir cuándo ver más resultados.
 - **CA3:** Se piden como máximo 3 tandas extra por clic. Si no queda ningún video, se avisa y el botón permanece.
 - **CA4:** Si no hay más datos, el botón desaparece.
 - **CA5:** El inicio y los relacionados no tienen "Cargar más".
+- **CA6:** Al volver atrás desde un video, el botón sigue disponible y funciona.
 
 ## FIL-04: Ocultar distracciones
 - **CA1:** No se muestran tendencias, notificaciones, pantallas finales ni vistas previas animadas.

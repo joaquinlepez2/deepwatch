@@ -17,9 +17,10 @@ export function startLoadMore(): void {
 
   // Mobile comments scroll inside a panel, so the position of the page says nothing there.
   const inPanel = () => location.host === "m.youtube.com" && location.pathname === "/watch";
+  const folded = () => location.pathname === "/watch" && !inPanel() && !document.documentElement.hasAttribute("data-deepwatch-comments");
   const draw = () => {
     const page = document.documentElement;
-    const show = state !== "none" && (inPanel() || page.scrollHeight - (scrollY + innerHeight) < NEAR_END);
+    const show = state !== "none" && !folded() && (inPanel() || page.scrollHeight - (scrollY + innerHeight) < NEAR_END);
     button.textContent = state === "loading" ? "Cargando…" : "Cargar más";
     button.disabled = state === "loading";
     notice.hidden = state !== "empty";

@@ -1,5 +1,6 @@
 // Registers the interceptor for the current mode and is the only writer of the usage counter.
 // It keeps nothing in memory, because Firefox may suspend it.
+import { HOME_KEY, freshHome, isValidList } from "./home.ts";
 import { readMode } from "./mode.ts";
 import { USAGE_KEY, addTime, markWarned, readUsage, shouldWarn } from "./usage.ts";
 
@@ -30,11 +31,21 @@ const record = async ({ elapsed, visible }: ActivityReport): Promise<{ warn: boo
   return { warn };
 };
 
-// One report at a time, so that two tabs do not overwrite each other.
+interface HomeList { type: "home"; items: unknown }
+/** OCI-02: a list that is still valid is never replaced, not even by another tab. */
+const saveHome = async (items: unknown): Promise<void> => {
+  const now = Date.now();
+  if (!freshHome((await browser.storage.local.get(HOME_KEY))[HOME_KEY], now)) await browser.storage.local.set({ [HOME_KEY]: { at: now, items } });
+};
+
+// One message at a time, so that two tabs do not overwrite each other.
 let queue: Promise<unknown> = Promise.resolve();
-browser.runtime.onMessage.addListener((message: ActivityReport) => {
-  if (message?.type !== "activity" || typeof message.elapsed !== "number") return;
-  const result = queue.then(() => record(message));
+browser.runtime.onMessage.addListener((message: ActivityReport | HomeList) => {
+  let task: () => Promise<unknown>;
+  if (message?.type === "activity" && typeof message.elapsed === "number") task = () => record(message);
+  else if (message?.type === "home" && isValidList(message.items)) task = () => saveHome(message.items);
+  else return;
+  const result = queue.then(task);
   queue = result.catch(() => {});
   return result;
 });

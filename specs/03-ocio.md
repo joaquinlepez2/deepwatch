@@ -16,12 +16,12 @@ Como usuario en ocio, quiero que recargar no me dé videos nuevos.
 - **CA1:** Dada una lista creada hace menos de 6 horas, al recargar, abrir otra pestaña o reiniciar Firefox aparecen los mismos videos en el mismo orden.
 - **CA2:** Pasadas 6 horas, la siguiente visita al inicio crea una lista nueva. Una página ya abierta no cambia sola.
 - **CA3:** Dos pestañas abiertas a la vez muestran la misma lista.
-- **CA4:** Una lista vacía por error de red no se guarda.
+- **CA4:** Una lista vacía o incompleta por un error de red no se guarda.
 
 ## OCI-03: Relacionados limitados
 - **CA1:** Junto al video hay como máximo 5 relacionados que cumplen los filtros, sin continuación.
 - **CA2:** Si hay menos de 5, no se piden más.
-- **CA3:** Si el video actual dura menos de 20 minutos y no es directo ni estreno, no se muestran relacionados.
+- **CA3:** Si el video actual dura menos de 20 minutos y no es directo ni estreno, no se muestran relacionados. Si no se conoce su duración, se muestran.
 
 ## OCI-04: Reproducción automática filtrada
 Como usuario en ocio, quiero escuchar videos largos seguidos sin que aparezca uno corto.

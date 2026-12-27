@@ -36,7 +36,7 @@ export const isEmpty = (b: Batch): boolean => b.kept === 0 && b.removed > 0;
 
 const ACTIONS = ["onResponseReceivedCommands", "onResponseReceivedActions", "onResponseReceivedEndpoints"];
 /** The list that YouTube appends to the page. */
-const appended = (data: Data): Data[] | undefined =>
+export const appended = (data: Data): Data[] | undefined =>
   ACTIONS.flatMap((key) => data?.[key] ?? []).map((a: Data) => a?.appendContinuationItemsAction?.continuationItems).find(Array.isArray);
 
 /**

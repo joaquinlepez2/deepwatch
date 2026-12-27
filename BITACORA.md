@@ -6,7 +6,7 @@ El detalle de cada etapa está en [`specs/07-plan.md`](specs/07-plan.md).
 
 ## Estado actual
 
-**Próximo paso:** etapa 4 (inicio de 25 videos).
+**Próximo paso:** etapa 5 (modo estudio).
 
 **Bloqueos:** ninguno para seguir. La captura (`npm run capture`) abre una ventana visible para que una persona resuelva el captcha si aparece. Faltan datos del menú lateral, listas, estrenos y el inicio móvil con videos.
 
@@ -18,7 +18,7 @@ El detalle de cada etapa está en [`specs/07-plan.md`](specs/07-plan.md).
 | 1. Base | Implementada, sin verificar en Android | Carga en Firefox de escritorio y en el sitio móvil simulado. Hay 14 JSON anonimizados de escritorio y móvil |
 | 2. Filtrado | Verificada en escritorio, sin verificar en Android | Shorts y duración mínima ya se filtran en la página según el modo, probado con datos reales y en Firefox con una página local. "Cargar más" (FIL-03) también funciona ahí. El usuario probó la etapa en YouTube el 2026-12-27 y funcionó |
 | 3. Límite diario | Implementada, sin verificar en YouTube ni Android | Aviso y bloqueo comprobados en Firefox con una página local. Falta PT-5 |
-| 4. Ocio | Pendiente | |
+| 4. Ocio | Verificada en escritorio, sin verificar en Android | Inicio de 25 videos fijos por 6 horas, 5 relacionados y siguiente video filtrado. Probado con datos reales y con un inicio simulado en Firefox |
 | 5. Estudio | Pendiente | |
 | 6. Entrega | Pendiente | |
 
@@ -36,4 +36,6 @@ La más reciente va primero.
 - **"Cargar más":** el pedido de YouTube queda retenido hasta pulsar el botón. Probado con una página local. No se sabe cómo reacciona YouTube si se abandona la página con un pedido retenido.
 - **Cierre de la etapa 2:** `/shorts/` lleva al inicio con un aviso; sin pantallas finales, vistas previas ni notificaciones; comentarios plegados; si cambia la estructura del inicio o de los relacionados, se ocultan con un aviso. Los selectores del menú, la barra móvil y las notificaciones, y el formato de los comentarios, se escribieron sin datos capturados.
 - **Ajustes tras la prueba:** los comentarios se pueden volver a cerrar, y "Cargar más" junta tandas hasta 5 videos (antes podía traer uno solo). Falta que el usuario confirme estos dos.
+- **Etapa 4:** la lista del inicio se guarda en la extensión y la primera pestaña que la arma manda. El siguiente video se apunta al primer relacionado visible. YouTube lo respeta, y se detiene cuando no hay siguiente.
+- **Prueba de la etapa 4 en YouTube:** la lista de 25 y su permanencia funcionan en escritorio. Falló "Cargar más" al volver atrás desde un video: el pedido retenido ahora se conserva por página. El usuario confirmó ese arreglo, los relacionados y el video siguiente.
 - **Pendiente:** ver Estado actual. Sigue sin comprobarse si el tiempo se mide bien en Android con la pantalla apagada.

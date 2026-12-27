@@ -20,6 +20,7 @@ WebExtension Manifest V3 en TypeScript. Un solo paquete para PC y Android.
 - El mismo filtro cubre la carga inicial y la navegación interna de YouTube.
 - La primera vez, el interceptor se registra justo después de instalar la extensión: las pestañas de YouTube ya abiertas hay que recargarlas.
 - "Cargar más" retiene el pedido que YouTube hace al llegar al final de una lista y lo suelta al pulsar el botón. Los paneles que abre el usuario no se retienen.
+- La lista fija del inicio se guarda en `storage.local`. Llega de la página, así que el fondo la valida, y nunca reemplaza una lista vigente. Como leerla es asincrónico, el inicio deja solo el pedido de "más" de YouTube y se responde con la lista completa.
 - El modo se conoce antes de cargar la página: el fondo lo lee y registra con `scripting` el interceptor que corresponde. No se guarda en el almacenamiento de YouTube, que la página puede modificar.
 - Permisos mínimos: `storage`, `scripting` y los dos sitios. Agregar otro exige actualizar esta spec.
 

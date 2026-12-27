@@ -36,7 +36,32 @@ const video = (id, time) => ({ videoRenderer: { videoId: id, lengthText: { simpl
 const next = (n) => ({ continuationItemRenderer: { continuationEndpoint: { continuationCommand: { token: String(n) } } } });
 const asked = [];
 const batch = (n) => ({ onResponseReceivedCommands: [{ appendContinuationItemsAction: { continuationItems: [{ itemSectionRenderer: { contents: [video("v" + n, n === 3 ? "1:00:00" : "0:30")] } }, ...(n < 9 ? [next(n + 1)] : [])] } }] });
+// A home feed that never gives the same video twice: 2 long ones and a short one per batch.
+let given = 0;
+const homeRequests = [];
+const homeItems = () => [...["1:00:00", "0:30", "1:00:00"].map((t) => ({ richItemRenderer: { content: video("h" + ++given, t) } })), next("h" + given)];
+const homeData = () => ({ contents: { twoColumnBrowseResultsRenderer: { tabs: [{ tabRenderer: { content: { richGridRenderer: { header: {}, contents: homeItems() } } } }] } } });
+// Draws like YouTube: shows the items and, if the last one asks for more, requests it.
+const homePage = () => `<!doctype html><div id="list"></div><script>
+  var ytInitialData = ${JSON.stringify(homeData())};
+  const draw = (items) => { for (const i of items) { const v = i.richItemRenderer?.content.videoRenderer; if (v) { const e = document.createElement("ytd-rich-item-renderer"); e.style.display = "block"; e.textContent = v.videoId; list.append(e); } } };
+  const ask = (body) => fetch("/youtubei/v1/browse", { method: "POST", body: JSON.stringify(body) }).then((r) => r.json());
+  const grid = (d) => d.contents.twoColumnBrowseResultsRenderer.tabs[0].tabRenderer.content.richGridRenderer.contents;
+  const shown = () => [...document.querySelectorAll("ytd-rich-item-renderer")].map((e) => e.textContent).join();
+  const items = grid(ytInitialData), more = items.find((i) => i.continuationItemRenderer);
+  draw(items);
+  if (more) ask({ continuation: more.continuationItemRenderer.continuationEndpoint.continuationCommand.token }).then((d) => draw(d.onResponseReceivedActions[0].appendContinuationItemsAction.continuationItems));
+</script>`;
 const answer = (q, r) => {
+  if (q.url.startsWith("/youtubei/v1/browse")) {
+    let body = "";
+    q.on("data", (c) => (body += c)).on("end", () => {
+      homeRequests.push(1);
+      const data = JSON.parse(body).browseId ? homeData() : { onResponseReceivedActions: [{ appendContinuationItemsAction: { continuationItems: homeItems() } }] };
+      setTimeout(() => r.setHeader("content-type", "application/json").end(JSON.stringify(data)), 20);
+    });
+    return;
+  }
   let body = "";
   q.on("data", (c) => (body += c)).on("end", () => {
     const n = Number(JSON.parse(body || "{}").continuation);
@@ -52,7 +77,7 @@ const watch = `<!doctype html><div style="height:300px">video</div><ytd-comments
 const broken = `<!doctype html><ytd-browse page-subtype="home" style="display:block;height:200px">feed</ytd-browse><script>var ytInitialData = { contents: { newGrid: [{ newCard: { videoId: "a" } }] } };</script>`;
 const feed = `<!doctype html><script>var ytInitialData = ${raw("desktop-search")};</script>`;
 const server = createServer((q, r) => q.url.startsWith("/youtubei/") ? answer(q, r)
-  : r.setHeader("content-type", "text/html").end(q.url === "/results" ? feed : q.url.startsWith("/watch") ? watch : q.url === "/?broken" ? broken : q.url === "/results?more" ? results : page)).listen(0, "127.0.0.1");
+  : r.setHeader("content-type", "text/html").end(q.url === "/results" ? feed : q.url.startsWith("/watch") ? watch : q.url === "/?broken" ? broken : q.url === "/?home" ? homePage() : q.url === "/results?more" ? results : page)).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 const url = `http://127.0.0.1:${server.address().port}/`;
 const check = (name, ok, extra = "") => { console.log(`${ok ? "ok  " : "FAIL"} ${name} ${extra}`); if (!ok) process.exitCode = 1; };
@@ -128,9 +153,29 @@ const filters = () => withFirefox(9372, filtering, async (b) => {
     await b.run("more(9)");
     check("FIL-03 CA3 button is still there", await b.until(BUTTON, 3000));
     await b.shot(join(tmpdir(), "deepwatch-more-empty.png"));
-    await b.run('history.pushState({}, "", "/other")');
-    check("FIL-03 leaving the page drops the request", await b.until('got === "AbortError"', 3000) && asked.length === 4 && !(await b.run(`return ${BUTTON}`)));
+    await b.run('history.pushState({}, "", "/watch?v=z")');
+    check("FIL-03 the button leaves with the page", await b.until(`!(${BUTTON})`, 2000) && asked.length === 4);
+    await b.run("history.back()");
+    check("FIL-03 going back brings the button again", await b.until(BUTTON, 2000));
+    await press();
+    check("FIL-03 and it still loads more", asked.join() === "5,6,7,8,9" && (await b.run('return !!got.onResponseReceivedCommands')), asked.join());
   });
 
-try { await Promise.all([limit(), filters()]);
+const feeds = () => withFirefox(9373, filtering, async (b) => {
+  await b.until("true");
+  await sleep(500); // The background registers the interceptor right after the installation.
+  const open = async () => { await b.go(url + "?home"); await b.until('document.querySelectorAll("ytd-rich-item-renderer").length > 1'); await sleep(300); return b.run("return shown()"); };
+  const first = await open(), ids = first.split(","), used = homeRequests.length;
+  check("OCI-01 no short video is shown", ids.every((id) => Number(id.slice(1)) % 3 !== 2), first);
+  check("OCI-01 CA1 and CA2 fills the list within 10 requests", used <= 10 && ids.length === Math.min(25, 2 + 2 * used) && new Set(ids).size === ids.length, `${ids.length} videos, ${used} requests`);
+  check("OCI-01 CA5 says when it renews", await b.until('document.querySelector("#list + deepwatch-layer")', 3000));
+  await b.shot(join(tmpdir(), "deepwatch-home.png"));
+  check("OCI-02 CA1 reloading shows the same list", (await open()) === first);
+  check("OCI-02 CA1 so does going back home inside the site", (await b.run('const g = grid(await ask({ browseId: "FEwhat_to_watch" })); return g.map((i) => i.richItemRenderer.content.videoRenderer.videoId).join()')) === first);
+  await b.run('document.dispatchEvent(new CustomEvent("deepwatch:home-save", { detail: JSON.stringify([{ richItemRenderer: { content: { videoRenderer: { videoId: "forged", lengthText: { simpleText: "1:00:00" } } } } }]) }))');
+  await sleep(300);
+  check("OCI-02 CA3 another list does not replace it", (await open()) === first);
+});
+
+try { await Promise.all([limit(), filters(), feeds()]);
 } finally { server.close(); for (const dir of [copy, filtering]) rmSync(dir, { recursive: true, force: true }); }
