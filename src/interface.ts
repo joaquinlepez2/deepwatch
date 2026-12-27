@@ -1,0 +1,4 @@
+// Runs isolated from the page. The attribute scopes the fallback CSS and shows that the extension is active.
+import { startDailyLimit } from "./daily-limit.ts";
+document.documentElement.dataset.deepwatch = browser.runtime.getManifest().version;
+startDailyLimit();

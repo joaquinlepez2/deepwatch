@@ -1,6 +1,6 @@
 # Plan
 
-Cada etapa termina con algo utilizable y comprobado antes de pasar a la siguiente.
+Las pruebas automáticas corren en cada cambio. Las verificaciones que necesitan al usuario, el teléfono o visitas a YouTube se agrupan: se avanza el código de varias etapas y se comprueban juntas en una sola pasada (decisión del 2026-12-27). Hasta esa pasada, una etapa queda "implementada, sin verificar".
 
 | Etapa | Historias | Resultado |
 |---|---|---|

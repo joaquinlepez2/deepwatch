@@ -59,6 +59,15 @@ El diseño se valida primero con pruebas técnicas, así que puede cambiar.
 
 El proyecto sigue un desarrollo guiado por specs con asistencia de IA: cada funcionalidad se define primero como historia de usuario, con criterios de aceptación que después se convierten en pruebas. Todo está en [`specs/`](specs/README.md).
 
+```bash
+npm install
+npm run check          # tipos, pruebas y linter
+npm run verify:local   # límite diario en Firefox real, contra una página local
+npm run package        # paquete sin firmar en web-ext-artifacts/
+```
+
+Los datos de YouTube que usan las pruebas están anonimizados (`npm run anonymize`).
+
 ## Licencia
 
 [MIT](LICENSE). Proyecto personal, sin relación con YouTube ni Google.

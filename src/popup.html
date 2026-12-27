@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>DeepWatch</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { min-width: 260px; margin: 16px; font: 15px/1.5 system-ui, sans-serif; }
+      h1 { margin: 0 0 8px; font-size: 18px; } h2 { margin: 16px 0 4px; font-size: 15px; } p { margin: 0; }
+      table { width: 100%; border-collapse: collapse; } td { padding: 2px 0; } td:last-child { text-align: right; }
+    </style>
+  </head>
+  <body>
+    <h1>DeepWatch</h1>
+    <p>Hoy: <strong id="today"></strong></p>
+    <p>Quedan: <strong id="left"></strong></p>
+    <h2>Por semana</h2>
+    <table><tbody id="weeks"></tbody></table>
+    <script src="popup.js"></script>
+  </body>
+</html>

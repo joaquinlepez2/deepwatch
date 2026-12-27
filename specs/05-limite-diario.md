@@ -16,7 +16,7 @@ Como usuario, quiero que se mida mi uso real, incluso cuando solo escucho.
 
 ## LIM-02: Aviso previo
 - **CA1:** Cuando quedan 10 minutos aparece un aviso que no detiene el video.
-- **CA2:** Aparece una sola vez por día, aunque haya varias pestañas.
+- **CA2:** Aparece una sola vez por día, aunque haya varias pestañas. Si YouTube suena en una pestaña oculta, espera a que haya una visible.
 
 ## LIM-03: Bloqueo
 Como usuario, quiero que YouTube se cierre al llegar al límite.
