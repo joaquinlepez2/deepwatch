@@ -26,21 +26,45 @@ Código descartable. Cada una termina con una nota breve: funciona o no, evidenc
 
 ### PT-1: Interceptar datos
 ¿Se pueden modificar los datos antes del primer dibujado, en escritorio y Android, tanto en la carga inicial como al navegar?
+
+- **CA1:** En el inicio, la búsqueda y los relacionados, lo quitado nunca llega a verse, ni por un instante.
+- **CA2:** Funciona en la carga inicial y al navegar dentro del sitio.
+- **CA3:** YouTube sigue reproduciendo, buscando y navegando sin errores causados por la extensión.
+- **CA4:** Se cumple en Firefox de escritorio y en Android.
+
 **Si falla:** ocultar por DOM y CSS, y revisar FIL y OCI.
 
 ### PT-2: Modo por usuario de Linux
 ¿`storage.managed` lee un manifiesto ubicado en la carpeta personal de cada usuario? ¿Android cae en ocio sin errores?
+
+- **CA1:** Con el archivo en `estudio`, la extensión lee ese modo.
+- **CA2:** Sin archivo, o en Android, queda en ocio sin errores.
+- **CA3:** El archivo de un usuario no afecta al otro.
+
 **Riesgo:** la política `3rdparty` tiene prioridad sobre ese archivo, así que no se debe declarar ahí la extensión.
 **Si falla:** native messaging host.
 
 ### PT-3: Instalación en Android
 ¿Un paquete firmado y no listado se instala en Firefox estable del teléfono y sobrevive a un reinicio?
+
+- **CA1:** Se instala en Firefox estable.
+- **CA2:** Sigue activo después de reiniciar el teléfono.
+
 **Si falla:** evaluar una publicación listada en AMO.
 
 ### PT-4: Relleno y lista fija del inicio
 ¿Se pueden pedir continuaciones hasta reunir 25 videos y volver a mostrar los mismos datos 6 horas después? ¿Cuántos pedidos hacen falta?
+
+- **CA1:** Se llega a 25 videos de 20 minutos o más, sin repetidos, en 10 pedidos como máximo.
+- **CA2:** Se anota cuántos pedidos hicieron falta en varios intentos.
+- **CA3:** 6 horas después, la lista guardada se muestra igual y sus enlaces funcionan.
+
 **Si falla:** guardar solo los datos básicos y dibujar tarjetas propias.
 
 ### PT-5: Medir con pantalla apagada
 ¿El tiempo de reproducción se mide bien en Android con la pantalla bloqueada, sin cortar el audio?
+
+- **CA1:** En una hora con la pantalla bloqueada, el error es menor a 1 minuto.
+- **CA2:** El audio no se corta por culpa de la extensión.
+
 **Si falla:** calcularlo con el avance del video al volver a la pestaña.
