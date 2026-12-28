@@ -45,12 +45,12 @@ const retarget = (o: Data, id: string): Data => {
   return copy;
 };
 
-/** Works in place on data that was already filtered. `lengths` says how long the current video is. */
-export const limitRelated = (data: Data, lengths: Map<string, Length>): void => {
+/** With `most` at 0 nothing plays next either (EST-02). Works in place on data that was already filtered. `lengths` says how long the current video is. */
+export const limitRelated = (data: Data, lengths: Map<string, Length>, most = RELATED_VIDEO_COUNT): void => {
   const response = findWatch(data);
   if (!response) return;
   const watch = response.contents.twoColumnWatchNextResults ?? response.contents.singleColumnWatchNextResults;
-  const max = allowsRelated(lengths.get(response.currentVideoEndpoint?.watchEndpoint?.videoId)) ? RELATED_VIDEO_COUNT : 0;
+  const max = allowsRelated(lengths.get(response.currentVideoEndpoint?.watchEndpoint?.videoId)) ? most : 0;
   const shown: Data[] = [];
   const prune = (items: Data[]): Data[] => items.filter((item) => {
     const section = item?.itemSectionRenderer;

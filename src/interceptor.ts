@@ -7,6 +7,7 @@ import type { Mode } from "./mode.ts";
 import { FAILURE_EVENT, SHORTS_REDIRECT, isShorts } from "./notices.ts";
 import { type Batch, gatherBatches, hasLoadMore, isEmpty, scrollTokens, toBatch } from "./paging.ts";
 import { type Length, limitRelated, readLengths } from "./related.ts";
+import { emptyHome, isBlockedInStudy, removeShelves } from "./study.ts";
 import { type Section, isRecognized, sectionOf } from "./recognize.ts";
 
 const API = /\/youtubei\/v1\/(browse|search|next|get_watch|guide)(?:\?|$)/;
@@ -23,28 +24,33 @@ export function startInterceptor(mode: Mode): void {
   const nativeFetch = window.fetch;
   const waiting = new Set<string>(); // Continuations that need "Cargar más".
   let lastWasEmpty = false;
-  // Study mode has its own rules (stage 5).
+  const study = mode === "estudio";
+  document.documentElement.dataset.deepwatchMode = mode; // For the CSS, before anything is drawn.
+  if (study && isBlockedInStudy(location.pathname)) location.replace("/");
   const home = mode === "ocio" ? startHomeFeed() : null;
   const lengths = new Map<string, Length>();
   const announce = (state: MoreState) => document.dispatchEvent(new CustomEvent(STATE_EVENT, { detail: state }));
 
-  const filter = (data: unknown, browseId?: string): Batch => {
+  const filter = (data: unknown, browseId?: string, search = location.pathname === "/results"): Batch => {
     const path = location.pathname + location.search;
     const tokens = scrollTokens(data, path.startsWith("/watch"));
     if (hasLoadMore(path) || path.startsWith("/watch")) tokens.forEach((t) => waiting.add(t));
-    removeDistractions(data);
+    removeDistractions(data, mode);
+    if (study && search) removeShelves(data);
+    if (study && (browseId ? browseId === "FEwhat_to_watch" : location.pathname === "/")) emptyHome(data);
     readLengths(data, lengths);
     const count = filterItems(data, { minimum: hasMinimum(mode, path, browseId) });
-    if (mode === "ocio") limitRelated(data, lengths);
+    limitRelated(data, lengths, study ? 0 : undefined);
     return toBatch(data, tokens, count);
   };
 
   const report = (section: Section, ok: boolean) => document.dispatchEvent(new CustomEvent(FAILURE_EVENT, { detail: `${section}:${ok ? "ok" : "failed"}` }));
   /** FIL-05 CA1: hides the section if its structure is unknown or the filter breaks. */
-  const guarded = (section: Section | null, expected: boolean, data: unknown, browseId?: string): Batch => {
+  const guarded = (found: Section | null, expected: boolean, data: unknown, browseId?: string, search?: boolean): Batch => {
+    const section = study && found === "inicio" ? null : found; // In study mode the home feed is always hidden.
     try {
       const known = section && isRecognized(section, data, expected, (part) => filterItems(structuredClone(part), { minimum: true }));
-      const batch = filter(data, browseId);
+      const batch = filter(data, browseId, search);
       if (section && known !== null) report(section, known!);
       return batch;
     } catch (e) {
@@ -58,6 +64,7 @@ export function startInterceptor(mode: Mode): void {
     const native = history[name];
     history[name] = function (this: History, state: unknown, title: string, url?: string | URL | null) {
       if (url != null && isShorts(new URL(url, location.href).pathname)) { location.assign(SHORTS_REDIRECT); return; }
+      if (study && url != null && isBlockedInStudy(new URL(url, location.href).pathname)) { location.assign("/"); return; }
       native.call(this, state, title, url);
     };
   }
@@ -148,14 +155,15 @@ export function startInterceptor(mode: Mode): void {
       try {
         // During a navigation the address may still be the previous one: the request says what it is for.
         const section = body.continuation ? null : body.browseId === "FEwhat_to_watch" ? "inicio" : /\/(next|get_watch)\b/.test(request.url) ? "relacionados" : null;
-        let batch = guarded(section, section === "inicio", await response.clone().json(), body.browseId);
+        const search = /\/search\b/.test(request.url);
+        let batch = guarded(section, section === "inicio", await response.clone().json(), body.browseId, search);
         if (spare) {
           const headers = new Headers(spare.headers);
           headers.delete("content-encoding");
           const { browseId: _, ...rest } = body;
           const follow = async (continuation: string) => {
             const r = await nativeFetch(spare.url, { method: "POST", headers, credentials: "include", signal: request.signal, body: JSON.stringify({ ...rest, continuation }) });
-            return r.ok ? filter(await r.json()) : null;
+            return r.ok ? filter(await r.json(), undefined, search) : null;
           };
           // The data is already filtered, so an error here never shows the original feed.
           if (atHome) await home!.fill(batch.data, follow).catch((e) => console.warn("DeepWatch: home list incomplete", e));

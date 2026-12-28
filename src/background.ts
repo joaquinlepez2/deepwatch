@@ -17,6 +17,14 @@ const registerInterceptor = async () => {
   }]);
 };
 registerInterceptor();
+
+/** INS-01 CA4. */
+const showMode = async () => {
+  const study = (await readMode()) === "estudio";
+  await browser.action.setTitle({ title: `DeepWatch: modo ${study ? "estudio" : "ocio"}` });
+  await browser.action.setBadgeText({ text: study ? "EST" : "" });
+};
+showMode().catch(() => {}); // Android has no badge.
 browser.runtime.onStartup.addListener(() => {}); // Wakes this script when Firefox starts, in case the mode changed.
 
 export interface ActivityReport { type: "activity"; elapsed: number; visible: boolean }

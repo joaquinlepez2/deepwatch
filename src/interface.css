@@ -11,6 +11,9 @@ ytm-pivot-bar-item-renderer:has(.pivot-shorts), yt-tab-shape[tab-title="Shorts"]
 ytd-notification-topbar-button-renderer, .ytp-ce-element, .ytp-endscreen-content, ytd-video-preview,
 /* FIL-04 CA2: folded comments */
 html:not([data-deepwatch-comments]) ytd-comments,
+/* EST-01 to EST-03. Only the desktop site: Android has no study mode */
+html[data-deepwatch-mode="estudio"] :is(ytd-browse[page-subtype="home"], ytd-watch-next-secondary-results-renderer, ytd-guide-subscriptions-section-renderer),
+html[data-deepwatch-mode="estudio"] :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(a[href^="/feed/subscriptions"]),
 /* FIL-05 CA1: sections that could not be filtered */
 html[data-deepwatch-failed~="inicio"] :is(ytd-browse[page-subtype="home"], ytm-browse),
 html[data-deepwatch-failed~="relacionados"] :is(ytd-watch-next-secondary-results-renderer, ytm-item-section-renderer[section-identifier="related-items"]) {

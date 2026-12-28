@@ -1,6 +1,7 @@
 // Checks the interceptor and the daily limit in real Firefox against a local page: no visits to YouTube.
 // It uses a copy of dist/ that also matches localhost, with a 12-second limit and a warning 6 seconds before.
 import { sleep, withFirefox } from "../pruebas/firefox.mjs";
+import { execFileSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -52,6 +53,7 @@ const homePage = () => `<!doctype html><div id="list"></div><script>
   draw(items);
   if (more) ask({ continuation: more.continuationItemRenderer.continuationEndpoint.continuationCommand.token }).then((d) => draw(d.onResponseReceivedActions[0].appendContinuationItemsAction.continuationItems));
 </script>`;
+const shelves = `<!doctype html><script>var ytInitialData = ${JSON.stringify({ contents: [{ itemSectionRenderer: { contents: [video("a", "0:45"), { shelfRenderer: { content: { verticalListRenderer: { items: [video("other", "1:00:00")] } } } }] } }] })};</script>`;
 const answer = (q, r) => {
   if (q.url.startsWith("/youtubei/v1/browse")) {
     let body = "";
@@ -77,7 +79,7 @@ const watch = `<!doctype html><div style="height:300px">video</div><ytd-comments
 const broken = `<!doctype html><ytd-browse page-subtype="home" style="display:block;height:200px">feed</ytd-browse><script>var ytInitialData = { contents: { newGrid: [{ newCard: { videoId: "a" } }] } };</script>`;
 const feed = `<!doctype html><script>var ytInitialData = ${raw("desktop-search")};</script>`;
 const server = createServer((q, r) => q.url.startsWith("/youtubei/") ? answer(q, r)
-  : r.setHeader("content-type", "text/html").end(q.url === "/results" ? feed : q.url.startsWith("/watch") ? watch : q.url === "/?broken" ? broken : q.url === "/?home" ? homePage() : q.url === "/results?more" ? results : page)).listen(0, "127.0.0.1");
+  : r.setHeader("content-type", "text/html").end(q.url === "/results" ? feed : q.url.startsWith("/watch") ? watch : q.url === "/?broken" ? broken : q.url === "/?home" ? homePage() : q.url.startsWith("/results?search_query") ? shelves : q.url === "/results?more" ? results : page)).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 const url = `http://127.0.0.1:${server.address().port}/`;
 const check = (name, ok, extra = "") => { console.log(`${ok ? "ok  " : "FAIL"} ${name} ${extra}`); if (!ok) process.exitCode = 1; };
@@ -177,5 +179,26 @@ const feeds = () => withFirefox(9373, filtering, async (b) => {
   check("OCI-02 CA3 another list does not replace it", (await open()) === first);
 });
 
-try { await Promise.all([limit(), filters(), feeds()]);
-} finally { server.close(); for (const dir of [copy, filtering]) rmSync(dir, { recursive: true, force: true }); }
+const personal = mkdtempSync(join(tmpdir(), "deepwatch-home-"));
+execFileSync(join(import.meta.dirname, "modo.sh"), ["estudio"], { env: { ...process.env, HOME: personal } });
+const study = () => withFirefox(9374, filtering, async (b) => {
+  await sleep(500);
+  await b.go(url + "?home");
+  check("INS-01 CA1 the mode file selects study mode", await b.until('document.documentElement.dataset.deepwatchMode === "estudio"', 3000));
+  check("EST-01 CA1 no recommendations are drawn", (await b.run("return shown()")) === "");
+  const focused = () => b.until('document.activeElement?.localName === "deepwatch-layer"', 3000);
+  check("EST-01 CA1 the search box has the focus", await focused());
+  await b.shot(join(tmpdir(), "deepwatch-study.png"));
+  await b.go(url + "feed/subscriptions");
+  check("EST-03 CA2 subscriptions lead to the search box", await b.until('location.pathname === "/"', 3000) && (await focused()));
+  await b.run("window.keys = 0; addEventListener('keydown', () => keys++)");
+  await b.type("kf ñ/m");
+  check("EST-01 letters do not trigger shortcuts", (await b.run("return keys")) === 0);
+  await b.type("\uE007");
+  check("EST-01 CA2 searching opens YouTube's results", await b.until('location.pathname === "/results"', 3000) && (await b.run('return new URLSearchParams(location.search).get("search_query")')) === "kf ñ/m");
+  const kept = await b.run("return JSON.stringify(ytInitialData)");
+  check("EST-01 CA3 and CA4 short results stay and other blocks go", kept.includes('"a"') && !kept.includes("other"));
+}, { HOME: personal, XDG_CONFIG_HOME: join(personal, ".config"), XDG_CACHE_HOME: join(personal, ".cache"), XDG_DATA_HOME: join(personal, ".local/share") });
+
+try { await Promise.all([limit(), filters(), feeds(), study()]);
+} finally { server.close(); for (const dir of [copy, filtering, personal]) rmSync(dir, { recursive: true, force: true }); }
