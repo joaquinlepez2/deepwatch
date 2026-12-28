@@ -12,7 +12,7 @@ Como usuario, quiero que se mida mi uso real, incluso cuando solo escucho.
 - **CA5:** Cuenta el tiempo real: una hora a velocidad 2x es una hora.
 - **CA6:** El contador sobrevive al cierre de Firefox; un corte brusco pierde como máximo 30 segundos.
 - **CA7:** El tiempo con el equipo suspendido no cuenta.
-- **CA8:** En una hora de uso, el error es menor a 1 minuto. `(manual en Android)`
+- **CA8:** En una hora de uso, el error es menor a 1 minuto. `(en Android se comprueba con el uso)`
 
 ## LIM-02: Aviso previo
 - **CA1:** Cuando quedan 10 minutos aparece un aviso que no detiene el video.

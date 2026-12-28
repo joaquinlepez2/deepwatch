@@ -40,12 +40,19 @@ export async function withPhone(task) {
     await limit(greeting, "greeting: is the debugging prompt open on the phone?");
     const root = await ask("root", "getRoot");
     const install = async (xpi) => {
-      const remote = "/data/local/tmp/deepwatch-prueba.xpi";
+      // Firefox reads a temporary add-on from its file while it is loaded: a new name each time, removed with the add-on.
+      const remote = `/data/local/tmp/deepwatch-prueba-${Date.now()}.xpi`;
       adb("push", xpi, remote);
-      try { return (await ask(root.addonsActor, "installTemporaryAddon", { addonPath: remote })).addon.id; }
-      finally { adb("shell", "rm", "-f", remote); }
+      return (await ask(root.addonsActor, "installTemporaryAddon", { addonPath: remote })).addon.id;
     };
-    const uninstall = (addonId) => ask(root.addonsActor, "uninstallAddon", { addonId });
+    const uninstall = async (addonId) => {
+      await ask(root.addonsActor, "uninstallAddon", { addonId });
+      adb("shell", "rm -f /data/local/tmp/deepwatch-prueba*.xpi");
+    };
+    // Installing over a temporary copy leaves its popup blank until it is removed. A signed copy is kept: removing it erases its data.
+    const removeTemporary = async (addonId) => {
+      if ((await ask("root", "listAddons")).addons.some((a) => a.id === addonId && a.temporarilyInstalled)) { await uninstall(addonId); await sleep(1500); }
+    };
     // Opens one tab, found by a random mark in its URL.
     const open = async (url) => {
       const mark = "dw" + Math.random().toString(36).slice(2, 10);
@@ -77,6 +84,6 @@ export async function withPhone(task) {
       };
       return { run, until, tap };
     };
-    return await task({ install, uninstall, open });
+    return await task({ install, uninstall, removeTemporary, open });
   } finally { socket.destroy(); adb("forward", "--remove", `tcp:${PORT}`); }
 }

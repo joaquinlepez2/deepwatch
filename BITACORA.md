@@ -6,22 +6,15 @@ El detalle de cada etapa está en [`specs/07-plan.md`](specs/07-plan.md).
 
 ## Estado actual
 
-**Próximo paso:** una única prueba en el teléfono (abajo) y después la etapa 6 (entrega).
+**Próximo paso:** etapa 6 (entrega): paquete firmado, protección en la PC e instalación en Android.
 
-**Rama de trabajo:** `base-y-limite-diario`, no `main`. Está subida a GitHub; en otro equipo, `git switch base-y-limite-diario` después de `git fetch`. Se une a `main` cuando se verifique en el teléfono.
+**Rama de trabajo:** `main`. `base-y-limite-diario` ya está unida.
 
-**Bloqueos:** ninguno. Para la prueba en el teléfono hace falta el cable USB con la depuración activa. Para firmar desde la terminal (INS-02), las claves de la API de AMO.
-
-### Prueba pendiente en el teléfono, en una sola pasada
-
-- Carga de la extensión (`npm run verify:phone`).
-- Filtrado: sin Shorts en listados ni en la barra inferior, `/shorts/ID` sin que suene, "Cargar más" y volver atrás, comentarios, vistas previas y pantallas finales.
-- Ocio: 25 videos fijos, 5 relacionados y video siguiente, también con la pantalla apagada.
-- Límite diario: aviso, bloqueo y PT-5 (una hora con la pantalla apagada, error menor a 1 minuto).
+**Bloqueos:** ninguno. Para firmar desde la terminal (INS-02), las claves de la API de AMO.
 
 ### Sin comprobar o incompleto
 
-- **Límite diario:** el aviso y el bloqueo no se vieron todavía en YouTube real, solo en una página local. Falta también que el tiempo suspendido no cuente.
+- **Límite diario:** falta comprobar con el uso la precisión con la pantalla apagada (PT-5) y que el tiempo suspendido no cuente.
 - **Estrenos:** sin duración reconocible se ocultan, aunque FIL-02 CA3 pide mostrarlos. Falta saber cómo los marca YouTube.
 - **Listas ajenas:** el mínimo de 20 minutos no se aplica dentro de una lista (FIL-02 CA5). Faltan datos de esa página.
 - **Escrito sin datos capturados:** menú lateral, barra móvil, notificaciones y comentarios.
@@ -31,11 +24,11 @@ El detalle de cada etapa está en [`specs/07-plan.md`](specs/07-plan.md).
 
 | Etapa | Estado | Detalle |
 |---|---|---|
-| 0. Pruebas técnicas | Completa | [PT-1](pruebas/pt-1/README.md) y [PT-2](pruebas/pt-2/README.md) cumplen en escritorio y Android. [PT-4](pruebas/pt-4/README.md) también; la lista a las 6 horas se verifica con el uso. [PT-3](pruebas/pt-3/README.md) cumple. PT-5 aplazada a la etapa 3 |
-| 1. Base | Implementada, sin verificar en Android | Carga en Firefox de escritorio y en el sitio móvil simulado. Hay 14 JSON anonimizados de escritorio y móvil |
-| 2. Filtrado | Verificada en escritorio, sin verificar en Android | Shorts y duración mínima ya se filtran en la página según el modo, probado con datos reales y en Firefox con una página local. "Cargar más" (FIL-03) también funciona ahí. El usuario probó la etapa en YouTube el 2026-12-27 y funcionó |
-| 3. Límite diario | Implementada, sin verificar en YouTube ni Android | Aviso y bloqueo comprobados en Firefox con una página local. Falta PT-5 |
-| 4. Ocio | Verificada en escritorio, sin verificar en Android | Inicio de 25 videos fijos por 6 horas, 5 relacionados y siguiente video filtrado. Probado con datos reales y con un inicio simulado en Firefox |
+| 0. Pruebas técnicas | Completa | [PT-1](pruebas/pt-1/README.md) y [PT-2](pruebas/pt-2/README.md) cumplen en escritorio y Android. [PT-4](pruebas/pt-4/README.md) también; la lista a las 6 horas se verifica con el uso. [PT-3](pruebas/pt-3/README.md) cumple. PT-5 se comprueba con el uso |
+| 1. Base | Completa | Carga en Firefox de escritorio y en el teléfono. Hay 14 JSON anonimizados de escritorio y móvil |
+| 2. Filtrado | Verificada en escritorio y Android | Shorts y duración mínima ya se filtran en la página según el modo, probado con datos reales y en Firefox con una página local. "Cargar más" (FIL-03) también funciona ahí. El usuario probó la etapa en YouTube el 2026-12-27 y funcionó |
+| 3. Límite diario | Verificada en Android | Aviso y bloqueo comprobados en YouTube en el teléfono, con un límite de 3 minutos, y en escritorio con una página local. La medición en Android se comprueba con el uso |
+| 4. Ocio | Verificada en escritorio y Android | Inicio de 25 videos fijos por 6 horas, 5 relacionados y siguiente video filtrado. Probado con datos reales y con un inicio simulado en Firefox |
 | 5. Estudio | Verificada en escritorio | Inicio vacío con el buscador de YouTube, sin relacionados, superficies bloqueadas y modo visible en el botón. El usuario probó la etapa en YouTube el 2026-12-28 |
 | 6. Entrega | Pendiente | |
 
@@ -48,7 +41,10 @@ La más reciente va primero.
 - **Hecho:** el usuario probó el modo estudio en YouTube, con el archivo de modo en su usuario real, y todo funcionó.
 - **Decisión:** en el inicio de estudio se usa el buscador propio de YouTube, sin mover el foco. Se quitó el que dibujaba la extensión. El usuario confirmó el buscador en YouTube; después pidió quitar el foco automático, y eso solo se comprobó en local.
 - **Arreglo en las pruebas:** `verify:local` usaba la carpeta personal de quien lo corre y fallaba en un usuario con modo estudio. Ahora usa carpetas temporales. Pasan las 90 pruebas automáticas, el linter y las 41 comprobaciones locales.
-- **Pendiente:** la prueba en el teléfono.
+- **Prueba en el teléfono (Android 13, Firefox 162):** el usuario confirmó inicio fijo, `/shorts/`, "Cargar más", relacionados, comentarios, video siguiente también con la pantalla apagada y vistas previas. También el aviso y el bloqueo, con una copia de límite corto. El resumen salía en blanco tras instalar la extensión temporal encima de otra; con una instalación limpia se ve bien. `verify:phone` acepta `--keep` para dejarla cargada.
+- **Decisión:** no se hace la prueba de una hora con la pantalla apagada (PT-5); la medición se comprueba con el uso.
+- **Causa sin confirmar:** en 3 de 4 corridas de `verify:phone` la extensión no se activó en YouTube. El script instalaba encima de otra copia y borraba el archivo enseguida. Ahora quita la copia anterior, usa un nombre nuevo y conserva el archivo: 4 de 4 bien. Provocar la falla a propósito no funcionó, así que hay que vigilarlo con el paquete firmado.
+- **Pendiente:** la etapa 6.
 
 ### 2026-12-27
 

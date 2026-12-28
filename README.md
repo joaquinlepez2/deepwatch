@@ -48,11 +48,11 @@ El diseño se valida primero con pruebas técnicas, así que puede cambiar.
 
 - [x] Especificaciones de la v1
 - [x] Pruebas técnicas
-- [ ] Base del proyecto
-- [ ] Filtrado: Shorts, duración y "Cargar más"
-- [ ] Límite diario
-- [ ] Modo ocio
-- [ ] Modo estudio
+- [x] Base del proyecto
+- [x] Filtrado: Shorts, duración y "Cargar más"
+- [x] Límite diario
+- [x] Modo ocio
+- [x] Modo estudio
 - [ ] Firma, instalación y publicación
 
 ## Cómo se desarrolla
