@@ -2,13 +2,13 @@
 
 Extensión de Firefox para usar YouTube con intención: videos largos, sin Shorts, sin scroll infinito y con un límite de tiempo por día.
 
-> **Estado: en desarrollo.** Las especificaciones de la v1 están aprobadas, pero todavía no hay una versión para instalar.
+> **Estado:** la v1 funciona en Firefox de escritorio y Android, y está en la prueba final antes de publicarse.
 
 ## Por qué
 
 El problema no es YouTube, sino el scroll: abrirlo para ver algo y terminar una hora después saltando entre videos cortos. DeepWatch no bloquea el sitio. Le pone un final al feed y deja a la vista contenido que pide atención, para mirar o para escuchar de fondo.
 
-## Qué va a hacer la v1
+## Qué hace
 
 - **Eliminar los Shorts** en todo el sitio.
 - **Mostrar solo videos de 20 minutos o más** en el modo ocio.
@@ -28,19 +28,19 @@ El problema no es YouTube, sino el scroll: abrirlo para ver algo y terminar una 
 
 El modo se define por usuario de Linux, para que pasar de estudio a ocio no sea un clic. En Android se usa siempre el modo ocio.
 
-## Cómo va a funcionar
+## Cómo funciona
 
-DeepWatch busca filtrar los datos que YouTube envía al navegador antes de que la página los muestre, en lugar de ocultar elementos ya dibujados. Los valores van fijos en el código, sin pantalla de configuración: relajar un límite tiene que costar más que el impulso de hacerlo.
+DeepWatch filtra los datos que YouTube envía al navegador antes de que la página los muestre, en lugar de ocultar elementos ya dibujados. Los valores van fijos en el código, sin pantalla de configuración: relajar un límite tiene que costar más que el impulso de hacerlo.
 
 - WebExtension Manifest V3 en TypeScript.
 - Un solo paquete para Firefox de escritorio (Fedora) y Android.
 - Sin servidores: el tiempo de uso se guarda solo en el dispositivo.
 
-El diseño se valida primero con pruebas técnicas, así que puede cambiar.
-
 ## Instalación en la PC
 
-Hace falta un paquete firmado (`npm run sign`, ver abajo). En Fedora, para todos los usuarios del equipo:
+Hace falta un paquete firmado (`npm run sign`, ver abajo). El identificador de la extensión pertenece a la cuenta que la firmó: para firmar una copia propia hay que cambiarlo en `src/manifest.json`, `tools/modo.sh`, `tools/politica.json` y `tools/proteccion.sh`.
+
+En Fedora, para todos los usuarios del equipo:
 
 ```bash
 sudo tools/proteccion.sh instalar web-ext-artifacts/PAQUETE.xpi
@@ -52,6 +52,16 @@ Después hay que reiniciar Firefox en cada usuario. La extensión se instala con
 Si ya hay un `policies.json`, el instalador no lo toca y muestra qué agregar.
 
 **Para revertirlo:** `sudo tools/proteccion.sh quitar`, reiniciar Firefox y quitar la extensión en `about:addons`. `bash tools/modo.sh borrar` elimina el modo del usuario.
+
+## Instalación en Android
+
+1. Copiar el `.xpi` firmado al teléfono.
+2. En Firefox, abrir Ajustes → Acerca de Firefox y tocar 5 veces el logo.
+3. Volver a Ajustes, entrar a "Instalar extensión desde archivo" y elegir el `.xpi`.
+4. Aceptar los permisos y marcar la navegación privada, para que ahí también filtre.
+5. Recargar las pestañas de YouTube que ya estaban abiertas.
+
+Para actualizar, se repiten los pasos con una versión más nueva. Para quitarla: menú → Extensiones → Administrar extensiones → DeepWatch → Eliminar. En Android no hay una política que lo impida.
 
 ## Límites
 
