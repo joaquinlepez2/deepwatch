@@ -6,9 +6,9 @@ El detalle de cada etapa está en [`specs/07-plan.md`](specs/07-plan.md).
 
 ## Estado actual
 
-**Próximo paso:** comprobar la protección de la PC en los dos usuarios. Después, probar una actualización en la PC y en Android.
+**Próximo paso:** ninguno obligatorio: la v1 está publicada. Usarla y revisar lo que quedó sin comprobar.
 
-**Rama de trabajo:** `main`. `base-y-limite-diario` ya está unida.
+**Rama de trabajo:** `main`.
 
 **Bloqueos:** ninguno. Las claves de AMO van en `.env`, que no se versiona: en otro equipo hay que crearlo.
 
@@ -30,7 +30,7 @@ El detalle de cada etapa está en [`specs/07-plan.md`](specs/07-plan.md).
 | 3. Límite diario | Verificada en Android | Aviso y bloqueo comprobados en YouTube en el teléfono, con un límite de 3 minutos, y en escritorio con una página local. La medición en Android se comprueba con el uso |
 | 4. Ocio | Verificada en escritorio y Android | Inicio de 25 videos fijos por 6 horas, 5 relacionados y siguiente video filtrado. Probado con datos reales y con un inicio simulado en Firefox |
 | 5. Estudio | Verificada en escritorio | Inicio vacío con el buscador de YouTube, sin relacionados, superficies bloqueadas y modo visible en el botón. El usuario probó la etapa en YouTube el 2026-12-28 |
-| 6. Entrega | En curso | Escritos `npm run sign` y `tools/proteccion.sh`. La versión 0.1.0 está firmada. La política se probó en una copia temporal de Firefox. En Android está instalado el paquete firmado: sigue activo y conserva el contador al reiniciar Firefox. La protección está instalada en la PC, sin comprobar todavía. Falta revisarla en los dos usuarios, probar ventanas privadas en YouTube y que una actualización conserve los datos |
+| 6. Entrega | Completa | Escritos `npm run sign` y `tools/proteccion.sh`. Las versiones 0.1.0 y 1.0.0 están firmadas; solo cambia el número. La política se probó en una copia temporal de Firefox. En Android está instalado el paquete firmado: sigue activo y conserva el contador al reiniciar Firefox. La actualización a la 1.0.0 en Android también los conserva. El usuario comprobó la protección en los dos usuarios de la PC y en ventanas privadas. La PC también está en la 1.0.0 |
 
 ## Sesiones
 
@@ -48,7 +48,9 @@ La más reciente va primero.
 - **Firma:** AMO firmó la 0.1.0 como no listada en minutos. En una copia temporal de Firefox 162, la política la instala, impide desactivarla y quitarla, y la habilita en ventanas privadas.
 - **Android:** la 0.1.0 firmada quedó instalada desde archivo. Tras forzar el cierre de Firefox sigue activa y conserva el contador y la lista del inicio. También está habilitada en navegación privada. Se quitó la extensión de PT-3.
 - **PC:** protección instalada con `sudo tools/proteccion.sh instalar`.
-- **Pendiente:** comprobar la protección en los dos usuarios de la PC y probar una actualización.
+- **Actualización en Android:** la 1.0.0 instalada encima de la 0.1.0 conserva el contador, la lista del inicio y, si se vuelve a marcar, la navegación privada. Al actualizar, Firefox muestra esa casilla sin marcar.
+- **Cierre:** el usuario actualizó la PC a la 1.0.0. Rama unida a `main` y versión 1.0.0 publicada en GitHub con el paquete firmado.
+- **Pendiente:** comprobar con el uso lo que figura en Estado actual.
 
 ### 2026-12-27
 

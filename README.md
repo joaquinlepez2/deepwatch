@@ -2,7 +2,7 @@
 
 Extensión de Firefox para usar YouTube con intención: videos largos, sin Shorts, sin scroll infinito y con un límite de tiempo por día.
 
-> **Estado:** la v1 funciona en Firefox de escritorio y Android, y está en la prueba final antes de publicarse.
+> **Estado:** la versión 1.0.0 está publicada para Firefox de escritorio (Linux) y Android. Se descarga en [Releases](https://github.com/joaquinlepez2/deepwatch/releases).
 
 ## Por qué
 
@@ -38,12 +38,12 @@ DeepWatch filtra los datos que YouTube envía al navegador antes de que la pági
 
 ## Instalación en la PC
 
-Hace falta un paquete firmado (`npm run sign`, ver abajo). El identificador de la extensión pertenece a la cuenta que la firmó: para firmar una copia propia hay que cambiarlo en `src/manifest.json`, `tools/modo.sh`, `tools/politica.json` y `tools/proteccion.sh`.
+Hace falta clonar este repositorio y descargar el `.xpi` firmado de [Releases](https://github.com/joaquinlepez2/deepwatch/releases). El identificador de la extensión pertenece a la cuenta que la firmó: para firmar una copia propia hay que cambiarlo en `src/manifest.json`, `tools/modo.sh`, `tools/politica.json` y `tools/proteccion.sh`.
 
 En Fedora, para todos los usuarios del equipo:
 
 ```bash
-sudo tools/proteccion.sh instalar web-ext-artifacts/PAQUETE.xpi
+sudo tools/proteccion.sh instalar deepwatch-1.0.0.xpi
 bash tools/modo.sh estudio   # solo en el usuario de estudio; sin esto queda en ocio
 ```
 
@@ -55,13 +55,13 @@ Si ya hay un `policies.json`, el instalador no lo toca y muestra qué agregar.
 
 ## Instalación en Android
 
-1. Copiar el `.xpi` firmado al teléfono.
+1. Descargar el `.xpi` de [Releases](https://github.com/joaquinlepez2/deepwatch/releases) al teléfono, sin abrirlo.
 2. En Firefox, abrir Ajustes → Acerca de Firefox y tocar 5 veces el logo.
 3. Volver a Ajustes, entrar a "Instalar extensión desde archivo" y elegir el `.xpi`.
 4. Aceptar los permisos y marcar la navegación privada, para que ahí también filtre.
 5. Recargar las pestañas de YouTube que ya estaban abiertas.
 
-Para actualizar, se repiten los pasos con una versión más nueva. Para quitarla: menú → Extensiones → Administrar extensiones → DeepWatch → Eliminar. En Android no hay una política que lo impida.
+Para actualizar, se repiten los pasos con una versión más nueva: el tiempo de uso se conserva. La opción del paso 3 desaparece al reiniciar Firefox y se vuelve a activar con el paso 2. Para quitarla: menú → Extensiones → Administrar extensiones → DeepWatch → Eliminar. En Android no hay una política que lo impida.
 
 ## Límites
 
@@ -78,7 +78,7 @@ Para actualizar, se repiten los pasos con una versión más nueva. Para quitarla
 - [x] Límite diario
 - [x] Modo ocio
 - [x] Modo estudio
-- [ ] Firma, instalación y publicación
+- [x] Firma, instalación y publicación
 
 ## Cómo se desarrolla
 
