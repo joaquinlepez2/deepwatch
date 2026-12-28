@@ -20,7 +20,7 @@ El problema no es YouTube, sino el scroll: abrirlo para ver algo y terminar una 
 
 | | Ocio | Estudio |
 |---|---|---|
-| Inicio | 25 videos recomendados | Solo un buscador |
+| Inicio | 25 videos recomendados | Solo el buscador de YouTube |
 | Duración mínima | 20 minutos | Sin mínimo |
 | Relacionados | Hasta 5 | Ocultos |
 | Suscripciones | Disponibles | Bloqueadas |

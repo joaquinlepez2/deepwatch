@@ -4,12 +4,10 @@ import { startDailyLimit } from "./daily-limit.ts";
 import { startHomeList } from "./home-list.ts";
 import { startLoadMore } from "./load-more.ts";
 import { startNotices } from "./notices.ts";
-import { startSearchBox } from "./search-box.ts";
 document.documentElement.dataset.deepwatch = browser.runtime.getManifest().version;
 if (startNotices()) {
   startDailyLimit();
   startLoadMore();
   startComments();
   startHomeList();
-  startSearchBox();
 }

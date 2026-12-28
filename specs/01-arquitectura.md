@@ -8,7 +8,7 @@ WebExtension Manifest V3 en TypeScript. Un solo paquete para PC y Android.
 |---|---|
 | **Interceptor** (contexto de la página, `document_start`) | Modifica `ytInitialData`, `ytInitialPlayerResponse` y las respuestas de `youtubei/v1` antes de que YouTube las use |
 | **Filtros** (funciones puras) | Reciben JSON, modo y superficie; devuelven JSON filtrado y un diagnóstico. Sin DOM ni red |
-| **Interfaz** (script aislado) | CSS de respaldo, buscador de estudio, "Cargar más", avisos y pantalla de bloqueo |
+| **Interfaz** (script aislado) | CSS de respaldo, "Cargar más", avisos y pantalla de bloqueo |
 | **Fondo** | Contador diario, modo, lista fija del inicio y bloqueo |
 | **Configuración** | Constantes de `00-producto.md` |
 

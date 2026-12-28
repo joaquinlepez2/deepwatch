@@ -6,18 +6,11 @@ El detalle de cada etapa está en [`specs/07-plan.md`](specs/07-plan.md).
 
 ## Estado actual
 
-**Próximo paso:** que el usuario pruebe el modo estudio en YouTube (pasos abajo). Después, una única prueba en el teléfono y la etapa 6 (entrega).
+**Próximo paso:** una única prueba en el teléfono (abajo) y después la etapa 6 (entrega).
 
 **Rama de trabajo:** `base-y-limite-diario`, no `main`. Está subida a GitHub; en otro equipo, `git switch base-y-limite-diario` después de `git fetch`. Se une a `main` cuando se verifique en el teléfono.
 
 **Bloqueos:** ninguno. Para la prueba en el teléfono hace falta el cable USB con la depuración activa. Para firmar desde la terminal (INS-02), las claves de la API de AMO.
-
-### Prueba pendiente del modo estudio
-
-1. En la PC, `npm run package`. Copiar `web-ext-artifacts/deepwatch-0.1.0.zip` y `tools/modo.sh` a una carpeta que el usuario de estudio pueda leer. Había una copia en `/tmp/deepwatch-estudio/`, que se borra al reiniciar.
-2. En el usuario de estudio: `bash modo.sh estudio`, cerrar Firefox por completo y abrirlo.
-3. En `about:debugging#/runtime/this-firefox`, cargar el `.zip` como complemento temporal.
-4. Mirar: botón con "EST"; inicio con solo un buscador; búsqueda con videos cortos y sin Shorts; video sin relacionados que se detiene al terminar; lista de reproducción que sigue; `/feed/subscriptions` lleva al buscador; menú lateral sin Suscripciones, Tendencias ni Explorar.
 
 ### Prueba pendiente en el teléfono, en una sola pasada
 
@@ -43,12 +36,19 @@ El detalle de cada etapa está en [`specs/07-plan.md`](specs/07-plan.md).
 | 2. Filtrado | Verificada en escritorio, sin verificar en Android | Shorts y duración mínima ya se filtran en la página según el modo, probado con datos reales y en Firefox con una página local. "Cargar más" (FIL-03) también funciona ahí. El usuario probó la etapa en YouTube el 2026-12-27 y funcionó |
 | 3. Límite diario | Implementada, sin verificar en YouTube ni Android | Aviso y bloqueo comprobados en Firefox con una página local. Falta PT-5 |
 | 4. Ocio | Verificada en escritorio, sin verificar en Android | Inicio de 25 videos fijos por 6 horas, 5 relacionados y siguiente video filtrado. Probado con datos reales y con un inicio simulado en Firefox |
-| 5. Estudio | Implementada, sin verificar en YouTube | Buscador como inicio, sin relacionados, superficies bloqueadas y modo visible en el botón. Probado en Firefox con el archivo de modo real en una carpeta temporal |
+| 5. Estudio | Verificada en escritorio | Inicio vacío con el buscador de YouTube, sin relacionados, superficies bloqueadas y modo visible en el botón. El usuario probó la etapa en YouTube el 2026-12-28 |
 | 6. Entrega | Pendiente | |
 
 ## Sesiones
 
 La más reciente va primero.
+
+### 2026-12-28
+
+- **Hecho:** el usuario probó el modo estudio en YouTube, con el archivo de modo en su usuario real, y todo funcionó.
+- **Decisión:** en el inicio de estudio se usa el buscador propio de YouTube, sin mover el foco. Se quitó el que dibujaba la extensión. El usuario confirmó el buscador en YouTube; después pidió quitar el foco automático, y eso solo se comprobó en local.
+- **Arreglo en las pruebas:** `verify:local` usaba la carpeta personal de quien lo corre y fallaba en un usuario con modo estudio. Ahora usa carpetas temporales. Pasan las 90 pruebas automáticas, el linter y las 41 comprobaciones locales.
+- **Pendiente:** la prueba en el teléfono.
 
 ### 2026-12-27
 

@@ -43,7 +43,7 @@ Cada entorno lleva su propio contador, sin sumarse con los demás.
 | Superficie | Ocio | Estudio |
 |---|---|---|
 | Shorts | Eliminados | Eliminados |
-| Inicio | 25 videos, fijos por 6 h | Solo un buscador |
+| Inicio | 25 videos, fijos por 6 h | Solo el buscador de YouTube |
 | Búsqueda | ≥ 20 min, "Cargar más" | Sin mínimo, "Cargar más" |
 | Relacionados | 5, ≥ 20 min | Ocultos |
 | Canales | ≥ 20 min, "Cargar más" | Sin mínimo, "Cargar más" |

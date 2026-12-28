@@ -23,7 +23,7 @@ for (const f of readdirSync(copy).filter((f) => f.endsWith(".js"))) {
 }
 if (!patched) throw new Error("the limit was not patched");
 
-const page = `<!doctype html><title>local</title><video loop></video><script>
+const page = `<!doctype html><title>local</title><form action="/results"><input name="search_query"></form><video loop></video><script>
   const rate = 8000, n = rate * 60, b = new DataView(new ArrayBuffer(44 + n)), w = (o, s) => [...s].forEach((c, i) => b.setUint8(o + i, c.charCodeAt()));
   w(0, "RIFF"); b.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
   b.setUint32(24, rate, true); b.setUint32(28, rate, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, "data"); b.setUint32(40, n, true);
@@ -43,7 +43,7 @@ const homeRequests = [];
 const homeItems = () => [...["1:00:00", "0:30", "1:00:00"].map((t) => ({ richItemRenderer: { content: video("h" + ++given, t) } })), next("h" + given)];
 const homeData = () => ({ contents: { twoColumnBrowseResultsRenderer: { tabs: [{ tabRenderer: { content: { richGridRenderer: { header: {}, contents: homeItems() } } } }] } } });
 // Draws like YouTube: shows the items and, if the last one asks for more, requests it.
-const homePage = () => `<!doctype html><div id="list"></div><script>
+const homePage = () => `<!doctype html><form action="/results"><input name="search_query"></form><div id="list"></div><script>
   var ytInitialData = ${JSON.stringify(homeData())};
   const draw = (items) => { for (const i of items) { const v = i.richItemRenderer?.content.videoRenderer; if (v) { const e = document.createElement("ytd-rich-item-renderer"); e.style.display = "block"; e.textContent = v.videoId; list.append(e); } } };
   const ask = (body) => fetch("/youtubei/v1/browse", { method: "POST", body: JSON.stringify(body) }).then((r) => r.json());
@@ -79,13 +79,16 @@ const watch = `<!doctype html><div style="height:300px">video</div><ytd-comments
 const broken = `<!doctype html><ytd-browse page-subtype="home" style="display:block;height:200px">feed</ytd-browse><script>var ytInitialData = { contents: { newGrid: [{ newCard: { videoId: "a" } }] } };</script>`;
 const feed = `<!doctype html><script>var ytInitialData = ${raw("desktop-search")};</script>`;
 const server = createServer((q, r) => q.url.startsWith("/youtubei/") ? answer(q, r)
-  : r.setHeader("content-type", "text/html").end(q.url === "/results" ? feed : q.url.startsWith("/watch") ? watch : q.url === "/?broken" ? broken : q.url === "/?home" ? homePage() : q.url.startsWith("/results?search_query") ? shelves : q.url === "/results?more" ? results : page)).listen(0, "127.0.0.1");
+  : r.setHeader("content-type", "text/html; charset=utf-8").end(q.url === "/results" ? feed : q.url.startsWith("/watch") ? watch : q.url === "/?broken" ? broken : q.url === "/?home" ? homePage() : q.url.startsWith("/results?search_query") ? shelves : q.url === "/results?more" ? results : page)).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 const url = `http://127.0.0.1:${server.address().port}/`;
 const check = (name, ok, extra = "") => { console.log(`${ok ? "ok  " : "FAIL"} ${name} ${extra}`); if (!ok) process.exitCode = 1; };
 const LAYER = 'document.querySelector("deepwatch-layer")', PAUSED = 'document.querySelector("video").paused';
 // The layer is closed to the page, so the block is recognised by what lies at the centre.
 const COVERED = `document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.localName === "deepwatch-layer"`;
+// Own home folders, so the mode of whoever runs this does not matter.
+const personal = mkdtempSync(join(tmpdir(), "deepwatch-home-")), leisure = mkdtempSync(join(tmpdir(), "deepwatch-home-"));
+const homeEnv = (dir) => ({ HOME: dir, XDG_CONFIG_HOME: join(dir, ".config"), XDG_CACHE_HOME: join(dir, ".cache"), XDG_DATA_HOME: join(dir, ".local/share") });
 const limit = () => withFirefox(9371, copy, async (b) => {
     await b.go(url);
     check("extension active", await b.until("document.documentElement.dataset.deepwatch"));
@@ -105,7 +108,7 @@ const limit = () => withFirefox(9371, copy, async (b) => {
     check("LIM-03 CA3 reload keeps the block", await b.until(COVERED, 5000));
     await b.run(`${LAYER}.remove()`);
     check("block comes back if the page removes it", await b.until(COVERED, 5000));
-  });
+  }, homeEnv(leisure));
 
 const BUTTON = `document.elementFromPoint(innerWidth / 2, innerHeight - 90)?.localName === "deepwatch-layer"`;
 const filters = () => withFirefox(9372, filtering, async (b) => {
@@ -161,7 +164,7 @@ const filters = () => withFirefox(9372, filtering, async (b) => {
     check("FIL-03 going back brings the button again", await b.until(BUTTON, 2000));
     await press();
     check("FIL-03 and it still loads more", asked.join() === "5,6,7,8,9" && (await b.run('return !!got.onResponseReceivedCommands')), asked.join());
-  });
+  }, homeEnv(leisure));
 
 const feeds = () => withFirefox(9373, filtering, async (b) => {
   await b.until("true");
@@ -177,28 +180,26 @@ const feeds = () => withFirefox(9373, filtering, async (b) => {
   await b.run('document.dispatchEvent(new CustomEvent("deepwatch:home-save", { detail: JSON.stringify([{ richItemRenderer: { content: { videoRenderer: { videoId: "forged", lengthText: { simpleText: "1:00:00" } } } } }]) }))');
   await sleep(300);
   check("OCI-02 CA3 another list does not replace it", (await open()) === first);
-});
+}, homeEnv(leisure));
 
-const personal = mkdtempSync(join(tmpdir(), "deepwatch-home-"));
 execFileSync(join(import.meta.dirname, "modo.sh"), ["estudio"], { env: { ...process.env, HOME: personal } });
 const study = () => withFirefox(9374, filtering, async (b) => {
   await sleep(500);
   await b.go(url + "?home");
   check("INS-01 CA1 the mode file selects study mode", await b.until('document.documentElement.dataset.deepwatchMode === "estudio"', 3000));
   check("EST-01 CA1 no recommendations are drawn", (await b.run("return shown()")) === "");
-  const focused = () => b.until('document.activeElement?.localName === "deepwatch-layer"', 3000);
-  check("EST-01 CA1 the search box has the focus", await focused());
+  check("EST-01 CA1 the focus is not moved", await b.run('return document.activeElement === document.body'));
+  check("EST-01 CA1 nothing is drawn over the page", !(await b.run('return !!document.querySelector("deepwatch-layer")')));
   await b.shot(join(tmpdir(), "deepwatch-study.png"));
   await b.go(url + "feed/subscriptions");
-  check("EST-03 CA2 subscriptions lead to the search box", await b.until('location.pathname === "/"', 3000) && (await focused()));
-  await b.run("window.keys = 0; addEventListener('keydown', () => keys++)");
+  check("EST-03 CA2 subscriptions lead to the home page", await b.until('location.pathname === "/"', 3000));
+  await b.run('document.querySelector("[name=search_query]").focus()');
   await b.type("kf ñ/m");
-  check("EST-01 letters do not trigger shortcuts", (await b.run("return keys")) === 0);
   await b.type("\uE007");
   check("EST-01 CA2 searching opens YouTube's results", await b.until('location.pathname === "/results"', 3000) && (await b.run('return new URLSearchParams(location.search).get("search_query")')) === "kf ñ/m");
   const kept = await b.run("return JSON.stringify(ytInitialData)");
   check("EST-01 CA3 and CA4 short results stay and other blocks go", kept.includes('"a"') && !kept.includes("other"));
-}, { HOME: personal, XDG_CONFIG_HOME: join(personal, ".config"), XDG_CACHE_HOME: join(personal, ".cache"), XDG_DATA_HOME: join(personal, ".local/share") });
+}, homeEnv(personal));
 
 try { await Promise.all([limit(), filters(), feeds(), study()]);
-} finally { server.close(); for (const dir of [copy, filtering, personal]) rmSync(dir, { recursive: true, force: true }); }
+} finally { server.close(); for (const dir of [copy, filtering, personal, leisure]) rmSync(dir, { recursive: true, force: true }); }
