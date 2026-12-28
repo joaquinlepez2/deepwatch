@@ -1,0 +1,11 @@
+{
+  "policies": {
+    "ExtensionSettings": {
+      "deepwatch@deepwatch.invalid": {
+        "installation_mode": "force_installed",
+        "install_url": "file:///usr/local/share/deepwatch/deepwatch.xpi",
+        "private_browsing": true
+      }
+    }
+  }
+}

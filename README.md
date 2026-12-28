@@ -38,6 +38,21 @@ DeepWatch busca filtrar los datos que YouTube envía al navegador antes de que l
 
 El diseño se valida primero con pruebas técnicas, así que puede cambiar.
 
+## Instalación en la PC
+
+Hace falta un paquete firmado (`npm run sign`, ver abajo). En Fedora, para todos los usuarios del equipo:
+
+```bash
+sudo tools/proteccion.sh instalar web-ext-artifacts/PAQUETE.xpi
+bash tools/modo.sh estudio   # solo en el usuario de estudio; sin esto queda en ocio
+```
+
+Después hay que reiniciar Firefox en cada usuario. La extensión se instala con una política de Firefox que impide desactivarla o quitarla desde `about:addons`. Para actualizar, se repite el primer comando con una versión más nueva.
+
+Si ya hay un `policies.json`, el instalador no lo toca y muestra qué agregar.
+
+**Para revertirlo:** `sudo tools/proteccion.sh quitar`, reiniciar Firefox y quitar la extensión en `about:addons`. `bash tools/modo.sh borrar` elimina el modo del usuario.
+
 ## Límites
 
 - Es fricción, no un candado: quien administra el dispositivo siempre puede desactivarla.
@@ -64,7 +79,10 @@ npm install
 npm run check          # tipos, pruebas y linter
 npm run verify:local   # límite diario en Firefox real, contra una página local
 npm run package        # paquete sin firmar en web-ext-artifacts/
+npm run sign           # lo firma en AMO como no listado
 ```
+
+`npm run sign` envía el paquete y el código fuente a AMO. Lee `WEB_EXT_API_KEY` y `WEB_EXT_API_SECRET` del entorno o de un archivo `.env`, que Git ignora. AMO acepta cada versión una sola vez: antes de firmar otra hay que subir `version` en `package.json`.
 
 Los datos de YouTube que usan las pruebas están anonimizados (`npm run anonymize`).
 

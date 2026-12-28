@@ -6,11 +6,11 @@ El detalle de cada etapa está en [`specs/07-plan.md`](specs/07-plan.md).
 
 ## Estado actual
 
-**Próximo paso:** etapa 6 (entrega): paquete firmado, protección en la PC e instalación en Android.
+**Próximo paso:** crear las claves de la API de AMO y firmar con `npm run sign`. Después, instalar la protección en la PC y el paquete en Android.
 
 **Rama de trabajo:** `main`. `base-y-limite-diario` ya está unida.
 
-**Bloqueos:** ninguno. Para firmar desde la terminal (INS-02), las claves de la API de AMO.
+**Bloqueos:** faltan las claves de la API de AMO para firmar (INS-02).
 
 ### Sin comprobar o incompleto
 
@@ -30,7 +30,7 @@ El detalle de cada etapa está en [`specs/07-plan.md`](specs/07-plan.md).
 | 3. Límite diario | Verificada en Android | Aviso y bloqueo comprobados en YouTube en el teléfono, con un límite de 3 minutos, y en escritorio con una página local. La medición en Android se comprueba con el uso |
 | 4. Ocio | Verificada en escritorio y Android | Inicio de 25 videos fijos por 6 horas, 5 relacionados y siguiente video filtrado. Probado con datos reales y con un inicio simulado en Firefox |
 | 5. Estudio | Verificada en escritorio | Inicio vacío con el buscador de YouTube, sin relacionados, superficies bloqueadas y modo visible en el botón. El usuario probó la etapa en YouTube el 2026-12-28 |
-| 6. Entrega | Pendiente | |
+| 6. Entrega | En curso | Escritos `npm run sign` y `tools/proteccion.sh`. Sin probar con un paquete firmado: la firma, la política en Firefox, las ventanas privadas y que una actualización conserve los datos |
 
 ## Sesiones
 
@@ -44,7 +44,8 @@ La más reciente va primero.
 - **Prueba en el teléfono (Android 13, Firefox 162):** el usuario confirmó inicio fijo, `/shorts/`, "Cargar más", relacionados, comentarios, video siguiente también con la pantalla apagada y vistas previas. También el aviso y el bloqueo, con una copia de límite corto. El resumen salía en blanco tras instalar la extensión temporal encima de otra; con una instalación limpia se ve bien. `verify:phone` acepta `--keep` para dejarla cargada.
 - **Decisión:** no se hace la prueba de una hora con la pantalla apagada (PT-5); la medición se comprueba con el uso.
 - **Causa sin confirmar:** en 3 de 4 corridas de `verify:phone` la extensión no se activó en YouTube. El script instalaba encima de otra copia y borraba el archivo enseguida. Ahora quita la copia anterior, usa un nombre nuevo y conserva el archivo: 4 de 4 bien. Provocar la falla a propósito no funcionó, así que hay que vigilarlo con el paquete firmado.
-- **Pendiente:** la etapa 6.
+- **Etapa 6, primera parte:** comando de firma e instalador de la política, este último con pruebas automáticas en una carpeta temporal. Según el código de Firefox 162, `force_installed` impide desactivar y quitar, y el paquete local se actualiza al arrancar si la versión es mayor.
+- **Pendiente:** firmar y probar la protección en los dos usuarios.
 
 ### 2026-12-27
 

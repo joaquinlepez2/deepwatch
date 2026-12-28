@@ -18,9 +18,9 @@ Como usuario, quiero que quitar la extensión no sea un clic.
 
 - **CA1:** Con la política instalada, en `about:addons` no se puede desactivar ni quitar la extensión, en ninguno de los dos usuarios.
 - **CA2:** La política no cambia ninguna otra función de Firefox.
-- **CA3:** Si ya existe un `policies.json`, el instalador se detiene y muestra qué agregar; no lo sobrescribe.
+- **CA3:** Si ya existe un `policies.json`, en `/etc/firefox/policies` o en la carpeta de Firefox, el instalador se detiene y muestra qué agregar; no lo sobrescribe. Firefox lee uno solo, y el de `/etc` anula al otro.
 - **CA4:** El README explica cómo revertirlo.
-- **CA5:** Se verifica qué pasa en ventanas privadas. Si la extensión no puede activarse ahí por política, se documenta como límite conocido.
+- **CA5:** La política pide activarla en ventanas privadas (`private_browsing`). Se verifica qué pasa en ventanas privadas. Si la extensión no puede activarse ahí por política, se documenta como límite conocido.
 
 ## INS-04: Android
 - **CA1:** El README explica la instalación del paquete firmado en Firefox para Android. `(manual)`

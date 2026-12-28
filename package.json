@@ -19,7 +19,8 @@
     "verify:phone": "npm run package && node tools/verify-phone.mjs",
     "capture": "node tools/capture.mjs",
     "anonymize": "node tools/anonymize.ts",
-    "verify:local": "npm run build && node tools/verify-local.mjs"
+    "verify:local": "npm run build && node tools/verify-local.mjs",
+    "sign": "npm run check && node --env-file-if-exists=.env tools/sign.mjs"
   },
   "devDependencies": {
     "@types/firefox-webext-browser": "^143.0.1",

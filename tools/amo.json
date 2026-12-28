@@ -1,0 +1,5 @@
+{
+  "version": {
+    "approval_notes": "Built with esbuild from TypeScript, not minified. To reproduce: Node.js 22.18 or later, npm ci, npm run build. The result is dist/."
+  }
+}
